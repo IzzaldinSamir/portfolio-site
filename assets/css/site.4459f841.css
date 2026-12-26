@@ -22,7 +22,7 @@
   --shot: #f7f4ed; --shot-rim: rgb(20 8 14 / .2);
   --weight: 410;
 
-  /* Interface text has five sizes. Everything larger is set in Newsreader. */
+  /* Interface text has four sizes. Everything larger is set in Newsreader. */
   --t-label: 14px; --t-ui: 15.5px; --t-body: 16.5px; --t-sub: 19px;
   --t-lab: clamp(29px, 2.7vw, 40px); --t-say: clamp(31px, 3.25vw, 49px); --t-head: clamp(40px, 4.7vw, 72px); --t-name: clamp(56px, 8.5vw, 132px);
 
