@@ -29,6 +29,11 @@ HTML_PAGES = [
 ]
 # Closed by the project, but its commit reached main through a maintainer's PR.
 CARRIED_BY = {"dolthub/go-mysql-server/pull/3850": "dolthub/go-mysql-server/pull/3961"}
+# Every PrioNudge view has a dark slot and a light slot, filled with captures in the page's own language.
+SHOT_PATTERN = re.compile(
+    r'class="shot shot--(dark|light)" src="/assets/img/prionudge-([a-z-]+)-(dark|light)-(en|ro)\.[0-9a-f]{8}\.webp"'
+)
+SHOT_VIEWS = ["today", "next", "capture", "history", "history-narrow"]
 HASHED_PATTERN = re.compile(r"^(.+)\.([0-9a-f]{8})\.(css|js|woff2|webp|png)$")
 
 
@@ -95,7 +100,9 @@ class PageInspector(html.parser.HTMLParser):
             val = ad.get(attr, "")
             if not val:
                 continue
-            if val.startswith("#"):
+            if attr == "srcset":
+                self.local_refs.extend(candidate.split()[0] for candidate in val.split(","))
+            elif val.startswith("#"):
                 if len(val) > 1:
                     self.hash_anchors.append(val[1:])
             elif val.startswith(("http://", "https://", "mailto:", "data:")):
@@ -304,6 +311,23 @@ def verify() -> int:
             if href not in llms:
                 errors.append(f"llms.txt is missing ledger entry {href}")
 
+    # 4c. PrioNudge captures: every slot present, in the right language, and never under the wrong theme
+    fallbacks = 0
+    for lang, page in (("en", ROOT / "index.html"), ("ro", ROOT / "ro" / "index.html")):
+        shots = SHOT_PATTERN.findall(page.read_text(encoding="utf-8"))
+        rel = page.relative_to(ROOT)
+        if [(slot, view) for slot, view, *_ in shots] != [(t, v) for v in SHOT_VIEWS for t in ("dark", "light")]:
+            errors.append(f"{rel}: expected a dark and a light slot for each PrioNudge view: {SHOT_VIEWS}")
+        for slot, view, theme, shot_lang in shots:
+            if shot_lang != lang:
+                errors.append(f"{rel}: {view} shows the {shot_lang} capture")
+            if theme == slot:
+                continue
+            if slot == "dark" or list((ROOT / "assets" / "img").glob(f"prionudge-{view}-light-{lang}.*.webp")):
+                errors.append(f"{rel}: the {slot} {view} slot shows the {theme} capture")
+            else:
+                fallbacks += 1
+
     # 5. CSS font URL integrity
     for css_file in (ROOT / "assets" / "css").glob("*.css"):
         css_txt = css_file.read_text(encoding="utf-8")
@@ -328,6 +352,8 @@ def verify() -> int:
             print(f"[FAIL] {err}", file=sys.stderr)
         return 1
 
+    if fallbacks:
+        print(f"[NOTE] {fallbacks} light PrioNudge captures still missing; dark ones stand in for them.")
     print(
         f"[OK] Verified {len(HTML_PAGES)} pages, {len(en_home.oss_rows) if en_home else 0} EN/RO PR entries, "
         "content-addressed SHA-256 asset hashes, font license, JSON-LD, sitemap, and strict zero-unsafe-inline CSP."
