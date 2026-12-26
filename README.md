@@ -30,12 +30,14 @@
 │   ├── js/theme-init.<hash>.js   # Zero-FOUC external theme initializer
 │   ├── js/monograph.<hash>.js    # Progressive enhancement (tabs, PR filter, theme, copy)
 │   ├── fonts/                    # Self-hosted Geist & Geist Mono WOFF2 + OFL-1.1.txt
-│   └── img/                      # Optimized WebP product captures, icon, and OG card
+│   └── img/                      # WebP product captures (desktop and phone), icon, EN/RO social cards
 ├── .github/
-│   └── scripts/verify_site.py    # Zero-dependency verification & asset rehash tool
+│   ├── scripts/verify_site.py    # Zero-dependency verification & asset rehash tool
+│   └── workflows/verify.yml      # Runs the check on Linux and Windows
 ├── .well-known/security.txt      # RFC 9116 vulnerability disclosure endpoint
+├── .gitattributes               # LF everywhere, so asset hashes match on Windows
 ├── _headers                      # Cloudflare Pages security & immutable cache headers
-├── favicon.svg                   # Architectural monogram SVG icon
+├── favicon.svg                   # Monogram
 ├── llms.txt                      # Machine-readable engineering summary
 ├── robots.txt                    # Search & AI crawler policy
 ├── site.webmanifest              # Web app manifest metadata
@@ -69,6 +71,16 @@ python3 .github/scripts/verify_site.py --rehash
 python3 .github/scripts/verify_site.py
 ```
 
-### 3. Adding a Future CV Link
+### 3. Keeping the merged count true
 
-Both `index.html` and `ro/index.html` include a ready `<!-- Future CV slot ready -->` marker inside `.hero__actions`. To publish a CV PDF later, place the versioned file under `assets/` and uncomment that `<a class="btn btn--surface">` link in both locales, then run `python3 .github/scripts/verify_site.py`.
+The PR rows inside `#full-oss-ledger` are the only source for the merged count. When a contribution is merged:
+
+1. Change the row's `data-tags` from `open` to `merged` (or add a row) in `index.html` and `ro/index.html`, and update its visible status.
+2. Update the number wherever the check tells you to: hero, open-source heading, meta description and `llms.txt`.
+3. Run `python3 .github/scripts/verify_site.py --check-upstream`, then update the "checked against GitHub" date.
+
+The normal check fails when any displayed number disagrees with the ledger. The `Verify site` workflow also compares the ledger with GitHub every Monday and fails if a row is out of date. A PR counts as merged when GitHub marks it merged, or when a maintainer's merged PR carried its commit (listed in `CARRIED_BY`).
+
+### 4. Cloudflare settings
+
+`_headers` marks the two pages `no-transform` and the email links are wrapped in `<!--email_off-->`, so Cloudflare should not inject scripts that the CSP would block. Do not loosen the CSP to accommodate injected scripts.

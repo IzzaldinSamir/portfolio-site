@@ -46,7 +46,6 @@
       var labelLight = btn.getAttribute("data-label-light") || "Switch to light theme";
       var labelDark = btn.getAttribute("data-label-dark") || "Switch to dark theme";
       var isLight = nextTheme === "light";
-      btn.setAttribute("aria-pressed", isLight ? "true" : "false");
       btn.setAttribute("aria-label", isLight ? labelDark : labelLight);
       btn.setAttribute("title", isLight ? labelDark : labelLight);
     });
@@ -99,14 +98,11 @@
         var panel = panelId ? document.getElementById(panelId) : null;
         tab.setAttribute("aria-selected", selected ? "true" : "false");
         tab.setAttribute("tabindex", selected ? "0" : "-1");
-        tab.classList.toggle("is-active", selected);
         if (panel) {
           if (selected) {
             panel.removeAttribute("hidden");
-            panel.classList.add("is-active");
           } else {
             panel.setAttribute("hidden", "");
-            panel.classList.remove("is-active");
           }
         }
       });
@@ -143,7 +139,6 @@
         var key = btn.getAttribute("data-filter") || "all";
         filterBtns.forEach(function (b) {
           var active = b === btn;
-          b.classList.toggle("is-active", active);
           b.setAttribute("aria-pressed", active ? "true" : "false");
         });
 
@@ -206,4 +201,54 @@
       }
     });
   });
+
+  /* 7. Language Switch keeps the reader's place.
+     Both editions share section ids, so the position is stored as a section
+     plus the fraction scrolled through it, and restored once on arrival. */
+  var PLACE_KEY = "is-place";
+  var sections = Array.prototype.slice.call(document.querySelectorAll("main > section[id]"));
+  var mastheadHeight = masthead ? masthead.offsetHeight : 0;
+
+  document.querySelectorAll("[data-lang-switch] a, a[data-lang-link]").forEach(function (link) {
+    link.addEventListener("click", function (ev) {
+      if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      var current = null;
+      sections.forEach(function (section) {
+        if (section.getBoundingClientRect().top <= mastheadHeight + 1) current = section;
+      });
+      if (!current || !sections.length) return;
+      var box = current.getBoundingClientRect();
+      var tab = document.querySelector('[role="tab"][aria-selected="true"]');
+      try {
+        sessionStorage.setItem(PLACE_KEY, JSON.stringify({
+          id: current.id,
+          at: (mastheadHeight - box.top) / box.height,
+          tab: tab ? tab.id : null,
+          open: Array.prototype.map.call(document.querySelectorAll("main details[open]"), function (d) { return d.id; })
+        }));
+      } catch (e) {}
+    });
+  });
+
+  (function restorePlace() {
+    var place = null;
+    try {
+      place = JSON.parse(sessionStorage.getItem(PLACE_KEY));
+      sessionStorage.removeItem(PLACE_KEY);
+    } catch (e) {}
+    if (!place) return;
+    var target = document.getElementById(place.id);
+    if (!target || sections.indexOf(target) === -1) return;
+    (place.open || []).forEach(function (id) {
+      var details = document.getElementById(id);
+      if (details && details.tagName === "DETAILS") details.open = true;
+    });
+    var tab = place.tab && document.getElementById(place.tab);
+    if (tab) tab.click();
+    var box = target.getBoundingClientRect();
+    window.scrollTo({
+      top: box.top + window.scrollY + place.at * box.height - mastheadHeight,
+      behavior: "instant"
+    });
+  })();
 })();

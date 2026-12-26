@@ -1,7 +1,7 @@
 {
-  "name": "Izz al-Din Samir | Engineering Portfolio",
+  "name": "Izz al-Din Samir",
   "short_name": "Izz al-Din",
-  "description": "Systems, Network Operations & Security Engineering portfolio of Izz al-Din Samir.",
+  "description": "Portfolio of Izz al-Din Samir, communication engineer in Bucharest.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -15,7 +15,7 @@
       "purpose": "any"
     },
     {
-      "src": "/assets/img/icon-192.56f978fa.png",
+      "src": "/assets/img/icon-192.d643a4ce.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"

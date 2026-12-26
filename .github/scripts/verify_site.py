@@ -4,6 +4,7 @@
 Usage:
   python3 .github/scripts/verify_site.py            # Verify hashes, CSP compliance, EN/RO parity & links
   python3 .github/scripts/verify_site.py --rehash   # Recompute SHA-256 filename hashes after editing assets
+  python3 .github/scripts/verify_site.py --check-upstream   # Also compare the PR ledger with GitHub (network)
 """
 
 from __future__ import annotations
@@ -12,8 +13,10 @@ import argparse
 import hashlib
 import html.parser
 import json
+import os
 import re
 import sys
+import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -24,7 +27,8 @@ HTML_PAGES = [
     ROOT / "ro" / "index.html",
     ROOT / "ro" / "404.html",
 ]
-TEXT_REFS = HTML_PAGES + [ROOT / "site.webmanifest", ROOT / "assets"]
+# Closed by the project, but its commit reached main through a maintainer's PR.
+CARRIED_BY = {"dolthub/go-mysql-server/pull/3850": "dolthub/go-mysql-server/pull/3961"}
 HASHED_PATTERN = re.compile(r"^(.+)\.([0-9a-f]{8})\.(css|js|woff2|webp|png)$")
 
 
@@ -42,6 +46,8 @@ class PageInspector(html.parser.HTMLParser):
         self.script_buf: list[str] = []
         self.jsonld_blocks: list[str] = []
         self.local_refs: list[str] = []
+        self.merged_claims: list[str] = []
+        self._claim_tag: str | None = None
         self.hash_anchors: list[str] = []
         self.oss_rows: list[tuple[str, str]] = []
         self._in_oss_row = False
@@ -57,6 +63,9 @@ class PageInspector(html.parser.HTMLParser):
             self.html_lang = ad.get("lang")
         if "id" in ad and ad["id"]:
             self.ids.append(ad["id"])
+        if "data-merged-count" in ad:
+            self._claim_tag = tag
+            self.merged_claims.append("")
         if "style" in ad:
             self.inline_styles += 1
         if tag == "h1":
@@ -82,7 +91,7 @@ class PageInspector(html.parser.HTMLParser):
         if self._in_oss_row and tag == "a" and not self._cur_oss_href:
             self._cur_oss_href = ad.get("href", "")
 
-        for attr in ("href", "src"):
+        for attr in ("href", "src", "srcset"):
             val = ad.get(attr, "")
             if not val:
                 continue
@@ -97,8 +106,12 @@ class PageInspector(html.parser.HTMLParser):
     def handle_data(self, data: str) -> None:
         if self.in_script:
             self.script_buf.append(data)
+        if self._claim_tag:
+            self.merged_claims[-1] += data
 
     def handle_endtag(self, tag: str) -> None:
+        if tag == self._claim_tag:
+            self._claim_tag = None
         if tag == "script" and self.in_script:
             body = "".join(self.script_buf).strip()
             if self.script_type == "application/ld+json":
@@ -109,6 +122,11 @@ class PageInspector(html.parser.HTMLParser):
         if tag == "li" and self._in_oss_row:
             self.oss_rows.append((self._cur_oss_href, self._cur_oss_tags))
             self._in_oss_row = False
+
+
+def write_lf(path: Path, text: str) -> None:
+    """Write UTF-8 with LF endings on every platform, so hashes are reproducible."""
+    path.write_bytes(text.replace("\r\n", "\n").encode("utf-8"))
 
 
 def sha8(path: Path) -> str:
@@ -131,7 +149,7 @@ def rehash_assets() -> None:
                 txt = f.read_text(encoding="utf-8")
                 for old_name, new_name in replacements.items():
                     txt = txt.replace(old_name, new_name)
-                f.write_text(txt, encoding="utf-8")
+                write_lf(f, txt)
             m = HASHED_PATTERN.match(f.name)
             if not m:
                 continue
@@ -156,7 +174,7 @@ def rehash_assets() -> None:
             for old_name, new_name in replacements.items():
                 updated = updated.replace(old_name, new_name)
             if updated != txt:
-                t.write_text(updated, encoding="utf-8")
+                write_lf(t, updated)
                 print(f"Updated asset references in {t.relative_to(ROOT)}")
 
 
@@ -267,6 +285,25 @@ def verify() -> int:
         if en_home.oss_rows != ro_home.oss_rows:
             errors.append("EN and RO upstream open-source PR rows or filter tags are out of sync")
 
+    # 4b. The merged count is derived from the ledger, never typed independently
+    if en_home and ro_home:
+        merged = sum("merged" in tags.split() for _, tags in en_home.oss_rows)
+        for name, pi in (("index.html", en_home), ("ro/index.html", ro_home)):
+            if len(pi.merged_claims) < 2:
+                errors.append(f"{name}: expected the merged count in the hero and the open-source heading")
+            for claim in pi.merged_claims:
+                if re.findall(r"\d+", claim) != [str(merged)]:
+                    errors.append(f"{name}: '{claim.strip()}' disagrees with {merged} merged ledger rows")
+            description = re.search(r'name="description" content="([^"]*)"', (ROOT / name).read_text(encoding="utf-8"))
+            if not description or not re.search(rf"\b{merged} contribu", description.group(1)):
+                errors.append(f"{name}: meta description does not state {merged} contributions")
+        llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
+        if f"{merged} merged" not in llms:
+            errors.append(f"llms.txt does not state '{merged} merged'")
+        for href, _ in en_home.oss_rows:
+            if href not in llms:
+                errors.append(f"llms.txt is missing ledger entry {href}")
+
     # 5. CSS font URL integrity
     for css_file in (ROOT / "assets" / "css").glob("*.css"):
         css_txt = css_file.read_text(encoding="utf-8")
@@ -298,13 +335,46 @@ def verify() -> int:
     return 0
 
 
+def fetch_pr(ref: str) -> dict:
+    request = urllib.request.Request(
+        "https://api.github.com/repos/" + ref.replace("/pull/", "/pulls/"),
+        headers={"Accept": "application/vnd.github+json", "User-Agent": "portfolio-ledger-check"},
+    )
+    if os.environ.get("GITHUB_TOKEN"):
+        request.add_header("Authorization", f"Bearer {os.environ['GITHUB_TOKEN']}")
+    with urllib.request.urlopen(request, timeout=20) as response:
+        return json.load(response)
+
+
+def check_upstream() -> int:
+    """Compare every ledger row with its real state on GitHub."""
+    page = PageInspector()
+    page.feed((ROOT / "index.html").read_text(encoding="utf-8"))
+    stale = 0
+    for href, tags in page.oss_rows:
+        ref = href.removeprefix("https://github.com/")
+        pr = fetch_pr(CARRIED_BY.get(ref, ref))
+        actual = "merged" if pr["merged_at"] else pr["state"]
+        shown = tags.split()[0]
+        if actual != shown:
+            stale += 1
+            print(f"[STALE] {ref}: site says {shown}, GitHub says {actual}", file=sys.stderr)
+    if not stale:
+        print(f"[OK] All {len(page.oss_rows)} ledger rows match GitHub.")
+    return 1 if stale else 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--rehash", action="store_true", help="Update content-addressed asset filenames after edits")
+    ap.add_argument("--check-upstream", action="store_true", help="Also compare the PR ledger with GitHub")
     args = ap.parse_args()
     if args.rehash:
         rehash_assets()
-    return verify()
+    result = verify()
+    if args.check_upstream:
+        result = check_upstream() or result
+    return result
 
 
 if __name__ == "__main__":
