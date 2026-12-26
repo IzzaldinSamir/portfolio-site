@@ -1,35 +1,43 @@
-# Ezzulddin Al-Sammarraie
-> Telecommunications Engineer, Junior NOC, and DevOps / Systems Administrator based in Bucharest, Romania.
+# Izz al-Din Samir
+> Communication engineer in Bucharest. B.Sc. from the University of Technology – Iraq (2024, 1st of 33), currently a SMICES master's student at POLITEHNICA Bucharest, and creator of PrioNudge. 13 merged open-source contributions.
 
-Digital portfolio and verified engineering proof-of-work for Ezzulddin. Specializes in Network Operations, WireGuard VPN monitoring, Linux systems, Go, Java, Bash scripting, containerized infrastructure (Docker), observability (Prometheus/Grafana/Alertmanager), and upstream open-source infrastructure development.
-
-Verified open-source milestone: 13 upstream contributions merged, including Canonical LXD #18852, Kestra kestractl #165, and go-mysql-server #3850 carried forward into #3961 with original authorship preserved.
+Portfolio of Izz al-Din Samir (also indexed as Izzaldin Samir / Ezzulddin Al-Sammarraie). Open to network operations (NOC), Linux or security roles in Bucharest or remote. Works with WireGuard, Prometheus, Grafana, Alertmanager, Go, Rust, Java 21 and C11.
 
 ## Profiles & Contact
-- [Portfolio Website](https://ezzulddin.com): Personal terminal portfolio and verified contributions.
-- [GitHub Profile](https://github.com/IzzaldinSamir): Upstream open-source repositories and infrastructure labs.
-- [LinkedIn Profile](https://linkedin.com/in/izzaldinsamir): Professional network and background.
+- [Portfolio Website (English)](https://ezzulddin.com/): PrioNudge, infrastructure labs, and the full list of upstream pull requests.
+- [Portfolio Website (Română)](https://ezzulddin.com/ro/): Ediția în limba română a portofoliului tehnic.
+- [GitHub Profile](https://github.com/IzzaldinSamir): Public infrastructure labs, C11 systems software, and upstream open-source repositories.
+- [LinkedIn Profile](https://linkedin.com/in/izzaldinsamir): Professional background and direct networking.
+- Email: mailto:izzaldinsamir@gmail.com
 
-## Pinned Projects
-- [VPN NOC Operations Lab](https://github.com/IzzaldinSamir/vpn-noc-operations-lab): Site-to-site WireGuard operations lab with Prometheus, Grafana, Alertmanager, a custom Go exporter, ICMP/TCP/HTTP/DNS probes, nine alert rules, four controlled failure drills, an L1/L2 runbook, and full CI integration testing.
-- [OSS Order Fulfilment Lab](https://github.com/IzzaldinSamir/oss-order-fulfilment-lab): Telecom OSS service-order provisioning workflow in Java 21 featuring JDBC/PostgreSQL persistence, SOAP inventory integration, JUnit 5 test suite (74.9% coverage), Docker Compose, and L1/L2 operations runbook.
-- [IoT NOC Monitoring Lab](https://github.com/IzzaldinSamir/iot-noc-monitoring-lab): Multi-container Docker Compose observability stack featuring Mosquitto MQTT, Prometheus, Grafana, Go-based TCP/HTTP health checks, and ITIL L2 Wireshark triage runbooks.
-- [Portfolio Source Code](https://github.com/IzzaldinSamir/portfolio-site): Zero-framework, 100/100 Lighthouse performance portfolio deployed via Cloudflare Pages CI/CD.
+## Education
+- **Completed: B.Sc. in Communication Engineering**, specialisation in Optical Communication Systems. University of Technology – Iraq, Baghdad. Graduated 30 June 2024, ranked 1st of 33.
+- **In progress: master's, SMICES (Security Management of Informational and Communication Equipment and Systems)**. National University of Science and Technology POLITEHNICA Bucharest, Faculty of Electronics, Telecommunications and Information Technology. Taught in English.
 
-## Featured Open-Source Contributions
-- [Linux Foundation FabricOps #35](https://github.com/LF-Decentralized-Trust-labs/FabricOps/pull/35): Added YAML serialization support for fabricopsctl status CLI in Go (Shipped in v0.2.1).
-- [Desktop Audio Engine limusic #58](https://github.com/SimoHypers/limusic/pull/58): Implemented cross-platform webview zoom scaling controls in Tauri (Merged).
-- [Kubernetes Automation kprompt #113](https://github.com/kprompt/kprompt/pull/113): Implemented planner-level gatekeeper rejecting unsupported Kubernetes scale kinds in Go (Merged).
-- [AI Infrastructure Canvas API #25](https://github.com/JohannsenLum/canvas-api-mcp/pull/25): Hardened HTTP error handling and prevented credential token leakage in Python (Merged).
-- [Terminal UI LazyFTP #57](https://github.com/MawCeron/lazyftp/pull/57): Fixed visible row boundary calculation in terminal UI processes panel in Go (Merged).
-- [SQL Engine go-mysql-server #3850](https://github.com/dolthub/go-mysql-server/pull/3850): Replaced runtime binary-collation name checks with explicit metadata and added regression coverage across the collation table (Merged via [#3961](https://github.com/dolthub/go-mysql-server/pull/3961), with original authorship preserved).
-- [Security CLI Engine NexGuard #67](https://github.com/jbrahy/nexguard/pull/67): Added scriptable JSON output to quarantine listings, including stable empty-array output and regression coverage (Merged).
-- [Workflow Orchestration CLI kestractl #165](https://github.com/kestra-io/kestractl/pull/165): Added regression coverage locking bulk-update deletion to its safe opt-in default after the upstream behavior fix (Merged).
-- [Template Tooling viber #12](https://github.com/abits/viber/pull/12): Hardened remote template archive loading against unsafe paths and oversized extraction, with regression coverage (Merged).
-- [Canonical LXD #18852](https://github.com/canonical/lxd/pull/18852): Corrected operation-wait failure, timeout, and cancellation semantics across the LXD daemon and agent, with regression coverage across affected integration suites (Merged).
+## Product
+- [PrioNudge](https://prionudge.com/) ([Web App Beta](https://app.prionudge.com/), [Public Releases](https://github.com/IzzaldinSamir/prionudge-releases)): Independently designed, built and released local-first adaptive task planner, project management, and activity tracking application. Native Windows desktop edition built with Tauri v2, Rust, and embedded SQLite (WAL durability, global `Ctrl+Alt+Space` natural-language Quick Capture, prewarmed system tray, Tauri Minisign signature-verified updates) alongside an installable offline-capable IndexedDB Web App (Beta) with English and Romanian interfaces.
+
+## Systems & Network Operations Labs
+- [VPN NOC Operations Lab](https://github.com/IzzaldinSamir/vpn-noc-operations-lab): Site-to-site WireGuard operations lab using a shared Linux network namespace, custom Go Prometheus exporter (`wg show all dump`), Blackbox ICMP/TCP/HTTP/DNS synthetic probes, nine alert rules, Alertmanager JSONL webhook sink, four fault-injection drills (`tc` netem), CI `-race`/`promtool` tests, and L1/L2 runbook.
+- [OSS Order Fulfilment Engine](https://github.com/IzzaldinSamir/oss-order-fulfilment-lab): Framework-free Java 21 telecom service-order fulfilment engine with guarded FSM transitions (`RECEIVED -> VALIDATED -> INVENTORY_RESERVED -> COMPLETED / FAILED`), `orderId` idempotency, XXE/DTD-hardened 64 KiB XML parser, parameterized PostgreSQL/H2 JDBC persistence, SOAP 1.1 WireMock integration, JUnit 5 + JaCoCo CI tests, and L1/L2 runbook.
+- [IoT NOC Monitoring Lab](https://github.com/IzzaldinSamir/iot-noc-monitoring-lab): Multi-container observability stack monitoring dual-listener Eclipse Mosquitto MQTT brokers (TCP 1883 / WS 9001) with QoS 1 telemetry simulation, Mosquitto Exporter, cAdvisor, five Prometheus alert rules, provisioned Grafana dashboard, POSIX/Bash health and smoke checks (`iot-healthcheck.sh`), outage drills, and ITIL L2 `tcpdump`/Wireshark packet-triage runbook.
+- [C-SRS](https://github.com/IzzaldinSamir/c-srs): Dependency-free C11 terminal spaced-repetition application implementing the 19-parameter FSRS-5 scheduler, chronological review-log optimizer (central-difference gradients, Adam, 80/20 validation-loss gate), strict duplicate-key-rejecting JSON parser, crash-conscious atomic file replacement (`fsync` / `FlushFileBuffers`), and 164 C/x86-64 systems-programming cards.
+
+## Upstream Open-Source Contributions
+13 merged, 2 in review. Checked against GitHub on 26 December 2026.
+
+- [Canonical LXD #18852](https://github.com/canonical/lxd/pull/18852): Corrected operation-wait failure, timeout, and cancellation semantics across LXD daemon and agent with integration regression tests (Merged).
 - [Canonical LXD #19078](https://github.com/canonical/lxd/pull/19078): Added regression coverage ensuring restricted project operators retain instance root-volume visibility when custom storage volumes are shared (Merged).
-- [Canonical LXD #19083](https://github.com/canonical/lxd/pull/19083): Updated the VM guest agent to preserve existing template file permissions while retaining secure defaults for new files, with regression coverage for overwrite and create-only paths (In Review).
-- [Anki #5751](https://github.com/ankitects/anki/pull/5751): Proposed a TypeScript precision fix to preserve untouched image-occlusion mask positions on save, with eight regression tests (Open PR — awaiting review).
-- [LibreDesk #452](https://github.com/abhinavxd/libredesk/pull/452): Scoped incoming HTML email content to a light canvas in dark mode using Vue and SCSS/Tailwind utilities, preserving inline sender colours and readability (Merged; shipped in v2.9.0-rc.8).
-- [Media Extraction Engine #31](https://github.com/CuteTenshii/crunchyroll-downloader/pull/31): Rewrote memory allocation in Go to stream 7GB+ payloads directly to disk without OOM (Merged).
-- [Media Extraction Engine #79](https://github.com/CuteTenshii/crunchyroll-downloader/pull/79): Proposed fragment-by-fragment MP4 decryption in Go to keep memory use tied to fragment size rather than media length, with CENC/CBCS regression tests (Open PR — awaiting review).
+- [Canonical LXD #19083](https://github.com/canonical/lxd/pull/19083): Updated VM guest agent to preserve existing template file permissions while retaining secure defaults for new files (In Review).
+- [Dolt go-mysql-server #3850](https://github.com/dolthub/go-mysql-server/pull/3850): Replaced runtime binary-collation name checks with explicit collation metadata and table-wide regression tests (Merged via [#3961](https://github.com/dolthub/go-mysql-server/pull/3961) with original authorship preserved).
+- [FabricOps #35 (LF Decentralized Trust Labs)](https://github.com/LF-Decentralized-Trust-labs/FabricOps/pull/35): Implemented YAML serialization for Kubernetes-native status reporting in Go (Merged).
+- [Kestra kestractl #165](https://github.com/kestra-io/kestractl/pull/165): Added regression coverage locking bulk-update deletion to its safe opt-in default (Merged).
+- [NexGuard #67](https://github.com/jbrahy/nexguard/pull/67): Added scriptable JSON output to quarantine listings with stable empty-array output and regression coverage (Merged).
+- [viber #12](https://github.com/abits/viber/pull/12): Hardened remote template archive loading against unsafe paths and oversized extraction with regression tests (Merged).
+- [kprompt #113](https://github.com/kprompt/kprompt/pull/113): Enforced planner-level Kubernetes resource-scaling validation in Go (Merged).
+- [canvas-api-mcp #25](https://github.com/JohannsenLum/canvas-api-mcp/pull/25): Hardened HTTP error handling and prevented API credential leakage in Python (Merged).
+- [LibreDesk #452](https://github.com/abhinavxd/libredesk/pull/452): Scoped incoming HTML email content to an isolated light canvas in Dark Mode while preserving inline sender colors (Merged).
+- [limusic #58](https://github.com/SimoHypers/limusic/pull/58): Implemented cross-platform webview zoom scaling controls in Tauri for high-DPI displays (Merged).
+- [lazyftp #57](https://github.com/MawCeron/lazyftp/pull/57): Fixed visible row-boundary calculation in terminal UI processes panel in Go (Merged).
+- [crunchyroll-downloader #31](https://github.com/CuteTenshii/crunchyroll-downloader/pull/31): Streams large downloads directly to disk in Go instead of holding them in memory (Merged).
+- [Anki #5751](https://github.com/ankitects/anki/pull/5751): Proposed TypeScript precision fix preserving untouched image-occlusion mask coordinates on save with eight regression tests (Open PR).

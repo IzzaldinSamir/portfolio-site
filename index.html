@@ -1,413 +1,739 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Ezzulddin Al-Sammarraie | Telecommunications Engineer focused on NOC, WireGuard VPN operations, Linux, and network observability in Bucharest.">
-    <meta name="theme-color" content="#000000">
-    <meta name="color-scheme" content="dark">
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="manifest" href="/site.webmanifest">
-    <link rel="canonical" href="https://ezzulddin.com/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Izz al-Din Samir — Communication Engineer: Networks, Linux, Security</title>
+  <meta name="description" content="Communication engineer in Bucharest, first of 33 in the 2024 class. WireGuard and Linux labs built to fail, 13 contributions merged upstream, and PrioNudge.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#090B0E">
 
-    <!-- Open Graph / Social Preview -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://ezzulddin.com/">
-    <meta property="og:title" content="Ezzulddin Al-Sammarraie // NOC & Systems Engineer">
-    <meta property="og:description" content="Telecommunications Engineer building tested WireGuard, Linux, Go, and network observability systems.">
-    <meta property="og:image" content="https://ezzulddin.com/assets/social-preview-v2.png">
-    <meta property="og:image:type" content="image/png">
-    <meta property="og:image:width" content="1731">
-    <meta property="og:image:height" content="909">
-    <meta property="og:image:alt" content="Terminal-themed network operations graphic for Ezzulddin Al-Sammarraie, NOC and Systems Engineer.">
-    <meta property="og:site_name" content="Ezzulddin.sys">
+  <link rel="canonical" href="https://ezzulddin.com/">
+  <link rel="alternate" hreflang="en" href="https://ezzulddin.com/">
+  <link rel="alternate" hreflang="ro" href="https://ezzulddin.com/ro/">
+  <link rel="alternate" hreflang="x-default" href="https://ezzulddin.com/">
 
-    <!-- X / Twitter Social Preview -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Ezzulddin Al-Sammarraie // NOC & Systems Engineer">
-    <meta name="twitter:description" content="Telecommunications Engineer building tested WireGuard, Linux, Go, and network observability systems.">
-    <meta name="twitter:image" content="https://ezzulddin.com/assets/social-preview-v2.png">
-    <meta name="twitter:image:alt" content="Terminal-themed network operations graphic for Ezzulddin Al-Sammarraie, NOC and Systems Engineer.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/icon-192.d643a4ce.png">
+  <link rel="manifest" href="/site.webmanifest">
 
-    <!-- Structured Profile Data -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
+  <link rel="preload" href="/assets/fonts/geist-sans.67bf41ef.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/geist-mono.a3046bc7.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/monograph.a3d5a3f8.css">
+  <script src="/assets/js/theme-init.29c66f78.js"></script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Izz al-Din Samir">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:url" content="https://ezzulddin.com/">
+  <meta property="og:title" content="Izz al-Din Samir — Communication Engineer: Networks, Linux, Security">
+  <meta property="og:description" content="Communication engineer in Bucharest, first of 33 in the 2024 class. WireGuard and Linux labs built to fail, 13 contributions merged upstream, and PrioNudge.">
+  <meta property="og:image" content="https://ezzulddin.com/assets/img/social-preview.9704168b.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Izz al-Din Samir. I break networks on purpose. Then I write the runbook.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- alumniOf and hasCredential describe the completed degree; affiliation describes current enrolment. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
         "@type": "Person",
-        "name": "Ezzulddin Al-Sammarraie",
+        "@id": "https://ezzulddin.com/#person",
+        "name": "Izz al-Din Samir",
+        "alternateName": [
+          "Izzaldin Samir",
+          "Ezzulddin Al-Sammarraie"
+        ],
         "url": "https://ezzulddin.com/",
-        "jobTitle": "Telecommunications Engineer",
-        "description": "Telecommunications Engineer focused on NOC, WireGuard VPN operations, Linux, Go, and network observability.",
+        "jobTitle": "Communication Engineer",
+        "description": "Communication engineer in Bucharest, first of 33 in the 2024 class. WireGuard and Linux labs built to fail, 13 contributions merged upstream, and PrioNudge.",
         "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bucharest",
+          "addressCountry": "RO"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Technology – Iraq",
+          "address": {
             "@type": "PostalAddress",
-            "addressLocality": "Bucharest",
-            "addressCountry": "RO"
+            "addressLocality": "Baghdad",
+            "addressCountry": "IQ"
+          }
+        },
+        "hasCredential": {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "degree",
+          "educationalLevel": "Bachelor",
+          "name": "B.Sc. in Communication Engineering (Optical Communication Systems)",
+          "dateCreated": "2024-06-30",
+          "recognizedBy": {
+            "@type": "CollegeOrUniversity",
+            "name": "University of Technology – Iraq"
+          }
+        },
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "National University of Science and Technology POLITEHNICA Bucharest",
+          "description": "Current SMICES master’s student, degree in progress"
         },
         "sameAs": [
-            "https://github.com/IzzaldinSamir",
-            "https://linkedin.com/in/izzaldinsamir"
+          "https://github.com/IzzaldinSamir",
+          "https://linkedin.com/in/izzaldinsamir"
         ],
         "knowsAbout": [
-            "Network Operations",
-            "WireGuard VPN operations",
-            "Linux administration",
-            "DevOps",
-            "Prometheus and Grafana",
-            "Network observability"
+          "Network operations",
+          "Linux",
+          "WireGuard",
+          "Prometheus",
+          "Grafana",
+          "Go",
+          "Rust",
+          "Java",
+          "C",
+          "Information security"
         ]
-    }
-    </script>
-
-    <title>Ezzulddin Al-Sammarraie | NOC &amp; Systems Engineer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-black: #000000;
-            --term-bg: #050505;
-            --text-main: #E2E8F0;
-            --text-muted: #94A3B8;
-            --neon-cyan: #00E5FF;
-            --neon-pink: #FF0055;
-            --neon-green: #00FF66;
-            --border-color: #1E293B;
-            --git-merged: #a371f7; /* GitHub Purple */
-            --git-pending: #e3b341; /* GitHub Yellow */
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://prionudge.com/#app",
+        "name": "PrioNudge",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "Windows 10, Windows 11, Web Browser",
+        "url": "https://prionudge.com/",
+        "author": {
+          "@id": "https://ezzulddin.com/#person"
         }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            background-color: var(--bg-black);
-            color: var(--text-main);
-            font-family: 'JetBrains Mono', monospace;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-
-        .skip-link {
-            position: fixed;
-            top: -4rem;
-            left: 1rem;
-            z-index: 10;
-            padding: 0.6rem 0.9rem;
-            background: var(--neon-cyan);
-            color: var(--bg-black);
-            font-weight: 700;
-            border-radius: 4px;
-        }
-
-        .skip-link:focus-visible {
-            top: 1rem;
-            color: var(--bg-black);
-            text-shadow: none;
-            outline-color: var(--neon-pink);
-        }
-
-        .terminal-container {
-            width: 100%;
-            max-width: 850px;
-            background-color: var(--term-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05);
-            overflow: hidden;
-        }
-
-        .terminal-header {
-            background-color: #0F172A;
-            padding: 12px 20px;
-            display: flex;
-            align-items: center;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .mac-buttons {
-            display: flex;
-            gap: 8px;
-        }
-
-        .mac-button {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-        }
-        .close { background-color: #FF5F56; box-shadow: 0 0 5px rgba(255, 95, 86, 0.5); }
-        .minimize { background-color: #FFBD2E; box-shadow: 0 0 5px rgba(255, 189, 46, 0.5); }
-        .expand { background-color: #27C93F; box-shadow: 0 0 5px rgba(39, 201, 63, 0.5); }
-
-        .terminal-title {
-            flex-grow: 1;
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            letter-spacing: 1px;
-        }
-
-        .terminal-body {
-            padding: 40px;
-            line-height: 1.7;
-        }
-
-        .prompt {
-            color: var(--neon-cyan);
-            font-weight: 700;
-            text-shadow: 0 0 8px rgba(0, 229, 255, 0.3);
-        }
-
-        .command {
-            color: #ffffff;
-        }
-
-        .output {
-            color: var(--text-muted);
-            margin-top: 5px;
-            margin-bottom: 25px;
-        }
-
-        .sr-only {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            padding: 0;
-            margin: -1px;
-            overflow: hidden;
-            clip: rect(0, 0, 0, 0);
-            white-space: nowrap;
-            border: 0;
-        }
-
-        h1.title-name {
-            font-size: 2.2rem;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 5px;
-            letter-spacing: -1px;
-        }
-
-        .title-sub {
-            color: var(--text-muted);
-            font-size: 1rem;
-            margin: 0.83em 0 20px;
-            font-weight: 400;
-        }
-
-        a {
-            color: var(--neon-cyan);
-            text-decoration: none;
-            position: relative;
-            transition: all 0.2s ease;
-        }
-
-        a:hover, a:focus {
-            color: #ffffff;
-            text-shadow: 0 0 8px var(--neon-cyan);
-            outline: none;
-        }
-
-        a.highlight {
-            color: var(--neon-green);
-            border-bottom: 1px solid var(--neon-green);
-        }
-
-        a.highlight:hover, a.highlight:focus {
-            color: #ffffff;
-            text-shadow: 0 0 8px var(--neon-green);
-            border-bottom: 1px solid #ffffff;
-        }
-        
-        a:focus-visible {
-            outline: 2px solid var(--neon-pink);
-            outline-offset: 4px;
-            border-radius: 2px;
-        }
-
-        ul {
-            list-style-type: none;
-        }
-
-        li {
-            margin-bottom: 16px;
-            position: relative;
-            padding-left: 20px;
-        }
-
-        li::before {
-            content: '>';
-            position: absolute;
-            left: 0;
-            color: var(--neon-pink);
-            font-weight: bold;
-        }
-
-        /* --- Custom GitHub Badges --- */
-        .status {
-            display: inline-block;
-            font-size: 0.75rem;
-            padding: 2px 8px;
-            margin-left: 6px;
-            border-radius: 4px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            vertical-align: middle;
-        }
-        .status.merged {
-            color: var(--git-merged);
-            border: 1px solid var(--git-merged);
-            background: rgba(163, 113, 247, 0.1);
-            box-shadow: 0 0 8px rgba(163, 113, 247, 0.2);
-        }
-        .status.pending {
-            color: var(--git-pending);
-            border: 1px solid var(--git-pending);
-            background: rgba(227, 179, 65, 0.1);
-            box-shadow: 0 0 8px rgba(227, 179, 65, 0.2);
-        }
-
-        .cursor {
-            display: inline-block;
-            width: 10px;
-            height: 1.2em;
-            background-color: var(--text-main);
-            vertical-align: middle;
-            animation: blink 1s step-end infinite;
-        }
-
-        @keyframes blink {
-            50% { opacity: 0; }
-        }
-
-        @media (max-width: 600px) {
-            body { font-size: 0.85rem; }
-            .terminal-body { padding: 25px 15px; line-height: 1.6; }
-            h1.title-name { font-size: 1.5rem; }
-            .title-sub { font-size: 0.85rem; margin-bottom: 15px; }
-            .status { margin-top: 4px; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                scroll-behavior: auto !important;
-                transition-duration: 0.01ms !important;
-            }
-        }
-    </style>
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
+  <a class="skip-link" id="skip-to-main" href="#main-content">Skip to main content</a>
 
-    <a class="skip-link" href="#main-content">Skip to portfolio content</a>
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="icon-monogram" viewBox="0 0 64 64">
+        <rect width="64" height="64" rx="14" fill="#090B0E"/>
+        <rect x="2.5" y="2.5" width="59" height="59" rx="11.5" fill="#10151C" stroke="#263140" stroke-width="2"/>
+        <rect x="17" y="18" width="6" height="28" rx="2" fill="#EEF1F5"/>
+        <path d="M31 21a3 3 0 0 1 3-3h11a3 3 0 1 1 0 6H36v5h8a6 6 0 0 1 0 12H33a3 3 0 1 1 0-6h10v-1h-8a4 4 0 0 1-4-4V21Z" fill="#30D3A4"/>
+        <circle cx="20" cy="13" r="2.2" fill="#30D3A4"/>
+      </symbol>
+      <symbol id="icon-mail" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2.5" y="4.25" width="15" height="11.5" rx="2.2"/>
+        <path d="m3.5 5.5 6.5 4.75L16.5 5.5"/>
+      </symbol>
+      <symbol id="icon-copy" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="7" y="7" width="9.5" height="9.5" rx="1.8"/>
+        <path d="M4.5 13H4a1.5 1.5 0 0 1-1.5-1.5V4A1.5 1.5 0 0 1 4 2.5h7.5A1.5 1.5 0 0 1 13 4v.5"/>
+      </symbol>
+      <symbol id="icon-github" viewBox="0 0 20 20" fill="currentColor">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M10 1.8a8.2 8.2 0 0 0-2.59 15.98c.41.08.56-.18.56-.4 0-.2-.01-.85-.01-1.54-2.06.38-2.59-.5-2.75-.96-.09-.24-.49-.96-.84-1.15-.29-.16-.7-.54-.01-.55.65-.01 1.11.6 1.27.85.74 1.24 1.92.89 2.39.68.07-.53.29-.89.52-1.1-1.82-.21-3.73-.91-3.73-4.05 0-.89.32-1.63.84-2.2-.08-.21-.37-1.05.08-2.18 0 0 .69-.22 2.26.84a7.77 7.77 0 0 1 4.12 0c1.57-1.06 2.26-.84 2.26-.84.45 1.13.16 1.97.08 2.18.52.57.84 1.31.84 2.2 0 3.15-1.92 3.84-3.75 4.05.3.25.56.74.56 1.5 0 1.08-.01 1.95-.01 2.22 0 .22.15.48.56.4A8.2 8.2 0 0 0 10 1.8Z"/>
+      </symbol>
+      <symbol id="icon-linkedin" viewBox="0 0 20 20" fill="currentColor">
+        <path d="M4.75 3.2a1.55 1.55 0 1 0 0 3.1 1.55 1.55 0 0 0 0-3.1ZM3.4 7.6h2.7v9H3.4v-9Zm4.4 0h2.58v1.23h.04c.36-.68 1.24-1.4 2.55-1.4 2.73 0 3.23 1.8 3.23 4.13v5.04h-2.7v-4.47c0-1.07-.02-2.44-1.49-2.44-1.49 0-1.72 1.16-1.72 2.36v4.55H7.8v-9Z"/>
+      </symbol>
+      <symbol id="icon-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5.5 3.5h7v7"/>
+        <path d="M12.2 3.8 3.8 12.2"/>
+      </symbol>
+      <symbol id="icon-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m4 6 4 4 4-4"/>
+      </symbol>
+      <symbol id="icon-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="10" cy="10" r="3.6"/>
+        <path d="M10 2.3v1.9M10 15.8v1.9M2.3 10h1.9M15.8 10h1.9M4.55 4.55l1.35 1.35M14.1 14.1l1.35 1.35M15.45 4.55 14.1 5.9M5.9 14.1l-1.35 1.35"/>
+      </symbol>
+      <symbol id="icon-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16.2 12.4A6.7 6.7 0 0 1 7.6 3.8a6.75 6.75 0 1 0 8.6 8.6Z"/>
+      </symbol>
+      <symbol id="icon-menu" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+        <path d="M3.25 6h13.5M3.25 10h13.5M3.25 14h13.5"/>
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+        <path d="m5 5 10 10M15 5 5 15"/>
+      </symbol>
+    </defs>
+  </svg>
 
-    <main id="main-content" class="terminal-container" tabindex="-1" aria-label="Ezzulddin Al-Sammarraie's terminal portfolio">
-        <div class="terminal-header" aria-hidden="true">
-            <div class="mac-buttons">
-                <div class="mac-button close"></div>
-                <div class="mac-button minimize"></div>
-                <div class="mac-button expand"></div>
+  <header class="masthead" id="masthead">
+    <div class="container masthead__inner">
+      <a class="brand" id="nav-brand" href="#top" aria-label="Izz al-Din Samir — Back to top">
+        <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#icon-monogram"/></svg>
+        <span class="brand__name">Izz al-Din Samir</span>
+      </a>
+
+      <nav class="masthead__nav" aria-label="Primary sections">
+        <a class="masthead__link" href="#prionudge">PrioNudge</a>
+        <a class="masthead__link" href="#systems">Labs</a>
+        <a class="masthead__link" href="#open-source">Open source</a>
+        <a class="masthead__link" href="#education">Education</a>
+        <a class="masthead__link" href="#contact">Contact</a>
+      </nav>
+
+      <div class="masthead__controls">
+        <nav class="lang-switch" aria-label="Language selection" data-lang-switch>
+          <a class="lang-switch__item" id="lang-en" href="/" lang="en" hreflang="en" aria-current="page" aria-label="EN — English">EN</a>
+          <a class="lang-switch__item" id="lang-ro" href="/ro/" lang="ro" hreflang="ro" aria-label="RO — Română">RO</a>
+        </nav>
+        <button type="button" class="theme-btn" id="theme-toggle" data-js-only data-theme-toggle data-label-light="Switch to light theme" data-label-dark="Switch to dark theme" aria-label="Switch to light theme">
+          <svg class="theme-btn__sun" aria-hidden="true" focusable="false"><use href="#icon-sun"/></svg>
+          <svg class="theme-btn__moon" aria-hidden="true" focusable="false"><use href="#icon-moon"/></svg>
+        </button>
+
+        <!--email_off--><a class="btn btn--surface btn--sm masthead__cta" id="masthead-contact-cta" href="mailto:izzaldinsamir@gmail.com">Email me</a><!--/email_off-->
+
+        <details class="mobile-nav" id="mobile-nav">
+          <summary class="mobile-nav__btn" id="mobile-nav-toggle" aria-label="Toggle section menu">
+            <svg class="mobile-nav__icon-open" aria-hidden="true" focusable="false"><use href="#icon-menu"/></svg>
+            <svg class="mobile-nav__icon-close" aria-hidden="true" focusable="false"><use href="#icon-close"/></svg>
+          </summary>
+          <nav class="mobile-nav__panel" aria-label="Mobile sections">
+            <a class="mobile-nav__link" href="#prionudge">PrioNudge</a>
+            <a class="mobile-nav__link" href="#systems">Labs</a>
+            <a class="mobile-nav__link" href="#open-source">Open source</a>
+            <a class="mobile-nav__link" href="#education">Education</a>
+            <a class="mobile-nav__link" href="#contact">Contact</a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+
+    <section class="hero" id="top" aria-labelledby="hero-heading">
+      <div class="container">
+        <h1 class="hero__title" id="hero-heading">
+          <span class="hero__name">Izz al-Din Samir<span class="hero__role">, communication engineer, Bucharest</span></span>
+          <span class="hero__statement"><span class="hero__line">I break networks on purpose.</span> <span class="hero__line">Then I write the runbook.</span></span>
+        </h1>
+
+        <div class="hero__grid">
+          <div>
+            <p class="hero__lead">I’m open to network operations, Linux and security roles, in Bucharest or remote. I’m also studying for a master’s in security management at POLITEHNICA Bucharest.</p>
+            <div class="hero__actions">
+            <!--email_off--><a class="btn btn--primary" id="hero-email-btn" href="mailto:izzaldinsamir@gmail.com"><svg class="btn__icon" aria-hidden="true" focusable="false"><use href="#icon-mail"/></svg><span>Email me</span></a>
+            <button type="button" class="btn btn--surface btn--copy" id="hero-copy-email" data-js-only data-copy-email="izzaldinsamir@gmail.com" data-label-default="Copy address" data-label-copied="Copied"><svg class="btn__icon" aria-hidden="true" focusable="false"><use href="#icon-copy"/></svg><span data-copy-label>Copy address</span></button><!--/email_off-->
+            <a class="btn btn--surface" id="hero-linkedin" href="https://linkedin.com/in/izzaldinsamir" target="_blank" rel="noopener noreferrer"><svg class="btn__icon" aria-hidden="true" focusable="false"><use href="#icon-linkedin"/></svg><span>LinkedIn</span></a>
+            <a class="btn btn--surface" id="hero-github" href="https://github.com/IzzaldinSamir" target="_blank" rel="noopener noreferrer"><svg class="btn__icon" aria-hidden="true" focusable="false"><use href="#icon-github"/></svg><span>GitHub</span></a>
             </div>
-            <div class="terminal-title">bash -- ezzulddin@noc-server:~</div>
+          </div>
+          <dl class="facts">
+            <div class="facts__row"><dt>1st of 33</dt><dd>2024 class in Communication Engineering, University of Technology – Iraq</dd></div>
+            <div class="facts__row"><dt data-merged-count>13 merged</dt><dd>open-source contributions, including Canonical LXD, Dolt and LibreDesk</dd></div>
+            <div class="facts__row"><dt>PrioNudge</dt><dd>a task planner I built alone and released for Windows and the web</dd></div>
+          </dl>
         </div>
 
-        <div class="terminal-body">
-            <h1 class="title-name">Ezzulddin Al-Sammarraie</h1>
-            <p class="title-sub">Telecommunications Engineer | M.Sc. Student in Security Management @ UPB</p>
+        <div class="drill">
+          <div class="drill__plot">
+            <svg class="drill__svg" viewBox="0 0 1000 100" preserveAspectRatio="none" role="img" aria-label="Round-trip time through the tunnel: flat, then a jump to 300 milliseconds above the 200 millisecond alert threshold, then back to normal after recovery.">
+              <path class="trace-area" d="M80 92V12H770V92Z"/>
+              <path class="trace-limit" d="M0 38.7H1000"/>
+              <path class="trace-tick" d="M80 92V100M310 12V100M540 12V100M770 92V100"/>
+              <path class="trace trace--ok" d="M0 92H80M770 92H1000"/>
+              <path class="trace trace--bad" d="M80 92V12H770V92"/>
+            </svg>
+            <span class="drill__limit" aria-hidden="true">200 ms<span class="limit-long"> alert threshold</span></span>
+          </div>
+          <ol class="drill__steps">
+            <li><strong>Break it.</strong> <code>tc netem</code> adds 300 ms of delay to <code>wg0</code>.</li>
+            <li><strong>Get paged.</strong> <code>VPNProbeLatencyHigh</code> fires after 2 minutes over the limit.</li>
+            <li><strong>Work the runbook.</strong> Triage, find the cause, decide whether to escalate.</li>
+            <li><strong>Recover.</strong> The alert resolves and the incident is on file.</li>
+          </ol>
+          <p class="drill__caption">The high-latency drill from my <a href="#lab-vpn">VPN lab</a>. A schematic, not a recording.</p>
+        </div>
+      </div>
+    </section>
 
-            <section aria-labelledby="profile-heading">
-                <h2 id="profile-heading" class="sr-only">Professional profile</h2>
-                <div>
-                    <span class="prompt" aria-hidden="true">ezzulddin@noc:~$</span> <span class="command">cat info.txt</span>
-                </div>
-                <div class="output">
-                    Location: Bucharest, Romania<br>
-                    Focus: <span style="color: var(--neon-green)">Network Operations (NOC), VPN Monitoring, Linux &amp; DevOps</span><br>
-                    Open source: <span style="color: var(--neon-green)">13 merged upstream contributions</span>
-                </div>
-            </section>
+    <section class="section section--band" id="prionudge" aria-labelledby="prionudge-heading">
+      <div class="container">
+        <div class="intro">
+          <h2 class="section-title" id="prionudge-heading">PrioNudge keeps your plans on your own machine.</h2>
+          <div>
+            <p class="prose prose--lg">I designed, built and released it alone. The Windows app runs on Tauri, Rust and SQLite. The web app (Beta) works offline and stores its data in the browser.</p>
+            <div class="links prose">
+              <a class="link-arrow" id="pn-link-site" href="https://prionudge.com/" target="_blank" rel="noopener noreferrer"><span>prionudge.com</span><svg aria-hidden="true" focusable="false"><use href="#icon-ext"/></svg></a>
+              <a class="link-arrow" id="pn-link-webapp" href="https://app.prionudge.com/" target="_blank" rel="noopener noreferrer"><span>Open the web app</span><svg aria-hidden="true" focusable="false"><use href="#icon-ext"/></svg></a>
+              <a class="link-arrow" id="pn-link-releases" href="https://github.com/IzzaldinSamir/prionudge-releases/releases" target="_blank" rel="noopener noreferrer"><span>Releases</span><svg aria-hidden="true" focusable="false"><use href="#icon-ext"/></svg></a>
+            </div>
+          </div>
+        </div>
 
-            <section aria-labelledby="projects-heading">
-                <h2 id="projects-heading" class="sr-only">Selected projects and labs</h2>
-                <div>
-                    <span class="prompt" aria-hidden="true">ezzulddin@noc:~$</span> <span class="command">cat projects.txt</span>
-                </div>
-                <div class="output">
-                    <ul>
-                        <li><a href="https://prionudge.ezzulddin.com/" target="_blank" rel="noopener noreferrer" class="highlight">PrioNudge</a>: Local-first, keyboard-first Windows task manager built with Tauri, Rust, and SQLite, featuring Quick Capture, focus and activity tracking, tray controls, and signature-verified automatic updates.</li>
-                        <li><a href="https://github.com/IzzaldinSamir/vpn-noc-operations-lab" target="_blank" rel="noopener noreferrer" class="highlight">VPN NOC Operations Lab</a>: Site-to-site WireGuard lab with Prometheus, Grafana, Alertmanager, a custom Go exporter, ICMP/TCP/HTTP/DNS probes, nine alert rules, four controlled failure drills, an L1/L2 runbook, and full CI integration testing.</li>
-                        <li><a href="https://github.com/IzzaldinSamir/oss-order-fulfilment-lab" target="_blank" rel="noopener noreferrer" class="highlight">OSS Order Fulfilment Lab</a>: Telecom OSS service-order provisioning workflow in Java 21 with PostgreSQL persistence, SOAP inventory integration, JUnit 5 test suite (74.9% coverage), and L1/L2 operations runbook.</li>
-                        <li><a href="https://github.com/IzzaldinSamir/iot-noc-monitoring-lab" target="_blank" rel="noopener noreferrer" class="highlight">IoT NOC Monitoring Lab</a>: Multi-container observability stack (Docker, Mosquitto MQTT, Prometheus, Grafana) with custom Go health check probes and Wireshark L2 incident triage runbooks.</li>
-                    </ul>
-                </div>
-            </section>
+        <div class="stage">
+          <div class="stage__tabs" role="tablist" aria-label="PrioNudge screens" data-stage-tabs data-js-only>
+            <button type="button" class="stage__tab" role="tab" id="tab-pn-today" aria-selected="true" aria-controls="panel-pn-today" tabindex="0">Today</button>
+            <button type="button" class="stage__tab" role="tab" id="tab-pn-capture" aria-selected="false" aria-controls="panel-pn-capture" tabindex="-1">Quick capture</button>
+            <button type="button" class="stage__tab" role="tab" id="tab-pn-tracker" aria-selected="false" aria-controls="panel-pn-tracker" tabindex="-1">Tracker</button>
+          </div>
+          <div class="stage__viewport">
+            <div class="stage__panel" id="panel-pn-today" role="tabpanel" aria-labelledby="tab-pn-today">
+              <figure>
+                <picture>
+                  <source media="(max-width: 699px)" srcset="/assets/img/prionudge-today-mobile.1635d505.webp" width="780" height="1240">
+                  <img class="stage__img" src="/assets/img/prionudge-today.1d5bed8a.webp" width="1600" height="1000" alt="PrioNudge Today view: a daily load meter above task lists grouped into Now and Next." loading="lazy" decoding="sync">
+                </picture>
+                <figcaption class="stage__caption"><strong>Today</strong> weighs what you planned against the hours you have. <span class="on-wide">Windows app.</span><span class="on-phone">Web app (Beta) on a phone, with sample data.</span></figcaption>
+              </figure>
+            </div>
+            <div class="stage__panel" id="panel-pn-capture" role="tabpanel" aria-labelledby="tab-pn-capture" hidden>
+              <figure>
+                <picture>
+                  <source media="(max-width: 699px)" srcset="/assets/img/prionudge-capture-mobile.4ddd5f64.webp" width="780" height="1240">
+                  <img class="stage__img" src="/assets/img/prionudge-capture.48781997.webp" width="1440" height="990" alt="PrioNudge quick capture: a typed line with a date, duration and priority, and the parsed result underneath." loading="lazy" decoding="sync">
+                </picture>
+                <figcaption class="stage__caption"><strong>Quick capture</strong> turns one typed line into a date, a duration and a priority.<span class="on-wide"> On Windows, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> opens it from anywhere.</span> <span class="on-wide">Windows app.</span><span class="on-phone">Web app (Beta) on a phone, with sample data.</span></figcaption>
+              </figure>
+            </div>
+            <div class="stage__panel" id="panel-pn-tracker" role="tabpanel" aria-labelledby="tab-pn-tracker" hidden>
+              <figure>
+                <picture>
+                  <source media="(max-width: 699px)" srcset="/assets/img/prionudge-tracker-mobile.af8e8df4.webp" width="780" height="1240">
+                  <img class="stage__img" src="/assets/img/prionudge-tracker.ff63777a.webp" width="1600" height="1000" alt="PrioNudge Activity Tracker: activities with daily targets, progress bars and seven-day totals." loading="lazy" decoding="sync">
+                </picture>
+                <figcaption class="stage__caption"><strong>Tracker</strong> compares daily targets with the time you really spent. <span class="on-wide">Windows app.</span><span class="on-phone">Web app (Beta) on a phone, with sample data.</span></figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
 
-            <section aria-labelledby="contributions-heading">
-                <h2 id="contributions-heading" class="sr-only">Open source contributions</h2>
-                <div>
-                    <span class="prompt" aria-hidden="true">ezzulddin@noc:~$</span> <span class="command">ls -la /open_source/</span>
-                </div>
-                <div class="output">
-                    <ul>
-                    <li><a href="https://github.com/canonical/lxd/pull/18852" target="_blank" rel="noopener noreferrer" class="highlight">Canonical (LXD)</a>: Corrected operation-wait failure, timeout, and cancellation semantics across the LXD daemon and agent, with regression coverage across affected integration suites. <span class="status merged">MERGED</span></li>
+        <div class="pn-notes">
+          <div>
+            <h3 class="sub-title">Two trade-offs I made</h3>
+            <p class="prose"><strong>Updates are signed, the installer isn’t yet.</strong> The app verifies every in-app update with a Minisign signature before installing it. The first download has no Authenticode certificate, so Windows may show a SmartScreen warning, and the product site says so.</p>
+            <p class="prose"><strong>A browser can delete its own storage.</strong> The Windows app keeps an SQLite file with automatic backups. The web app can’t promise that, especially on iOS, so it offers JSON export and says why you should use it.</p>
+          </div>
+          <dl class="spec">
+            <div><dt>Windows</dt><dd>Tauri v2, Rust, SQLite in WAL mode</dd></div>
+            <div><dt>Web</dt><dd>IndexedDB, installable, works offline</dd></div>
+            <div><dt>Network</dt><dd>Update and licence checks. Google Calendar only if you turn it on</dd></div>
+            <div><dt>Languages</dt><dd>English and Romanian</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
 
-                    <li><a href="https://github.com/canonical/lxd/pull/19078" target="_blank" rel="noopener noreferrer" class="highlight">Canonical (LXD)</a>: Added regression coverage ensuring restricted project operators retain instance root-volume visibility when custom storage volumes are shared. <span class="status merged">MERGED</span></li>
+    <section class="section" id="systems" aria-labelledby="systems-heading">
+      <div class="container">
+        <div class="intro">
+          <h2 class="section-title" id="systems-heading">Labs built to fail.</h2>
+          <p class="prose prose--lg">These three labs simulate the systems a NOC looks after. Each one starts with Docker Compose, is tested in CI and comes with a runbook.</p>
+        </div>
 
-                    <li><a href="https://github.com/canonical/lxd/pull/19083" target="_blank" rel="noopener noreferrer" class="highlight">Canonical (LXD)</a>: Updated the VM guest agent to preserve existing template file permissions while retaining secure defaults for new files, with regression coverage for overwrite and create-only paths. <span class="status pending">IN REVIEW</span></li>
-
-                    <li><a href="https://github.com/LF-Decentralized-Trust-labs/FabricOps/pull/35" target="_blank" rel="noopener noreferrer" class="highlight">Linux Foundation (FabricOps)</a>: Implemented YAML serialization for Kubernetes-native status reporting in Go (Shipped in v0.2.1). <span class="status merged">MERGED</span></li>
-
-                    <li><a href="https://github.com/ankitects/anki/pull/5751" target="_blank" rel="noopener noreferrer" class="highlight">Anki</a>: Proposed a TypeScript precision fix to preserve untouched image-occlusion mask positions on save, with eight regression tests. <span class="status pending" title="Awaiting review">OPEN PR</span></li>
-
-                    <li><a href="https://github.com/SimoHypers/limusic/pull/58" target="_blank" rel="noopener noreferrer" class="highlight">Desktop Audio Engine (limusic)</a>: Implemented cross-platform webview zoom scaling controls in Tauri for high-DPI displays. <span class="status merged">MERGED</span></li>
-                    
-                    <li><a href="https://github.com/JohannsenLum/canvas-api-mcp/pull/25" target="_blank" rel="noopener noreferrer" class="highlight">AI Infrastructure (MCP)</a>: Implemented secure HTTP error handling and Python regression tests to prevent credential leakage. <span class="status merged">MERGED</span></li>
-                    
-                    <li><a href="https://github.com/kprompt/kprompt/pull/113" target="_blank" rel="noopener noreferrer" class="highlight">Kubernetes (kprompt)</a>: Enforced strict resource-scaling validation in Go to prevent late-stage executor failures. <span class="status merged">MERGED</span></li>
-                    
-                    <li><a href="https://github.com/MawCeron/lazyftp/pull/57" target="_blank" rel="noopener noreferrer" class="highlight">LazyFTP</a>: Fixed core UI order-of-operation rendering logic in a Go-based Terminal interface. <span class="status merged">MERGED</span></li>
-
-                    <li><a href="https://github.com/dolthub/go-mysql-server/pull/3850" target="_blank" rel="noopener noreferrer" class="highlight">SQL Engine (go-mysql-server)</a>: Replaced runtime binary-collation name checks with explicit metadata and added regression coverage across the collation table. Merged via <a href="https://github.com/dolthub/go-mysql-server/pull/3961" target="_blank" rel="noopener noreferrer" class="highlight">#3961</a>. <span class="status merged">MERGED</span></li>
-
-                    <li><a href="https://github.com/jbrahy/nexguard/pull/67" target="_blank" rel="noopener noreferrer" class="highlight">Security CLI Engine (nexguard)</a>: Added scriptable JSON output to quarantine listings, including stable empty-array output and regression coverage. <span class="status merged">MERGED</span></li>
-
-                    <li><a href="https://github.com/kestra-io/kestractl/pull/165" target="_blank" rel="noopener noreferrer" class="highlight">Workflow Orchestration CLI (kestractl)</a>: Added regression coverage locking bulk-update deletion to its safe opt-in default after the upstream behavior fix. <span class="status merged">MERGED</span></li>
-
-                    <li><a href="https://github.com/abits/viber/pull/12" target="_blank" rel="noopener noreferrer" class="highlight">Template Tooling (viber)</a>: Hardened remote template archive loading against unsafe paths and oversized extraction, with regression coverage. <span class="status merged">MERGED</span></li>
-
-                    <li><a href="https://github.com/abhinavxd/libredesk/pull/452" target="_blank" rel="noopener noreferrer" class="highlight">LibreDesk</a>: Scoped incoming HTML email content to a light canvas in Dark Mode using Vue and SCSS/Tailwind utilities, preserving inline sender colours and readability (Shipped in v2.9.0-rc.8). <span class="status merged">MERGED</span></li>
-                    
-                    <li><a href="https://github.com/CuteTenshii/crunchyroll-downloader/pull/31" target="_blank" rel="noopener noreferrer" class="highlight">Media Extraction Engine</a>: Rewrote memory allocation in Go to stream 7GB+ payloads directly to disk, mitigating OS-level OOM crashes (Shipped in v1.3.0). <span class="status merged">MERGED</span></li>
-                    <li><a href="https://github.com/CuteTenshii/crunchyroll-downloader/pull/79" target="_blank" rel="noopener noreferrer" class="highlight">Media Extraction Engine</a>: Proposed fragment-by-fragment MP4 decryption in Go to keep memory use tied to fragment size rather than media length, with CENC/CBCS regression tests. <span class="status pending" title="Awaiting review">OPEN PR</span></li>
-                    </ul>
-                </div>
-            </section>
-
-            <section aria-labelledby="contact-heading">
-                <h2 id="contact-heading" class="sr-only">Contact</h2>
-                <div>
-                    <span class="prompt" aria-hidden="true">ezzulddin@noc:~$</span> <span class="command">ping contacts</span>
-                </div>
-                <nav class="output" aria-label="Contact links">
-                    [<a href="https://github.com/IzzaldinSamir" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">GITHUB</a>] &nbsp;&nbsp;&nbsp;
-                    [<a href="https://linkedin.com/in/izzaldinsamir" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">LINKEDIN</a>] &nbsp;&nbsp;&nbsp;
-                    [<a href="mailto:izzaldinsamir@gmail.com" aria-label="Send an email">EMAIL</a>]
-                </nav>
-            </section>
-
+        <article class="lab" id="lab-vpn">
+          <div class="lab__head">
             <div>
-                <span class="prompt" aria-hidden="true">ezzulddin@noc:~$</span> <span class="cursor" aria-hidden="true"></span>
+              <h3 class="sub-title">VPN NOC Operations Lab</h3>
+              <p class="stack">Stack: WireGuard, Go, Prometheus, Alertmanager, Grafana</p>
             </div>
-        </div>
-    </main>
+            <div>
+              <p class="prose">Two sites joined by a WireGuard tunnel. The probes share Site A’s network namespace, so they see the same interface and routes I would have to troubleshoot. Four scripted drills break it in different places.</p>
+              <p class="prose"><a class="link-arrow" id="link-vpn-repo" href="https://github.com/IzzaldinSamir/vpn-noc-operations-lab" target="_blank" rel="noopener noreferrer"><span>Code and runbook</span><svg aria-hidden="true" focusable="false"><use href="#icon-ext"/></svg></a></p>
+            </div>
+          </div>
+          <div class="topo">
+            <svg class="topo__wide" viewBox="0 0 1120 562" role="img" aria-labelledby="topo-w-t topo-w-d"><title id="topo-w-t">VPN lab topology</title><desc id="topo-w-d">Site A runs a Blackbox exporter and a custom Go exporter in one network namespace with the wg0 interface at 10.77.0.1. ICMP, TCP, HTTP and DNS probes cross a WireGuard tunnel on UDP port 51820 to Site B at 10.77.0.2, which runs an HTTP health service and dnsmasq. Prometheus scrapes both exporters every 10 seconds, evaluates 9 alert rules and sends alerts to Alertmanager, which posts to a Go webhook that writes alerts.jsonl. Grafana reads from Prometheus. Four numbered markers show where the drills inject faults: 1 the wg0 interface at Site A, 2 Site B, 3 the HTTP service, 4 dnsmasq.</desc>
+              <rect class="t-site" x=".5" y=".5" width="360" height="290" rx="14"/>
+              <text class="t-title" x="36" y="38">Site A</text>
+              <text class="t-note" x="100" y="37.5">one network namespace</text>
+              <rect class="t-site" x="759.5" y=".5" width="360" height="290" rx="14"/>
+              <text class="t-title" x="880" y="38">Site B</text>
+              <text class="t-note" x="944" y="37.5">remote service</text>
+              <rect class="t-tunnel" x="360" y="88" width="400" height="112"/>
+              <ellipse class="t-tunnel-end" cx="760" cy="144" rx="9" ry="56"/>
+              <ellipse class="t-tunnel-end" cx="360" cy="144" rx="9" ry="56"/>
+              <text class="t-name" x="560" y="62" text-anchor="middle">WireGuard tunnel</text>
+              <text class="t-mono" x="560" y="228" text-anchor="middle">UDP :51820, 10.77.0.1 → 10.77.0.2</text>
+              <text class="t-mono t-mono--accent" x="384" y="114.5">ICMP echo</text>
+              <path class="t-lane" d="M486 110H736"/>
+              <polygon class="t-head" points="742,110 733,105 733,115"/>
+              <text class="t-mono t-mono--accent" x="384" y="137.5">TCP :8080</text>
+              <path class="t-lane" d="M486 133H736"/>
+              <polygon class="t-head" points="742,133 733,128 733,138"/>
+              <text class="t-mono t-mono--accent" x="384" y="160.5">GET /health</text>
+              <path class="t-lane" d="M486 156H736"/>
+              <polygon class="t-head" points="742,156 733,151 733,161"/>
+              <text class="t-mono t-mono--accent" x="384" y="183.5">DNS A</text>
+              <path class="t-lane" d="M486 179H736"/>
+              <polygon class="t-head" points="742,179 733,174 733,184"/>
+              <rect class="t-box" x="36" y="78" width="204" height="72" rx="9"/><text class="t-name" x="50" y="110.0">Blackbox exporter</text><text class="t-mono" x="50" y="131.0">probes, :9115</text>
+              <rect class="t-box" x="36" y="190" width="204" height="72" rx="9"/><text class="t-name" x="50" y="222.0">vpn-exporter (Go)</text><text class="t-mono" x="50" y="243.0">wg show all dump</text>
+              <rect class="t-box" x="276" y="78" width="84" height="132" rx="9"/><rect class="t-port" x="357" y="92" width="5" height="104" rx="2.5"/>
+              <text class="t-name" x="290" y="140">wg0</text>
+              <text class="t-mono" x="290" y="161">.0.1</text>
+              <path class="t-lane" d="M240 114H268"/>
+              <polygon class="t-head" points="275,114 266,109 266,119"/>
+              <path class="t-link t-link--soft" d="M318 210V226H249"/>
+              <polygon class="t-head t-head--ink" points="241,226 250,221 250,231"/>
+              <rect class="t-box" x="760" y="78" width="84" height="132" rx="9"/><rect class="t-port" x="758" y="92" width="5" height="104" rx="2.5"/>
+              <text class="t-name" x="776" y="140">wg0</text>
+              <text class="t-mono" x="776" y="161">.0.2</text>
+              <rect class="t-box" x="880" y="78" width="204" height="72" rx="9"/><text class="t-name" x="894" y="110.0">HTTP service</text><text class="t-mono" x="894" y="131.0">:8080/health</text>
+              <rect class="t-box" x="880" y="190" width="204" height="72" rx="9"/><text class="t-name" x="894" y="222.0">dnsmasq</text><text class="t-mono" x="894" y="243.0">UDP :53</text>
+              <path class="t-lane" d="M844 114H872"/>
+              <polygon class="t-head" points="879,114 870,109 870,119"/>
+              <path class="t-lane" d="M802 210V226H872"/>
+              <polygon class="t-head" points="879,226 870,221 870,231"/>
+              <rect class="t-site" x="0.5" y="392" width="240" height="76" rx="9"/><text class="t-name" x="14.5" y="426.0">Prometheus</text><text class="t-mono" x="14.5" y="447.0">every 10 s, 9 rules</text>
+              <rect class="t-site" x="330" y="392" width="210" height="76" rx="9"/><text class="t-name" x="344" y="426.0">Alertmanager</text><text class="t-mono" x="344" y="447.0">fires, resolves</text>
+              <rect class="t-site" x="630" y="392" width="210" height="76" rx="9"/><text class="t-name" x="644" y="426.0">incident-webhook (Go)</text><text class="t-mono" x="644" y="447.0">:8081/alerts</text>
+              <rect class="t-site" x="930" y="392" width="189.5" height="76" rx="9"/><text class="t-name" x="944" y="426.0">alerts.jsonl</text><text class="t-mono" x="944" y="447.0">incident log</text>
+              <rect class="t-site" x="330" y="496" width="210" height="64" rx="9"/><text class="t-name" x="344" y="524.0">Grafana</text><text class="t-mono" x="344" y="545.0">dashboard</text>
+              <path class="t-link" d="M18 392V114H28"/>
+              <polygon class="t-head t-head--ink" points="36,114 27,109 27,119"/>
+              <path class="t-link" d="M90 392V271"/>
+              <polygon class="t-head t-head--ink" points="90,262 85,271 95,271"/>
+              <text class="t-mono" x="104" y="346">scrapes :9115 and :9586</text>
+              <path class="t-link" d="M241 430H322"/>
+              <polygon class="t-head t-head--ink" points="330,430 321,425 321,435"/>
+              <path class="t-link" d="M540 430H622"/>
+              <polygon class="t-head t-head--ink" points="630,430 621,425 621,435"/>
+              <path class="t-link" d="M840 430H922"/>
+              <polygon class="t-head t-head--ink" points="930,430 921,425 921,435"/>
+              <path class="t-link t-link--soft" d="M330 528H170V477"/>
+              <polygon class="t-head t-head--ink" points="170,468 165,477 175,477"/>
+              <text class="t-mono" x="285" y="418" text-anchor="middle">alerts</text>
+              <circle class="t-fault" cx="318" cy="78" r="12"/><text class="t-fault-n" x="318" y="82.3">1</text>
+              <circle class="t-fault" cx="1092" cy="30" r="12"/><text class="t-fault-n" x="1092" y="34.3">2</text>
+              <circle class="t-fault" cx="1084" cy="78" r="12"/><text class="t-fault-n" x="1084" y="82.3">3</text>
+              <circle class="t-fault" cx="1084" cy="190" r="12"/><text class="t-fault-n" x="1084" y="194.3">4</text>
+              <circle class="t-fault" cx="642" cy="528" r="12"/><text class="t-fault-n" x="642" y="532.3">n</text>
+              <text class="t-note" x="664" y="533">where a drill injects its fault</text>
+            </svg>
+            <svg class="topo__tall" viewBox="0 0 380 925" role="img" aria-labelledby="topo-t-t topo-t-d"><title id="topo-t-t">VPN lab topology</title><desc id="topo-t-d">Site A runs a Blackbox exporter and a custom Go exporter in one network namespace with the wg0 interface at 10.77.0.1. ICMP, TCP, HTTP and DNS probes cross a WireGuard tunnel on UDP port 51820 to Site B at 10.77.0.2, which runs an HTTP health service and dnsmasq. Prometheus scrapes both exporters every 10 seconds, evaluates 9 alert rules and sends alerts to Alertmanager, which posts to a Go webhook that writes alerts.jsonl. Grafana reads from Prometheus. Four numbered markers show where the drills inject faults: 1 the wg0 interface at Site A, 2 Site B, 3 the HTTP service, 4 dnsmasq.</desc>
+              <rect class="t-site" x="24" y="378" width="355" height="232" rx="14"/>
+              <rect class="t-site" x="24" y=".5" width="355" height="232" rx="14"/>
+              <text class="t-title" x="38" y="31">Site A</text>
+              <text class="t-note" x="100" y="30.5">one network namespace</text>
+              <rect class="t-box" x="36" y="50" width="158" height="62" rx="9"/><text class="t-name" x="48" y="78.0">Blackbox exp.</text><text class="t-mono" x="48" y="98.0">:9115</text>
+              <rect class="t-box" x="209" y="50" width="158" height="62" rx="9"/><text class="t-name" x="221" y="78.0">vpn-exporter</text><text class="t-mono" x="221" y="98.0">:9586 (Go)</text>
+              <rect class="t-box" x="36" y="156" width="331" height="54" rx="9"/>
+              <text class="t-name" x="48" y="189">wg0</text>
+              <text class="t-mono" x="88" y="188.5">10.77.0.1</text>
+              <path class="t-lane" d="M115 112V147"/>
+              <polygon class="t-head" points="115,156 110,147 120,147"/>
+              <path class="t-link t-link--soft" d="M288 156V121"/>
+              <polygon class="t-head t-head--ink" points="288,112 283,121 293,121"/>
+              <rect class="t-tunnel" x="56" y="210" width="291" height="190"/><rect class="t-port" x="60" y="207.5" width="283" height="5" rx="2.5"/><rect class="t-port" x="60" y="397.5" width="283" height="5" rx="2.5"/>
+              <text class="t-name" x="201.5" y="262" text-anchor="middle">WireGuard tunnel</text>
+              <text class="t-mono" x="201.5" y="282" text-anchor="middle">UDP :51820</text>
+              <text class="t-mono t-mono--accent" x="92" y="316" text-anchor="middle">ICMP</text>
+              <path class="t-lane" d="M92 326V384"/>
+              <polygon class="t-head" points="92,391 87,382 97,382"/>
+              <text class="t-mono t-mono--accent" x="165" y="316" text-anchor="middle">TCP</text>
+              <path class="t-lane" d="M165 326V384"/>
+              <polygon class="t-head" points="165,391 160,382 170,382"/>
+              <text class="t-mono t-mono--accent" x="238" y="316" text-anchor="middle">HTTP</text>
+              <path class="t-lane" d="M238 326V384"/>
+              <polygon class="t-head" points="238,391 233,382 243,382"/>
+              <text class="t-mono t-mono--accent" x="311" y="316" text-anchor="middle">DNS</text>
+              <path class="t-lane" d="M311 326V384"/>
+              <polygon class="t-head" points="311,391 306,382 316,382"/>
+              <rect class="t-site" x="24" y=".5" width="355" height="232" rx="14"/>
+              <text class="t-title" x="38" y="31">Site A</text>
+              <text class="t-note" x="100" y="30.5">one network namespace</text>
+              <rect class="t-box" x="36" y="50" width="158" height="62" rx="9"/><text class="t-name" x="48" y="78.0">Blackbox exp.</text><text class="t-mono" x="48" y="98.0">:9115</text>
+              <rect class="t-box" x="209" y="50" width="158" height="62" rx="9"/><text class="t-name" x="221" y="78.0">vpn-exporter</text><text class="t-mono" x="221" y="98.0">:9586 (Go)</text>
+              <rect class="t-box" x="36" y="156" width="331" height="54" rx="9"/>
+              <text class="t-name" x="48" y="189">wg0</text>
+              <text class="t-mono" x="88" y="188.5">10.77.0.1</text>
+              <path class="t-lane" d="M115 112V147"/>
+              <polygon class="t-head" points="115,156 110,147 120,147"/>
+              <path class="t-link t-link--soft" d="M288 156V121"/>
+              <polygon class="t-head t-head--ink" points="288,112 283,121 293,121"/>
+              <rect class="t-tunnel" x="56" y="210" width="291" height="190"/><rect class="t-port" x="60" y="207.5" width="283" height="5" rx="2.5"/><rect class="t-port" x="60" y="397.5" width="283" height="5" rx="2.5"/>
+              <text class="t-name" x="201.5" y="262" text-anchor="middle">WireGuard tunnel</text>
+              <text class="t-mono" x="201.5" y="282" text-anchor="middle">UDP :51820</text>
+              <text class="t-mono t-mono--accent" x="92" y="316" text-anchor="middle">ICMP</text>
+              <path class="t-lane" d="M92 326V384"/>
+              <polygon class="t-head" points="92,391 87,382 97,382"/>
+              <text class="t-mono t-mono--accent" x="165" y="316" text-anchor="middle">TCP</text>
+              <path class="t-lane" d="M165 326V384"/>
+              <polygon class="t-head" points="165,391 160,382 170,382"/>
+              <text class="t-mono t-mono--accent" x="238" y="316" text-anchor="middle">HTTP</text>
+              <path class="t-lane" d="M238 326V384"/>
+              <polygon class="t-head" points="238,391 233,382 243,382"/>
+              <text class="t-mono t-mono--accent" x="311" y="316" text-anchor="middle">DNS</text>
+              <path class="t-lane" d="M311 326V384"/>
+              <polygon class="t-head" points="311,391 306,382 316,382"/>
+              <rect class="t-box" x="36" y="400" width="331" height="54" rx="9"/>
+              <text class="t-name" x="48" y="433">wg0</text>
+              <text class="t-mono" x="88" y="432.5">10.77.0.2</text>
+              <rect class="t-box" x="36" y="494" width="158" height="62" rx="9"/><text class="t-name" x="48" y="522.0">HTTP service</text><text class="t-mono" x="48" y="542.0">:8080/health</text>
+              <rect class="t-box" x="209" y="494" width="158" height="62" rx="9"/><text class="t-name" x="221" y="522.0">dnsmasq</text><text class="t-mono" x="221" y="542.0">UDP :53</text>
+              <text class="t-title" x="38" y="589">Site B</text>
+              <text class="t-note" x="100" y="588.5">remote service</text>
+              <path class="t-lane" d="M115 454V485"/>
+              <polygon class="t-head" points="115,494 110,485 120,485"/>
+              <path class="t-lane" d="M288 454V485"/>
+              <polygon class="t-head" points="288,494 283,485 293,485"/>
+              <rect class="t-site" x="24" y="650" width="355" height="62" rx="9"/><text class="t-name" x="36" y="678.0">Prometheus</text><text class="t-mono" x="36" y="698.0">every 10 s, 9 rules</text>
+              <rect class="t-site" x="24" y="756" width="170" height="62" rx="9"/><text class="t-name" x="36" y="784.0">Alertmanager</text><text class="t-mono" x="36" y="804.0">fires, resolves</text>
+              <rect class="t-site" x="209" y="756" width="170" height="62" rx="9"/><text class="t-name" x="221" y="784.0">Grafana</text><text class="t-mono" x="221" y="804.0">dashboard</text>
+              <rect class="t-site" x="24" y="862" width="355" height="62" rx="9"/><text class="t-name" x="36" y="890.0">incident-webhook (Go)</text><text class="t-mono" x="36" y="910.0">→ alerts.jsonl</text>
+              <path class="t-link" d="M24 681H7V31H15"/>
+              <polygon class="t-head t-head--ink" points="24,31 15,26 15,36"/>
+              <path class="t-link" d="M109 712V747"/>
+              <polygon class="t-head t-head--ink" points="109,756 104,747 114,747"/>
+              <path class="t-link t-link--soft" d="M294 756V721"/>
+              <polygon class="t-head t-head--ink" points="294,712 289,721 299,721"/>
+              <path class="t-link" d="M109 818V853"/>
+              <polygon class="t-head t-head--ink" points="109,862 104,853 114,853"/>
+              <circle class="t-fault" cx="343" cy="156" r="12"/><text class="t-fault-n" x="343" y="160.3">1</text>
+              <circle class="t-fault" cx="355" cy="584" r="12"/><text class="t-fault-n" x="355" y="588.3">2</text>
+              <circle class="t-fault" cx="182" cy="494" r="12"/><text class="t-fault-n" x="182" y="498.3">3</text>
+              <circle class="t-fault" cx="355" cy="494" r="12"/><text class="t-fault-n" x="355" y="498.3">4</text>
+            </svg>
+          </div>
+          <ol class="faults">
+            <li><span class="faults__n" aria-hidden="true">1</span><span><strong>Latency</strong>300 ms of delay on Site A’s tunnel interface</span></li>
+            <li><span class="faults__n" aria-hidden="true">2</span><span><strong>Peer down</strong>Site B stops: probe, service and handshake alerts follow</span></li>
+            <li><span class="faults__n" aria-hidden="true">3</span><span><strong>Service down</strong>HTTP stops while the tunnel stays up</span></li>
+            <li><span class="faults__n" aria-hidden="true">4</span><span><strong>DNS failure</strong>Name resolution fails while everything else works</span></li>
+          </ol>
+        </article>
 
+        <article class="lab lab--split" id="lab-oss">
+          <div>
+            <h3 class="sub-title">OSS Order Fulfilment Lab</h3>
+            <p class="prose">A telecom service-order engine in plain Java 21. An order arrives as XML, reserves capacity from a SOAP inventory service, and can only move along the transitions shown.</p>
+            <p class="prose">Repeating an order returns the stored result instead of reserving capacity twice. Failed SOAP calls are not retried automatically, because the inventory service has no idempotency key and a blind retry could double-book. The parser rejects DTDs and external entities, with a regression test for XXE.</p>
+            <p class="stack">Stack: Java 21, JDBC, PostgreSQL, SOAP 1.1, JUnit 5, WireMock</p>
+            <p class="prose"><a class="link-arrow" id="link-oss-repo" href="https://github.com/IzzaldinSamir/oss-order-fulfilment-lab" target="_blank" rel="noopener noreferrer"><span>Code and architecture</span><svg aria-hidden="true" focusable="false"><use href="#icon-ext"/></svg></a></p>
+          </div>
+          <svg class="fsm" viewBox="0 0 400 332" role="img" aria-label="Order states: RECEIVED, VALIDATED, INVENTORY_RESERVED, COMPLETED. Each of the first three can also move to FAILED.">
+            <rect class="f-node" x="2" y="2" width="196" height="46" rx="9"/><text class="f-text" x="100" y="30">RECEIVED</text>
+            <path class="t-link" d="M100 48V88"/><polygon class="t-head t-head--ink" points="100,96 95,87 105,87"/><path class="t-link t-link--soft" d="M198 25H246"/>
+            <rect class="f-node" x="2" y="96" width="196" height="46" rx="9"/><text class="f-text" x="100" y="124">VALIDATED</text>
+            <path class="t-link" d="M100 142V182"/><polygon class="t-head t-head--ink" points="100,190 95,181 105,181"/><path class="t-link t-link--soft" d="M198 119H246"/>
+            <rect class="f-node" x="2" y="190" width="196" height="46" rx="9"/><text class="f-text" x="100" y="218">INVENTORY_RESERVED</text>
+            <path class="t-link" d="M100 236V276"/><polygon class="t-head t-head--ink" points="100,284 95,275 105,275"/><path class="t-link t-link--soft" d="M198 213H246"/>
+            <rect class="f-node f-node--ok" x="2" y="284" width="196" height="46" rx="9"/><text class="f-text f-text--ok" x="100" y="312">COMPLETED</text>
+            <path class="t-link t-link--soft" d="M246 25V213M246 119H280"/><polygon class="t-head t-head--ink" points="289,119 280,114 280,124"/><rect class="f-node f-node--bad" x="290" y="96" width="108" height="46" rx="9"/><text class="f-text f-text--bad" x="344" y="124">FAILED</text>
+            <text class="f-note" x="114" y="172">SOAP reservation</text>
+          </svg>
+        </article>
+
+        <div class="pair">
+          <article id="lab-iot">
+            <h3 class="sub-title">IoT NOC Monitoring Lab</h3>
+            <p class="prose">An MQTT broker under simulated load, watched by Prometheus and Grafana. It has five alert rules, outage drills, and an L2 runbook for packet triage with tcpdump and Wireshark.</p>
+            <p class="prose"><a class="link-arrow" id="link-iot-repo" href="https://github.com/IzzaldinSamir/iot-noc-monitoring-lab" target="_blank" rel="noopener noreferrer"><span>Code and runbook</span><svg aria-hidden="true" focusable="false"><use href="#icon-ext"/></svg></a></p>
+          </article>
+          <article id="lab-csrs">
+            <h3 class="sub-title">C-SRS</h3>
+            <p class="prose">Not a lab, just C: a flashcard app for the terminal with no dependencies. It implements the FSRS-5 scheduler, tunes it from review history, and writes files so that a crash can’t leave half a deck.</p>
+            <p class="prose"><a class="link-arrow" id="link-csrs-repo" href="https://github.com/IzzaldinSamir/c-srs" target="_blank" rel="noopener noreferrer"><span>Code</span><svg aria-hidden="true" focusable="false"><use href="#icon-ext"/></svg></a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--band" id="open-source" aria-labelledby="oss-heading">
+      <div class="container">
+        <div class="intro">
+          <h2 class="section-title" id="oss-heading" data-merged-count>13 contributions merged into other people’s projects.</h2>
+          <p class="prose prose--lg">Mostly Go, and mostly about what happens when something goes wrong: timeouts, permissions, unsafe input, and the tests that stop a bug from coming back.</p>
+        </div>
+
+        <ul class="up-list">
+          <li class="up">
+            <h3 class="up__name">Canonical LXD</h3>
+            <p class="prose">Operations that failed, timed out or were cancelled now report it correctly to whoever is waiting. Also a regression test for project permissions.</p>
+            <div class="up__links"><a class="pr" href="https://github.com/canonical/lxd/pull/18852" target="_blank" rel="noopener noreferrer">#18852</a> <a class="pr" href="https://github.com/canonical/lxd/pull/19078" target="_blank" rel="noopener noreferrer">#19078</a></div>
+          </li>
+          <li class="up">
+            <h3 class="up__name">Dolt</h3>
+            <p class="prose">The SQL engine now knows which collations are binary from explicit metadata, not by guessing from the name. A maintainer’s PR carried my commit into main.</p>
+            <div class="up__links"><a class="pr" href="https://github.com/dolthub/go-mysql-server/pull/3850" target="_blank" rel="noopener noreferrer">#3850</a></div>
+          </li>
+          <li class="up">
+            <h3 class="up__name">LibreDesk</h3>
+            <p class="prose">Customer emails with their own HTML colours stay readable in dark mode.</p>
+            <div class="up__links"><a class="pr" href="https://github.com/abhinavxd/libredesk/pull/452" target="_blank" rel="noopener noreferrer">#452</a></div>
+          </li>
+          <li class="up">
+            <h3 class="up__name">viber and canvas-api-mcp</h3>
+            <p class="prose">Two security fixes: unsafe archives are rejected before extraction, and download errors no longer expose pre-signed URLs.</p>
+            <div class="up__links"><a class="pr" href="https://github.com/abits/viber/pull/12" target="_blank" rel="noopener noreferrer">viber #12</a> <a class="pr" href="https://github.com/JohannsenLum/canvas-api-mcp/pull/25" target="_blank" rel="noopener noreferrer">canvas #25</a></div>
+          </li>
+          <li class="up">
+            <h3 class="up__name">Kestra</h3>
+            <p class="prose">A regression test that keeps deletion opt-in during bulk updates.</p>
+            <div class="up__links"><a class="pr" href="https://github.com/kestra-io/kestractl/pull/165" target="_blank" rel="noopener noreferrer">#165</a></div>
+          </li>
+        </ul>
+
+        <!-- Rows below are the source of truth for the merged count; verify_site.py fails if they disagree. -->
+        <details class="disclosure" id="full-oss-ledger">
+          <summary class="disclosure__summary">
+            <span>All 15 pull requests</span>
+            <svg class="disclosure__chevron" aria-hidden="true" focusable="false"><use href="#icon-chevron"/></svg>
+          </summary>
+          <div class="filter-bar" data-oss-filters data-js-only>
+            <div class="filter-pills" role="group" aria-label="Filter pull requests">
+              <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="filter-btn" data-filter="merged" aria-pressed="false">Merged</button>
+              <button type="button" class="filter-btn" data-filter="open" aria-pressed="false">In review</button>
+              <button type="button" class="filter-btn" data-filter="go" aria-pressed="false">Go</button>
+              <button type="button" class="filter-btn" data-filter="security" aria-pressed="false">Security</button>
+              <button type="button" class="filter-btn" data-filter="ui" aria-pressed="false">Interface</button>
+            </div>
+            <span class="filter-count" id="oss-filter-count" aria-live="polite" data-count-template="{n} shown">15 shown</span>
+          </div>
+          <ul class="oss-ledger">
+            <li class="oss-row" data-oss-row data-tags="merged go">
+              <span><a class="pr" href="https://github.com/canonical/lxd/pull/18852" target="_blank" rel="noopener noreferrer">lxd #18852</a></span>
+              <span>Corrected failure, timeout and cancellation results when waiting on operations, in the daemon and the guest agent.</span>
+              <span class="oss-row__state oss-row__state--merged">Merged</span>
+            </li>
+            <li class="oss-row" data-oss-row data-tags="merged go security">
+              <span><a class="pr" href="https://github.com/canonical/lxd/pull/19078" target="_blank" rel="noopener noreferrer">lxd #19078</a></span>
+              <span>Regression test: restricted project operators keep seeing instance root volumes when custom volumes are shared.</span>
+              <span class="oss-row__state oss-row__state--merged">Merged</span>
+            </li>
+            <li class="oss-row" data-oss-row data-tags="open go security">
+              <span><a class="pr" href="https://github.com/canonical/lxd/pull/19083" target="_blank" rel="noopener noreferrer">lxd #19083</a></span>
+              <span>The VM guest agent keeps the permissions of existing template files, with secure defaults for new ones.</span>
+              <span class="oss-row__state oss-row__state--open">In review</span>
+            </li>
+            <li class="oss-row" data-oss-row data-tags="merged go">
+              <span><a class="pr" href="https://github.com/dolthub/go-mysql-server/pull/3850" target="_blank" rel="noopener noreferrer">go-mysql-server #3850</a></span>
+              <span>Binary collations are identified by explicit metadata instead of name checks. Merged through <a class="pr" href="https://github.com/dolthub/go-mysql-server/pull/3961" target="_blank" rel="noopener noreferrer">#3961</a>.</span>
+              <span class="oss-row__state oss-row__state--merged">Merged</span>
+            </li>
+            <li class="oss-row" data-oss-row data-tags="merged go">
+              <span><a class="pr" href="https://github.com/LF-Decentralized-Trust-labs/FabricOps/pull/35" target="_blank" rel="noopener noreferrer">FabricOps #35</a></span>
+              <span>YAML output for the status command of <code>fabricopsctl</code>, a Kubernetes operator CLI from LF Decentralized Trust Labs.</span>
+              <span class="oss-row__state oss-row__state--merged">Merged</span>
+            </li>
+            <li class="oss-row" data-oss-row data-tags="merged go security">
+              <span><a class="pr" href="https://github.com/kestra-io/kestractl/pull/165" target="_blank" rel="noopener noreferrer">kestractl #165</a></span>
+              <span>Regression test that keeps deletion opt-in during bulk updates.</span>
+              <span class="oss-row__state oss-row__state--merged">Merged</span>
+            </li>
+            <li class="oss-row" data-oss-row data-tags="merged go security">
+              <span><a class="pr" href="https://github.com/jbrahy/nexguard/pull/67" target="_blank" rel="noopener noreferrer">nexguard #67</a></span>
+              <span>JSON output for quarantine listings, with a stable empty array.</span>
+              <span class="oss-row__state oss-row__state--merged">Merged</span>
+            </li>
+            <li class="oss-row" data-oss-row data-tags="merged go security">
+              <span><a class="pr" href="https://github.com/abits/viber/pull/12" target="_blank" rel="noopener noreferrer">viber #12</a></span>
+              <span>Remote template archives are checked for unsafe paths and oversized contents before extraction.</span>
+              <span class="oss-row__state oss-row__state--merged">Merged</span>
+            </li>
+            <li class="oss-row" data-oss-row data-tags="merged go">
+              <span><a class="pr" href="https://github.com/kprompt/kprompt/pull/113" target="_blank" rel="noopener noreferrer">kprompt #113</a></span>
+              <span>The planner rejects Kubernetes kinds that cannot be scaled before anything runs.</span>
+              <span class="oss-row__state oss-row__state--merged">Merged</span>
+            </li>
+            <li class="oss-row" data-oss-row data-tags="merged security">
+              <span><a class="pr" href="https://github.com/JohannsenLum/canvas-api-mcp/pull/25" target="_blank" rel="noopener noreferrer">canvas-api-mcp #25</a></span>
+              <span>Download errors no longer expose pre-signed URLs, with a test that the API token is never forwarded.</span>
+              <span class="oss-row__state oss-row__state--merged">Merged</span>
+            </li>
+            <li class="oss-row" data-oss-row data-tags="merged ui">
+              <span><a class="pr" href="https://github.com/abhinavxd/libredesk/pull/452" target="_blank" rel="noopener noreferrer">libredesk #452</a></span>
+              <span>Incoming HTML email stays readable in dark mode without losing the sender’s colours.</span>
+              <span class="oss-row__state oss-row__state--merged">Merged</span>
+            </li>
+            <li class="oss-row" data-oss-row data-tags="merged ui">
+              <span><a class="pr" href="https://github.com/SimoHypers/limusic/pull/58" target="_blank" rel="noopener noreferrer">limusic #58</a></span>
+              <span>Zoom shortcuts for the Tauri webview.</span>
+              <span class="oss-row__state oss-row__state--merged">Merged</span>
+            </li>
+            <li class="oss-row" data-oss-row data-tags="merged go ui">
+              <span><a class="pr" href="https://github.com/MawCeron/lazyftp/pull/57" target="_blank" rel="noopener noreferrer">lazyftp #57</a></span>
+              <span>Corrected the visible row count in the terminal processes panel.</span>
+              <span class="oss-row__state oss-row__state--merged">Merged</span>
+            </li>
+            <li class="oss-row" data-oss-row data-tags="merged go">
+              <span><a class="pr" href="https://github.com/CuteTenshii/crunchyroll-downloader/pull/31" target="_blank" rel="noopener noreferrer">crunchyroll-downloader #31</a></span>
+              <span>Large downloads stream to disk instead of exhausting memory.</span>
+              <span class="oss-row__state oss-row__state--merged">Merged</span>
+            </li>
+            <li class="oss-row" data-oss-row data-tags="open ui">
+              <span><a class="pr" href="https://github.com/ankitects/anki/pull/5751" target="_blank" rel="noopener noreferrer">anki #5751</a></span>
+              <span>Image-occlusion masks that were not edited keep their exact coordinates on save.</span>
+              <span class="oss-row__state oss-row__state--open">In review</span>
+            </li>
+          </ul>
+          <p class="ledger-note">Checked against GitHub on <time datetime="2026-12-26">26 December 2026</time>. Dolt #3850 counts as merged because #3961 includes its commit.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="education" aria-labelledby="education-heading">
+      <div class="container edu">
+        <div>
+          <h2 class="section-title section-title--sm" id="education-heading">Education</h2>
+            <article class="degree">
+              <p class="degree__when degree__when--now">In progress</p>
+              <div>
+                <h3 class="degree__title">Master’s in security management (SMICES)</h3>
+                <p>Security Management of Informational and Communication Equipment and Systems.</p>
+                <p>National University of Science and Technology POLITEHNICA Bucharest, Faculty of Electronics, Telecommunications and Information Technology. Taught in English.</p>
+              </div>
+            </article>
+            <article class="degree">
+              <p class="degree__when">June 2024</p>
+              <div>
+                <h3 class="degree__title">B.Sc. in Communication Engineering</h3>
+                <p>University of Technology – Iraq, Baghdad. Specialised in Optical Communication Systems.</p>
+                <p><strong>Graduated first in a class of 33.</strong></p>
+              </div>
+            </article>
+        </div>
+        <div>
+          <h2 class="section-title section-title--sm">What I work with</h2>
+          <dl class="spec">
+            <div><dt>Networks</dt><dd>WireGuard, TCP/IP, DNS, tc netem, tcpdump, Wireshark</dd></div>
+            <div><dt>Linux</dt><dd>Ubuntu and Debian, network namespaces, Docker Compose, Bash</dd></div>
+            <div><dt>Monitoring</dt><dd>Prometheus, Alertmanager, Grafana, Blackbox exporter</dd></div>
+            <div><dt>Code</dt><dd>Go, Rust, Java 21, C11, TypeScript, SQL</dd></div>
+            <div><dt>Security</dt><dd>XXE and archive hardening, signed updates, strict CSP</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--band contact" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <h2 class="section-title section-title--sm" id="contact-heading">Hiring for a NOC, Linux or security team?</h2>
+        <!--email_off--><a class="contact__mail" id="contact-email" href="mailto:izzaldinsamir@gmail.com">izzaldinsamir@gmail.com</a><!--/email_off-->
+        <p class="prose">I’m in Bucharest and open to remote work. Email is the fastest way to reach me.</p>
+        <div class="hero__actions">
+          <!--email_off--><button type="button" class="btn btn--surface btn--copy" id="contact-copy-email" data-js-only data-copy-email="izzaldinsamir@gmail.com" data-label-default="Copy address" data-label-copied="Copied"><svg class="btn__icon" aria-hidden="true" focusable="false"><use href="#icon-copy"/></svg><span data-copy-label>Copy address</span></button><!--/email_off-->
+            <a class="btn btn--surface" id="contact-linkedin" href="https://linkedin.com/in/izzaldinsamir" target="_blank" rel="noopener noreferrer"><svg class="btn__icon" aria-hidden="true" focusable="false"><use href="#icon-linkedin"/></svg><span>LinkedIn</span></a>
+            <a class="btn btn--surface" id="contact-github" href="https://github.com/IzzaldinSamir" target="_blank" rel="noopener noreferrer"><svg class="btn__icon" aria-hidden="true" focusable="false"><use href="#icon-github"/></svg><span>GitHub</span></a>
+        </div>
+      </div>
+    </section>
+
+    <div class="sr-only" id="copy-live-region" aria-live="polite"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>&copy; 2026 Izz al-Din Samir</p>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="https://prionudge.com/" target="_blank" rel="noopener noreferrer">PrioNudge</a>
+        <a href="https://github.com/IzzaldinSamir/portfolio-site" target="_blank" rel="noopener noreferrer">Source</a>
+        <a href="/.well-known/security.txt">Security</a>
+        <a href="/ro/" lang="ro" hreflang="ro" data-lang-link>Română</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/assets/js/monograph.1fe9c7ff.js" defer></script>
 </body>
 </html>

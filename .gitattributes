@@ -1,0 +1,8 @@
+# Asset filenames contain a hash of their bytes, so every checkout must use
+# the same line endings. Without this, Windows (core.autocrlf=true) breaks them.
+* text=auto eol=lf
+
+*.woff2 binary
+*.webp  binary
+*.png   binary
+*.pdf   binary
