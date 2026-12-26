@@ -78,7 +78,7 @@ python3 .github/scripts/verify_site.py
 The PR rows inside `#full-oss-ledger` are the only source for the merged count. When a contribution is merged:
 
 1. Change the row's `data-tags` from `open` to `merged` (or add a row) in `index.html` and `ro/index.html`, and update its visible status.
-2. Update the number wherever the check tells you to: hero, open-source heading, meta description and `llms.txt`.
+2. Update the number wherever the check tells you to: hero, open-source introduction, meta description and `llms.txt`.
 3. Run `python3 .github/scripts/verify_site.py --check-upstream`, then update the "checked against GitHub" date.
 
 The normal check fails when any displayed number disagrees with the ledger. The `Verify site` workflow also compares the ledger with GitHub every Monday and fails if a row is out of date. A PR counts as merged when GitHub marks it merged, or when a maintainer's merged PR carried its commit (listed in `CARRIED_BY`).
@@ -91,7 +91,7 @@ Every view has a dark and a light image in the page's own language, and CSS show
 
 The hero shows the fibre broken and the contact section shows it spliced, each with a light and a dark image. Wide screens get 1920 or 3840 px AVIF, phones get their own closer framing, and older browsers get WebP. The images are renders made by the path tracer in [`.github/fibre`](.github/fibre/README.md), which also explains how to change them.
 
-The About section draws a third, straight fibre in CSS. A straight cylinder looks the same along its whole length, so its shading is one vertical gradient with stops taken from the masters. It runs from Baghdad to Bucharest: the great-circle distance is 1,999 km, and light in glass (group index about 1.468) needs 9.8 ms for that. The caption rounds both numbers and says that this is a calculation, not a cable route. The light crosses once, 200 times slower. With reduced motion or without JavaScript the fibre is simply lit.
+The About section draws a third, straight fibre in CSS. A straight cylinder looks the same along its whole length, so its shading is one vertical gradient with stops taken from the masters. It runs from Baghdad to Bucharest: the great-circle distance is 1,999 km, and light in glass (group index about 1.468) needs 9.8 ms for that. The caption rounds both numbers and says that a real cable route would be longer. The light crosses once, 200 times slower. With reduced motion or without JavaScript the fibre is simply lit.
 
 ### 6. Cloudflare settings
 

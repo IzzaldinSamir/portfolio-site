@@ -1,7 +1,7 @@
 # Izz al-Din Samir
-> Communication engineer in Bucharest. B.Sc. from the University of Technology – Iraq (2024, 1st of 33), currently a SMICES master's student at POLITEHNICA Bucharest, and creator of PrioNudge. 13 merged open-source contributions.
+> Communication engineer based in Bucharest, focused on networks, Linux and security. B.Sc. from the University of Technology – Iraq (2024, 1st of 33), currently a SMICES master's student at POLITEHNICA Bucharest, and creator of PrioNudge. 13 merged open-source contributions.
 
-Portfolio of Izz al-Din Samir, the preferred name (legal name: Ezzulddin Al-Sammarraie; also written Izzaldin Samir). Open to network operations (NOC), Linux or security roles in Bucharest or remote. Works with WireGuard, Prometheus, Grafana, Alertmanager, Go, Rust, Java 21 and C11.
+Portfolio of Izz al-Din Samir, the preferred name (legal name: Ezzulddin Al-Sammarraie; also written Izzaldin Samir). Open to network operations (NOC), Linux or security roles in Bucharest or remote. Languages: Arabic (native), English (fluent, IELTS Academic 7.5), Romanian (beginner, actively learning). Works with WireGuard, Prometheus, Grafana, Alertmanager, Go, Rust, Java 21 and C11.
 
 ## Profiles & Contact
 - [Portfolio Website (English)](https://ezzulddin.com/): PrioNudge, infrastructure labs, and the full list of upstream pull requests.
