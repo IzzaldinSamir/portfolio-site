@@ -386,6 +386,77 @@ summary::-webkit-details-marker { display: none; }
 .ledger__state.is-open { color: var(--mark); font-weight: 600; }
 .ledger .note { padding-top: 18px; border-top: var(--hair) solid var(--line); }
 
+/* Journey ---------------------------------------------------------------
+   Two places and the distance between them. Baghdad is set over the left end of the
+   line and Bucharest under the right end, so the page reads the way the light travels. */
+
+.leg { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); }
+.leg h2, .leg h3 { grid-column: 1 / 8; }
+.leg h3 {
+  max-width: 11.6em; margin-left: -.014em; text-indent: -.021em;
+  font: var(--weight) var(--t-head) / 1.02 "Newsreader Display", "Newsreader Fallback", Georgia, serif;
+  font-kerning: normal; letter-spacing: -.02em; word-spacing: -.035em; text-wrap: balance;
+}
+:lang(ro) .leg h3 { line-height: 1.07; }
+.keep { white-space: nowrap; }
+.leg p { margin-top: clamp(20px, 2vw, 32px); color: var(--soft); }
+.leg p { grid-column: 1 / 4; }
+.leg p + p { grid-column: 4 / 7; }
+.leg .leg__lead { grid-column: 1 / 7; color: var(--ink); font-size: var(--t-sub); line-height: 1.48; letter-spacing: -.006em; }
+.leg .leg__lead + p { grid-column: 1 / 4; }
+.leg--far h3 { grid-column: 7 / 13; }
+.leg--far p { grid-column: 7 / 10; }
+.leg--far p + p { grid-column: 10 / 13; }
+.leg .leg__end {
+  grid-column: 7 / 13; margin-top: clamp(32px, 3.4vw, 56px); padding-top: clamp(24px, 2.4vw, 36px); border-top: var(--hair) solid var(--line);
+  color: var(--ink); font: var(--weight) clamp(27px, 2.42vw, 36px) / 1.16 "Newsreader Display", "Newsreader Fallback", Georgia, serif;
+  letter-spacing: -.016em; word-spacing: -.035em;
+}
+.leg__end span { display: block; text-wrap: balance; }
+@media (min-width: 2000px) { .leg .leg__end { font-size: 38px; } }
+
+.cross { --cols: minmax(var(--margin), 1fr) minmax(0, var(--page)) minmax(var(--margin), 1fr); margin: clamp(56px, 6vw, 96px) 0; overflow-x: clip; }
+.cross__ends, .cross__line, .cross__marks { display: grid; grid-template-columns: var(--cols); }
+.cross__ends > div { grid-column: 2; display: flex; justify-content: space-between; padding-bottom: 14px; font-weight: 600; font-size: var(--t-sub); letter-spacing: -.01em; }
+/* A straight cylinder looks the same all along its length, so its shading is one vertical
+   gradient. The stops are taken from the masters of the render that opens and closes the page. */
+.cross {
+  --sleeve: #a27b8a, #926576 9%, #824f63 22%, #734155 44%, #7c5162 55%, #7b5463 74%, #6d4654 85%, #51303b 94%, #31191f;
+  --lit: #cfcacc, #e1dede 11%, #d2cfd0 26%, #b0a1a8 35%, #a27c8f 45%, #9d6d86 57%, #deafc8 63%, #dab2c7 72%, #f9dfee 79%, #edebec 87%, #6d6b6c 91% 96%, #dcd8da;
+  --clear: #e7e4e5, #edeaeb 6%, #d9d8d8 20%, #b9b3b6 27%, #9e9097 40%, #95838c 53%, #e8d7e0 60%, #ded1d9 66%, #faf3f7 73%, #faf8f9 80%, #ebeaeb 87%, #605f5f 91% 96%, #dcd8da;
+  --front: #ef86b8; --under: 0 16px 18px -13px rgb(40 18 30 / .5);
+}
+:root[data-theme="dark"] .cross { --sleeve: #854a63, #dcc1cb 6%, #865b6a 12%, #70394e 21%, #59283a 36%, #4a1e2e 55%, #431826 74%, #340c18 88%, #22020a; --lit: #4a4849, #9f9d9e 4%, #787476 8%, #e0dedf 12% 14%, #696466 18%, #73636a 25%, #b08399 35%, #d39eb7 47%, #b97d9b 62%, #907682 74%, #4e4c4d 84%, #555354 90%, #9b9798 95%, #474546; --clear: #454444, #575154 7%, #c9c7c8 11% 13%, #5f5a5d 16%, #5c5458 23%, #6f5d66 31%, #7e6571 40%, #866a78 48%, #755766 58%, #644454 61%, #7a6770 66%, #3e383b 77%, #dadce1 84%, #3f3d3e 88%, #413f40 95%, #a5a4a5; --front: #ffd9ea; --under: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .cross { --sleeve: #854a63, #dcc1cb 6%, #865b6a 12%, #70394e 21%, #59283a 36%, #4a1e2e 55%, #431826 74%, #340c18 88%, #22020a; --lit: #4a4849, #9f9d9e 4%, #787476 8%, #e0dedf 12% 14%, #696466 18%, #73636a 25%, #b08399 35%, #d39eb7 47%, #b97d9b 62%, #907682 74%, #4e4c4d 84%, #555354 90%, #9b9798 95%, #474546; --clear: #454444, #575154 7%, #c9c7c8 11% 13%, #5f5a5d 16%, #5c5458 23%, #6f5d66 31%, #7e6571 40%, #866a78 48%, #755766 58%, #644454 61%, #7a6770 66%, #3e383b 77%, #dadce1 84%, #3f3d3e 88%, #413f40 95%, #a5a4a5; --front: #ffd9ea; --under: none; }
+}
+.cross__line { align-items: center; }
+.cross__line > i { height: 46px; background: linear-gradient(var(--sleeve)); box-shadow: var(--under); }
+.cross__line > i:first-child { margin-left: -40px; border-radius: 0 5px 5px 0 / 0 14px 14px 0; }
+.cross__line > i:last-child { margin-right: -40px; border-radius: 5px 0 0 5px / 14px 0 0 14px; }
+.cross__glass { position: relative; height: 24px; overflow: clip; background: linear-gradient(var(--clear)); }
+.cross__glass::before { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--lit)); }
+/* The front of the light: brightest at its edge, fading into what it has already lit. */
+.cross__glass b { position: absolute; inset: 24% auto 14% 0; width: 12%; border-radius: 0 6px 6px 0 / 0 50% 50% 0; background: linear-gradient(90deg, transparent, var(--front)); mask-image: linear-gradient(transparent, #000 35% 65%, transparent); transform: translateX(-100%); }
+.cross__marks > div { grid-column: 2; display: grid; grid-template-columns: repeat(10, 1fr); padding-top: 12px; }
+.cross__marks i { height: 9px; border-left: var(--hair) solid var(--line-on); }
+.cross__marks i:last-child { border-right: var(--hair) solid var(--line-on); }
+.cross__foot { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); margin-top: 8px; }
+.cross__foot > span { color: var(--soft); font-size: var(--t-label); white-space: nowrap; }
+.cross__foot > span:last-child { grid-column: 12; justify-self: end; }
+.cross figcaption { grid-column: 7 / 12; }
+.cross__slow { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js .cross__slow { display: inline; }
+  .cross.is-waiting .cross__glass::before { clip-path: inset(0 100% 0 0); }
+  /* Ten milliseconds, two hundred times slower. */
+  .cross.is-lit .cross__glass::before { animation: lit 2s linear .3s both; }
+  .cross.is-lit .cross__glass b { animation: front 2s linear .3s both; }
+  @keyframes lit { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes front { 90% { opacity: 1; } to { transform: translateX(733.34%); opacity: 0; } }
+}
+
 /* Education ------------------------------------------------------------- */
 
 .study { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); }
@@ -448,6 +519,7 @@ html:not(.js) .scene[hidden] { display: grid !important; }
 @media (max-width: 1100px) {
   h1, .role, .say, .cred, .head h2, .head > div, .lab__head > div:first-child, .lab__head > div + div, .lost h1, .lost .wrap > div { grid-column: 1 / 13; }
   h1 { font-size: min(12vw, 132px); }
+  .nav { gap: 24px; }
   .role { padding: 16px 0 0; }
   .cred { margin-top: 44px; }
   .head > div, .lost .wrap > div { max-width: 38em; margin-top: 22px; }
@@ -480,7 +552,7 @@ html:not(.js) .scene[hidden] { display: grid !important; }
   .run li:last-child::before { left: 0; bottom: 0; border-radius: var(--r-xs); background: var(--raise); border: var(--hair) solid var(--line); }
 }
 
-@media (max-width: 899px) {
+@media (max-width: 1019px) {
   :root { --bar: 60px; }
   .nav { display: none; }
   .bar > .wrap { grid-template-columns: 1fr auto; }
@@ -551,6 +623,23 @@ html:not(.js) .scene[hidden] { display: grid !important; }
   .mail a { padding-left: 12px; font-size: var(--t-label); }
   .mail button { min-width: 74px; padding: 0 8px; }
   .tools { gap: 7px; }
+}
+
+@media (max-width: 1100px) {
+  .leg h2, .leg h3, .leg--far h3, .leg .leg__end { grid-column: 1 / 13; }
+  .leg p, .leg .leg__lead + p { grid-column: 1 / 7; }
+  .leg p + p { grid-column: 7 / 13; }
+  .leg .leg__lead { grid-column: 1 / 13; max-width: 34em; }
+  .cross figcaption { grid-column: 4 / 11; }
+}
+@media (max-width: 699px) {
+  .leg h2, .leg h3 { font-size: min(var(--t-head), 9.8vw); }
+  .leg p, .leg p + p, .leg .leg__lead + p { grid-column: 1 / 13; }
+  .leg p + p:not(.leg__end) { margin-top: .8em; }
+  .cross__line > i { height: 36px; }
+  .cross__glass { height: 20px; }
+  .cross__foot { display: flex; flex-wrap: wrap; justify-content: space-between; }
+  .cross figcaption { order: 3; width: 100%; margin-top: 14px; }
 }
 
 /* High contrast removes shadows, so the edges that shadows drew come back as borders. */

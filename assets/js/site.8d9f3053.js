@@ -291,4 +291,16 @@
       behavior: "instant"
     });
   })();
+
+  /* 8. The light crosses once, when the whole line is in view. */
+  var crossing = document.querySelector("[data-cross]");
+  if (crossing && "IntersectionObserver" in window) {
+    var arrival = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      crossing.classList.replace("is-waiting", "is-lit");
+      arrival.disconnect();
+    }, { threshold: 1 });
+    crossing.classList.add("is-waiting");
+    arrival.observe(crossing.querySelector(".cross__line"));
+  }
 })();

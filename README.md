@@ -91,6 +91,8 @@ Every view has a dark and a light image in the page's own language, and CSS show
 
 The hero shows the fibre broken and the contact section shows it spliced, each with a light and a dark image. Wide screens get 1920 or 3840 px AVIF, phones get their own closer framing, and older browsers get WebP. The images are renders made by the path tracer in [`.github/fibre`](.github/fibre/README.md), which also explains how to change them.
 
+The About section draws a third, straight fibre in CSS. A straight cylinder looks the same along its whole length, so its shading is one vertical gradient with stops taken from the masters. It runs from Baghdad to Bucharest: the great-circle distance is 1,999 km, and light in glass (group index about 1.468) needs 9.8 ms for that. The caption rounds both numbers and says that this is a calculation, not a cable route. The light crosses once, 200 times slower. With reduced motion or without JavaScript the fibre is simply lit.
+
 ### 6. Cloudflare settings
 
 `_headers` marks the two pages `no-transform` and the email links are wrapped in `<!--email_off-->`, so Cloudflare should not inject scripts that the CSP would block. Do not loosen the CSP to accommodate injected scripts.
