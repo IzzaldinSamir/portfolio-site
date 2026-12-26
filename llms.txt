@@ -1,7 +1,7 @@
 # Izz al-Din Samir
-> Communication engineer in Bucharest. B.Sc. from the University of Technology – Iraq (2024, 1st of 33), currently a SMICES master's student at POLITEHNICA Bucharest, and creator of PrioNudge. 13 merged open-source contributions.
+> Communication engineer based in Bucharest, focused on networks, Linux and security. B.Sc. from the University of Technology – Iraq (2024, 1st of 33), currently a SMICES master's student at POLITEHNICA Bucharest, and creator of PrioNudge. 13 merged open-source contributions.
 
-Portfolio of Izz al-Din Samir, the preferred name (legal name: Ezzulddin Al-Sammarraie; also written Izzaldin Samir). Open to network operations (NOC), Linux or security roles in Bucharest or remote. Works with WireGuard, Prometheus, Grafana, Alertmanager, Go, Rust, Java 21 and C11.
+Portfolio of Izz al-Din Samir, the preferred name (legal name: Ezzulddin Al-Sammarraie; also written Izzaldin Samir). Open to network operations (NOC), Linux or security roles in Bucharest or remote. Languages: Arabic (native), English (fluent, IELTS Academic 7.5), Romanian (beginner, actively learning). Works with WireGuard, Prometheus, Grafana, Alertmanager, Go, Rust, Java 21 and C11.
 
 ## Profiles & Contact
 - [Portfolio Website (English)](https://ezzulddin.com/): PrioNudge, infrastructure labs, and the full list of upstream pull requests.
@@ -15,7 +15,7 @@ Portfolio of Izz al-Din Samir, the preferred name (legal name: Ezzulddin Al-Samm
 - **In progress: master's, SMICES (Security Management of Informational and Communication Equipment and Systems)**. National University of Science and Technology POLITEHNICA Bucharest, Faculty of Electronics, Telecommunications and Information Technology. Taught in English.
 
 ## Product
-- [PrioNudge](https://prionudge.com/) ([Web App Beta](https://app.prionudge.com/), [Public Releases](https://github.com/IzzaldinSamir/prionudge-releases)): Independently designed, built and released local-first adaptive task planner, project management, and activity tracking application. Native Windows desktop edition built with Tauri v2, Rust, and embedded SQLite (WAL durability, global `Ctrl+Alt+Space` natural-language Quick Capture, prewarmed system tray, Tauri Minisign signature-verified updates) alongside an installable offline-capable IndexedDB Web App (Beta) with English and Romanian interfaces.
+- [PrioNudge](https://prionudge.com/) ([Web App Beta](https://app.prionudge.com/), [Public Releases](https://github.com/IzzaldinSamir/prionudge-releases)): Independently designed, built and released local-first adaptive task planner, project management, and activity tracking application. React and TypeScript interface shared by both editions. The Windows edition uses Tauri v2 with a Rust backend and embedded SQLite (WAL durability, global `Ctrl+Alt+Space` natural-language Quick Capture, prewarmed system tray, Tauri Minisign signature-verified updates) alongside an installable offline-capable IndexedDB Web App (Beta) with English and Romanian interfaces. Data is stored on the device and the two editions do not sync with each other; the Windows edition can optionally connect to Google Calendar.
 
 ## Systems & Network Operations Labs
 - [VPN NOC Operations Lab](https://github.com/IzzaldinSamir/vpn-noc-operations-lab): Site-to-site WireGuard operations lab using a shared Linux network namespace, custom Go Prometheus exporter (`wg show all dump`), Blackbox ICMP/TCP/HTTP/DNS synthetic probes, nine alert rules, Alertmanager JSONL webhook sink, four fault-injection drills (`tc` netem), CI `-race`/`promtool` tests, and L1/L2 runbook.
