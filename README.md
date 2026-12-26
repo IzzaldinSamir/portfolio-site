@@ -10,9 +10,9 @@
 
 - **Zero-Build Static Architecture:** Semantic HTML5, modular vanilla CSS custom-property tokens, and lightweight progressive-enhancement JavaScript—no bundler, no runtime API calls, and zero third-party scripts.
 - **Hardened Content-Security-Policy:** Eliminates `'unsafe-inline'` across both `script-src` and `style-src` (`default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'`), paired with HSTS, `Cross-Origin-Opener-Policy: same-origin`, `X-Frame-Options: DENY`, and `X-Content-Type-Options: nosniff`.
-- **Self-Hosted Licensed Variable Typography:** Bundles `Geist` and `Geist Mono` WOFF2 variable fonts under the SIL Open Font License 1.1 (`assets/fonts/OFL-1.1.txt`) with metric-matched fallbacks to prevent layout shifts and third-party font requests.
+- **Self-Hosted Licensed Variable Typography:** One family, `Special Gothic`, as two WOFF2 variable subsets (Latin and Latin Extended) under the SIL Open Font License 1.1 (`assets/fonts/OFL-1.1.txt`) with metric-matched fallbacks to prevent layout shifts and third-party font requests.
 - **Content-Addressed Immutable Assets:** Every CSS, JS, WOFF2, WebP, and PNG file under `/assets/` carries an 8-character SHA-256 content hash for safe 1-year `immutable` edge caching.
-- **Dual-Theme Design System:** *Carbon & Mineral Jade* dark theme and *Archival Stone & Deep Emerald* light theme, respecting `prefers-color-scheme` with zero-FOUC persistence and full no-JavaScript fallback.
+- **One Idea, Two Themes:** whatever is broken slips out of line. The headline, the drill bars, the order states, the 404 pages, the icon and the social cards all follow that rule, in ink, paper and one heather violet. Light and dark respect `prefers-color-scheme` with zero-FOUC persistence and full no-JavaScript fallback.
 - **Bilingual EN / RO Parity:** Complete English (`/`) and Romanian (`/ro/`) editions with reciprocal `hreflang` annotations, localized `Schema.org` structured data, and localized `/404.html` / `/ro/404.html` routes.
 
 ---
@@ -26,18 +26,19 @@
 │   ├── index.html                # Romanian engineering portfolio (/ro/)
 │   └── 404.html                  # Romanian fallback error page
 ├── assets/
-│   ├── css/monograph.<hash>.css  # Dual-theme design system & responsive layout
+│   ├── css/site.<hash>.css       # The whole design, light and dark
 │   ├── js/theme-init.<hash>.js   # Zero-FOUC external theme initializer
-│   ├── js/monograph.<hash>.js    # Progressive enhancement (tabs, PR filter, theme, copy)
-│   ├── fonts/                    # Self-hosted Geist & Geist Mono WOFF2 + OFL-1.1.txt
+│   ├── js/site.<hash>.js         # Progressive enhancement (tabs, PR filter, theme, copy)
+│   ├── fonts/                    # Self-hosted Special Gothic WOFF2 + OFL-1.1.txt
 │   └── img/                      # WebP product captures (desktop and phone), icon, EN/RO social cards
 ├── .github/
+│   ├── PRIONUDGE-SCREENSHOTS.md  # Which product captures are needed, and how to add them
 │   ├── scripts/verify_site.py    # Zero-dependency verification & asset rehash tool
 │   └── workflows/verify.yml      # Runs the check on Linux and Windows
 ├── .well-known/security.txt      # RFC 9116 vulnerability disclosure endpoint
 ├── .gitattributes               # LF everywhere, so asset hashes match on Windows
 ├── _headers                      # Cloudflare Pages security & immutable cache headers
-├── favicon.svg                   # Monogram
+├── favicon.svg                   # A capital I, slipped at the cut
 ├── llms.txt                      # Machine-readable engineering summary
 ├── robots.txt                    # Search & AI crawler policy
 ├── site.webmanifest              # Web app manifest metadata
@@ -81,6 +82,14 @@ The PR rows inside `#full-oss-ledger` are the only source for the merged count. 
 
 The normal check fails when any displayed number disagrees with the ledger. The `Verify site` workflow also compares the ledger with GitHub every Monday and fails if a row is out of date. A PR counts as merged when GitHub marks it merged, or when a maintainer's merged PR carried its commit (listed in `CARRIED_BY`).
 
-### 4. Cloudflare settings
+### 4. PrioNudge captures follow the theme
+
+Each screen has a dark and a light `<picture>`, each with a desktop and a phone file, and CSS shows the one that matches the page theme. Light slots borrow the dark capture until real light ones exist. [`.github/PRIONUDGE-SCREENSHOTS.md`](.github/PRIONUDGE-SCREENSHOTS.md) lists what is missing and how to add it; the check fails if a light file is added but not wired up, or if EN and RO differ.
+
+### 5. Editing the headline
+
+The word in `.shear` appears twice: as text and in `data-word`, which draws the slipped upper half. Change both. Screen readers and search engines only see the text.
+
+### 6. Cloudflare settings
 
 `_headers` marks the two pages `no-transform` and the email links are wrapped in `<!--email_off-->`, so Cloudflare should not inject scripts that the CSP would block. Do not loosen the CSP to accommodate injected scripts.

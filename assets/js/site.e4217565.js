@@ -1,24 +1,27 @@
-/* ==========================================================================
-   Izz al-Din Samir — Engineering Monograph Progressive Enhancement
-   Zero dependencies. Strict CSP (script-src 'self', connect-src 'none').
-   ========================================================================== */
+/* Progressive enhancement for ezzulddin.com. No dependencies; runs under script-src 'self', connect-src 'none'. */
 (function () {
   "use strict";
 
   var root = document.documentElement;
-
-  /* 1. Sticky Masthead Scroll State */
   var masthead = document.getElementById("masthead");
-  function syncScroll() {
-    if (!masthead) return;
-    if (window.scrollY > 10) {
-      masthead.classList.add("is-scrolled");
-    } else {
-      masthead.classList.remove("is-scrolled");
-    }
+
+  /* 1. Underline the section being read in the header */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll("[data-section-nav] a"));
+  if (navLinks.length && "IntersectionObserver" in window) {
+    var watcher = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        navLinks.forEach(function (link) {
+          if (link.hash !== "#" + entry.target.id) return;
+          if (entry.isIntersecting) link.setAttribute("aria-current", "true");
+          else link.removeAttribute("aria-current");
+        });
+      });
+    }, { rootMargin: "-40% 0px -59% 0px" });
+    navLinks.forEach(function (link) {
+      var section = document.getElementById(link.hash.slice(1));
+      if (section) watcher.observe(section);
+    });
   }
-  syncScroll();
-  window.addEventListener("scroll", syncScroll, { passive: true });
 
   /* 2. Dual-Theme Switcher (Dark / Light) */
   var themeButtons = document.querySelectorAll("[data-theme-toggle]");
@@ -35,7 +38,7 @@
   function applyTheme(nextTheme, persist) {
     root.setAttribute("data-theme", nextTheme);
     if (metaTheme) {
-      metaTheme.setAttribute("content", nextTheme === "light" ? "#F6F6F3" : "#090B0E");
+      metaTheme.setAttribute("content", nextTheme === "light" ? "#ffffff" : "#100d0f");
     }
     if (persist) {
       try {
@@ -47,7 +50,6 @@
       var labelDark = btn.getAttribute("data-label-dark") || "Switch to dark theme";
       var isLight = nextTheme === "light";
       btn.setAttribute("aria-label", isLight ? labelDark : labelLight);
-      btn.setAttribute("title", isLight ? labelDark : labelLight);
     });
   }
 
@@ -56,7 +58,12 @@
   themeButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
       var next = getActiveTheme() === "light" ? "dark" : "light";
-      applyTheme(next, true);
+      var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (document.startViewTransition && !calm) {
+        document.startViewTransition(function () { applyTheme(next, true); });
+      } else {
+        applyTheme(next, true);
+      }
     });
   });
 
@@ -85,7 +92,7 @@
     });
   }
 
-  /* 4. Accessible Tablist for PrioNudge Real-UI Stage */
+  /* 4. Tabs for the PrioNudge captures */
   var tablists = document.querySelectorAll('[role="tablist"][data-stage-tabs]');
   tablists.forEach(function (tablist) {
     var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
@@ -115,8 +122,8 @@
       });
       tab.addEventListener("keydown", function (ev) {
         var targetIdx = null;
-        if (ev.key === "ArrowRight") targetIdx = (idx + 1) % tabs.length;
-        else if (ev.key === "ArrowLeft") targetIdx = (idx - 1 + tabs.length) % tabs.length;
+        if (ev.key === "ArrowRight" || ev.key === "ArrowDown") targetIdx = (idx + 1) % tabs.length;
+        else if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") targetIdx = (idx - 1 + tabs.length) % tabs.length;
         else if (ev.key === "Home") targetIdx = 0;
         else if (ev.key === "End") targetIdx = tabs.length - 1;
         if (targetIdx !== null) {

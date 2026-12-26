@@ -29,6 +29,10 @@ HTML_PAGES = [
 ]
 # Closed by the project, but its commit reached main through a maintainer's PR.
 CARRIED_BY = {"dolthub/go-mysql-server/pull/3850": "dolthub/go-mysql-server/pull/3961"}
+# One dark and one light <picture> per PrioNudge screen, each with a phone and a desktop capture.
+SHOT_PATTERN = re.compile(
+    r'<picture class="shot shot--(dark|light)">.*?srcset="/assets/img/([^"]+)".*?src="/assets/img/([^"]+)"', re.S
+)
 HASHED_PATTERN = re.compile(r"^(.+)\.([0-9a-f]{8})\.(css|js|woff2|webp|png)$")
 
 
@@ -304,6 +308,24 @@ def verify() -> int:
             if href not in llms:
                 errors.append(f"llms.txt is missing ledger entry {href}")
 
+    # 4c. PrioNudge captures: same slots in both editions, and no capture under the wrong theme
+    fallbacks = 0
+    if en_home and ro_home:
+        shots = SHOT_PATTERN.findall((ROOT / "index.html").read_text(encoding="utf-8"))
+        if shots != SHOT_PATTERN.findall((ROOT / "ro" / "index.html").read_text(encoding="utf-8")):
+            errors.append("EN and RO PrioNudge captures are out of sync")
+        if [theme for theme, *_ in shots] != ["dark", "light"] * 3:
+            errors.append("Expected a dark and a light PrioNudge capture for each of three screens")
+        for theme, *files in shots:
+            for name in files:
+                if f"-{theme}." in name:
+                    continue
+                stem = name.split(".")[0].removesuffix("-dark")
+                if theme == "dark" or list((ROOT / "assets" / "img").glob(f"{stem}-light.*.webp")):
+                    errors.append(f"PrioNudge {theme} slot shows {name}")
+                else:
+                    fallbacks += 1
+
     # 5. CSS font URL integrity
     for css_file in (ROOT / "assets" / "css").glob("*.css"):
         css_txt = css_file.read_text(encoding="utf-8")
@@ -328,6 +350,8 @@ def verify() -> int:
             print(f"[FAIL] {err}", file=sys.stderr)
         return 1
 
+    if fallbacks:
+        print(f"[NOTE] {fallbacks} light PrioNudge captures still missing; dark ones stand in for them.")
     print(
         f"[OK] Verified {len(HTML_PAGES)} pages, {len(en_home.oss_rows) if en_home else 0} EN/RO PR entries, "
         "content-addressed SHA-256 asset hashes, font license, JSON-LD, sitemap, and strict zero-unsafe-inline CSP."
