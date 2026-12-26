@@ -10,8 +10,8 @@
 
 - **Zero-Build Static Architecture:** Semantic HTML5, modular vanilla CSS custom-property tokens, and lightweight progressive-enhancement JavaScript—no bundler, no runtime API calls, and zero third-party scripts.
 - **Hardened Content-Security-Policy:** Eliminates `'unsafe-inline'` across both `script-src` and `style-src` (`default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'`), paired with HSTS, `Cross-Origin-Opener-Policy: same-origin`, `X-Frame-Options: DENY`, and `X-Content-Type-Options: nosniff`.
-- **Self-Hosted Licensed Variable Typography:** One family, `Special Gothic`, as two WOFF2 variable subsets (Latin and Latin Extended) under the SIL Open Font License 1.1 (`assets/fonts/OFL-1.1.txt`) with metric-matched fallbacks to prevent layout shifts and third-party font requests.
-- **Content-Addressed Immutable Assets:** Every CSS, JS, WOFF2, WebP, and PNG file under `/assets/` carries an 8-character SHA-256 content hash for safe 1-year `immutable` edge caching.
+- **Self-Hosted Licensed Variable Typography:** `Newsreader` for display and `Schibsted Grotesk` for everything else, each one WOFF2 variable subset that covers English and Romanian, under the SIL Open Font License 1.1 (`assets/fonts/OFL-1.1.txt`), with metric-matched fallbacks to prevent layout shifts and third-party font requests.
+- **Content-Addressed Immutable Assets:** Every CSS, JS, WOFF2, AVIF, WebP, and PNG file under `/assets/` carries an 8-character SHA-256 content hash for safe 1-year `immutable` edge caching.
 - **One Idea, Two Themes:** whatever is broken slips out of line. The page opens on two optical fibre ends that sit slightly apart and closes on the same fibre, spliced. The drill diagrams, the 404 pages, the icon and the social cards follow the same rule, in warm greys and one heather violet. Light and dark respect `prefers-color-scheme` with zero-FOUC persistence and full no-JavaScript fallback.
 - **Bilingual EN / RO Parity:** Complete English (`/`) and Romanian (`/ro/`) editions with reciprocal `hreflang` annotations, localized `Schema.org` structured data, and localized `/404.html` / `/ro/404.html` routes.
 
@@ -29,16 +29,17 @@
 │   ├── css/site.<hash>.css       # The whole design, light and dark
 │   ├── js/theme-init.<hash>.js   # Zero-FOUC external theme initializer
 │   ├── js/site.<hash>.js         # Progressive enhancement (tabs, PR filter, theme, copy)
-│   ├── fonts/                    # Self-hosted Special Gothic WOFF2 + OFL-1.1.txt
+│   ├── fonts/                    # Newsreader and Schibsted Grotesk WOFF2 + OFL-1.1.txt
 │   └── img/                      # Fibre renders, EN/RO product captures, icon, social cards
 ├── .github/
+│   ├── fibre/                    # Path tracer and encoder behind the fibre images
 │   ├── PRIONUDGE-SCREENSHOTS.md  # Which product captures are needed, and how to add them
 │   ├── scripts/verify_site.py    # Zero-dependency verification & asset rehash tool
 │   └── workflows/verify.yml      # Runs the check on Linux and Windows
 ├── .well-known/security.txt      # RFC 9116 vulnerability disclosure endpoint
 ├── .gitattributes               # LF everywhere, so asset hashes match on Windows
 ├── _headers                      # Cloudflare Pages security & immutable cache headers
-├── favicon.svg                   # The mark: two pieces, one out of line
+├── favicon.svg                   # The mark: a serif I, cut and out of line
 ├── llms.txt                      # Machine-readable engineering summary
 ├── robots.txt                    # Search & AI crawler policy
 ├── site.webmanifest              # Web app manifest metadata
@@ -88,7 +89,7 @@ Every view has a dark and a light image in the page's own language, and CSS show
 
 ### 5. The fibre
 
-`fibre-{light,dark}` and `fibre-spliced-{light,dark}` are computer renders, not photographs. Their backgrounds match `--bg` in each theme, so change both together. The hero draws the first one twice, cut in the gap at 62.2% of its width, and `.slip` moves the right half. Scrolling brings it into line where the browser supports scroll timelines; with reduced motion it stays still.
+The hero shows the fibre broken and the contact section shows it spliced, each with a light and a dark image. Wide screens get 1920 or 3840 px AVIF, phones get their own closer framing, and older browsers get WebP. The images are renders made by the path tracer in [`.github/fibre`](.github/fibre/README.md), which also explains how to change them.
 
 ### 6. Cloudflare settings
 
