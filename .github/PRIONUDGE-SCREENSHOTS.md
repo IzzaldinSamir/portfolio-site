@@ -1,28 +1,25 @@
 # PrioNudge captures
 
-Real captures of the Windows app (v0.1.33) with sample data, one set per language. They are unmodified copies of the finished images on prionudge.com, so the two sites always show the same app.
+Real captures of the Windows app (v0.1.33) with sample data, one set per language. Each view has a dark and a light image, and CSS shows the one that matches the page theme. The set is complete.
 
-Each view has a dark slot and a light slot, and CSS shows the one that matches the page theme. Light slots borrow the dark capture until a real light one exists.
+| View on the page | File | Size |
+|---|---|---|
+| One next action, wide window | `today` and `today-1240` | 2480 × 1550 and 1240 × 776 |
+| One next action, narrow window | `next` | 844 × 1134 (EN), 844 × 1170 (RO) |
+| Quick capture | `capture` | 1016 × 500 |
+| Full history | `history` | 1520 × 1360 |
+| Full history on phones, cut from the wide image | `history-narrow` | 764 × 920 |
 
-| View on the page | File here | Source in `prionudge-site/assets/img/{en,ro}/` | Dark | Light |
-|---|---|---|---|---|
-| One next action, wide window | `today` (+ `today-1240`) | `today.webp`, `today-1240.webp` | yes | **missing** |
-| One next action, narrow window | `next` | `next-dark.webp`, `next-light.webp` | yes | yes |
-| Quick capture | `capture` | `capture.webp` | yes | **missing** |
-| Full history, wide | `history` | `history.webp` | yes | **missing** |
-| Full history, narrow (phones) | `history-narrow` | `history-phone.webp` | yes | **missing** |
+File names are `prionudge-{view}-{dark|light}-{en|ro}.{hash}.webp`.
 
-Missing: 4 light views × 2 languages = **8 files**, plus the light `today-1240` pair for the smaller desktop size.
+- The dark images and both `next` pairs are unmodified copies of the images on prionudge.com.
+- The other light images were captured on 26 December 2026 from the isolated v0.1.33 test package, with the same sample data, window sizes and crops. Dark images taken in the same run came out byte for byte the same as the published ones.
 
-## Capturing the missing ones
+## Replacing them
 
-- Same app version, sample data, window size, crop and scroll position as the dark file, so nothing moves when a visitor changes theme.
+- Use a demo database, never a personal one. The app opens the file named in `PRIONUDGE_DB_PATH` instead of the real one.
+- Capture dark and light together, with the same data, window size, crop and scroll position, so nothing moves when a visitor changes theme.
 - Set the theme in the app itself. Never invert or recolour a capture.
-- Sizes: `today` 2480 × 1550 and 1240 × 776, `capture` 1016 × 500, `history` 1520 × 1360, `history-narrow` 764 × 920.
-- The narrow captures are the Windows app in a narrow window, not the web app. Do not put them in a phone frame.
+- `next` is the Windows app in a narrow window, not the web app. Do not put it in a phone frame.
 
-## Adding them
-
-1. Save as `assets/img/prionudge-{view}-light-{en|ro}.00000000.webp`.
-2. In `index.html` and `ro/index.html`, point the matching `shot--light` image at the new name. For `today`, also update its `srcset`.
-3. Run `python .github/scripts/verify_site.py --rehash`. It fills in the hashes, and fails if a slot shows the wrong theme or language, or if a light file exists but is not used.
+Save new files with `00000000` as the hash, point both pages at them (`today` also has a `srcset`), then run `python .github/scripts/verify_site.py --rehash`. It fills in the hashes, and fails if a slot shows the wrong theme or language.

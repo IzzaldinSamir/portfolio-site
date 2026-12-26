@@ -55,15 +55,48 @@
 
   applyTheme(getActiveTheme(), false);
 
+  function otherTheme() {
+    return getActiveTheme() === "light" ? "dark" : "light";
+  }
+
+  // The browser skips the hidden theme's captures, so fetch the ones on screen
+  // before switching. A slow connection holds the switch for 0.6 s at most.
+  function loadCaptures(theme) {
+    var loading = [];
+    document.querySelectorAll(".shot--" + theme).forEach(function (img) {
+      var frame = img.parentElement.getBoundingClientRect();
+      if (!frame.height || frame.bottom < 0 || frame.top > window.innerHeight) return;
+      img.loading = "eager";
+      loading.push(img.decode().catch(function () {}));
+    });
+    return loading;
+  }
+
+  var switching = false;
+  function switchTheme(next) {
+    var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    switching = false;
+    if (document.startViewTransition && !calm) {
+      document.startViewTransition(function () { applyTheme(next, true); });
+    } else {
+      applyTheme(next, true);
+    }
+  }
+
   themeButtons.forEach(function (btn) {
+    ["pointerenter", "focus"].forEach(function (type) {
+      btn.addEventListener(type, function () { loadCaptures(otherTheme()); });
+    });
     btn.addEventListener("click", function () {
-      var next = getActiveTheme() === "light" ? "dark" : "light";
-      var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (document.startViewTransition && !calm) {
-        document.startViewTransition(function () { applyTheme(next, true); });
-      } else {
-        applyTheme(next, true);
-      }
+      if (switching) return;
+      var next = otherTheme();
+      var loading = loadCaptures(next);
+      if (!loading.length) return switchTheme(next);
+      switching = true;
+      Promise.race([
+        Promise.all(loading),
+        new Promise(function (done) { setTimeout(done, 600); })
+      ]).then(function () { switchTheme(next); });
     });
   });
 

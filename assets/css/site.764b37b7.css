@@ -30,6 +30,7 @@
   --mark: #a34f78; --on-mark: #fff; /* heather violet, the usual jacket colour of OM4 fibre in Europe */
   --cast: 0 1px 1px rgb(48 22 36 / .06), 0 2px 5px rgb(48 22 36 / .05);
   --lift: 0 1px 2px rgb(40 18 30 / .12), 0 10px 22px -8px rgb(40 18 30 / .22), 0 44px 70px -30px rgb(40 18 30 / .38);
+  --shot: #f7f4ed; --shot-rim: 0 0 0 1px rgb(20 8 14 / .16);
   --fibre: url("../img/fibre-light.c282c17e.webp");
 
   --gap: 24px;
@@ -48,6 +49,7 @@
   --mark: #c9779f; --on-mark: #161214;
   --cast: 0 1px 2px rgb(0 0 0 / .5);
   --lift: 0 1px 2px rgb(0 0 0 / .5), 0 14px 28px -8px rgb(0 0 0 / .6), 0 50px 80px -30px #000;
+  --shot: #121110; --shot-rim: 0 0 0 1px rgb(255 240 248 / .13), 0 0 0 2px rgb(20 8 14 / .55);
   --fibre: url("../img/fibre-dark.3d4fe92c.webp");
 }
 
@@ -62,6 +64,7 @@
     --mark: #c9779f; --on-mark: #161214;
     --cast: 0 1px 2px rgb(0 0 0 / .5);
     --lift: 0 1px 2px rgb(0 0 0 / .5), 0 14px 28px -8px rgb(0 0 0 / .6), 0 50px 80px -30px #000;
+    --shot: #121110; --shot-rim: 0 0 0 1px rgb(255 240 248 / .13), 0 0 0 2px rgb(20 8 14 / .55);
     --fibre: url("../img/fibre-dark.3d4fe92c.webp");
   }
 }
@@ -225,7 +228,7 @@ h1 { grid-column: 1 / 9; margin-left: -.035em; font-weight: 500; font-size: clam
 
 .stage, .sheet { position: relative; margin-top: clamp(32px, 3.8vw, 56px); border-radius: 18px; background: var(--stage); box-shadow: inset 0 1px 0 var(--edge), inset 0 0 0 1px var(--line); overflow: clip; }
 .scene { position: relative; display: grid; grid-template-columns: repeat(24, 1fr); aspect-ratio: 1000 / 600; padding: 4.6% 4.6% 0; }
-.win, .pane, .slim { overflow: clip; background: #121110; box-shadow: 0 0 0 1px rgb(255 240 248 / .13), 0 0 0 2px rgb(20 8 14 / .55), var(--lift); }
+.win, .pane, .slim { overflow: clip; background: var(--shot); box-shadow: var(--shot-rim), var(--lift); }
 .win { grid-column: 1 / 22; align-self: start; border-radius: 10px; }
 .win img, .pane img, .slim img { width: 100%; height: auto; }
 /* A narrow window, standing on the shelf in front of the wide one. */

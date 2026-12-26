@@ -84,7 +84,7 @@ The normal check fails when any displayed number disagrees with the ledger. The 
 
 ### 4. PrioNudge captures follow the theme and the language
 
-Every view has a dark and a light image in the page's own language, and CSS shows the one that matches the theme. Light slots borrow the dark capture until real light ones exist. [`.github/PRIONUDGE-SCREENSHOTS.md`](.github/PRIONUDGE-SCREENSHOTS.md) lists what is missing and how to add it; the check fails if a light file is added but not used, or if a page shows the wrong theme or language.
+Every view has a dark and a light image in the page's own language, and CSS shows the one that matches the theme. The browser downloads only the visible one, so the theme button fetches the other before it switches. [`.github/PRIONUDGE-SCREENSHOTS.md`](.github/PRIONUDGE-SCREENSHOTS.md) lists the files and how to replace them; the check fails if a page shows the wrong theme or language.
 
 ### 5. The fibre
 
