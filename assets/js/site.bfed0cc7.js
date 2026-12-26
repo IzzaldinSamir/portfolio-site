@@ -59,12 +59,12 @@
     return getActiveTheme() === "light" ? "dark" : "light";
   }
 
-  // The browser skips the hidden theme's captures, so fetch the ones on screen
+  // The browser skips the hidden theme's pictures, so fetch the ones on screen
   // before switching. A slow connection holds the switch for 0.6 s at most.
-  function loadCaptures(theme) {
+  function loadPictures(theme) {
     var loading = [];
     document.querySelectorAll(".shot--" + theme).forEach(function (img) {
-      var frame = img.parentElement.getBoundingClientRect();
+      var frame = img.closest("figure, div").getBoundingClientRect();
       if (!frame.height || frame.bottom < 0 || frame.top > window.innerHeight) return;
       img.loading = "eager";
       loading.push(img.decode().catch(function () {}));
@@ -85,12 +85,12 @@
 
   themeButtons.forEach(function (btn) {
     ["pointerenter", "focus"].forEach(function (type) {
-      btn.addEventListener(type, function () { loadCaptures(otherTheme()); });
+      btn.addEventListener(type, function () { loadPictures(otherTheme()); });
     });
     btn.addEventListener("click", function () {
       if (switching) return;
       var next = otherTheme();
-      var loading = loadCaptures(next);
+      var loading = loadPictures(next);
       if (!loading.length) return switchTheme(next);
       switching = true;
       Promise.race([

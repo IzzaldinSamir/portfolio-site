@@ -34,7 +34,7 @@ SHOT_PATTERN = re.compile(
     r'class="shot shot--(dark|light)" src="/assets/img/prionudge-([a-z-]+)-(dark|light)-(en|ro)\.[0-9a-f]{8}\.webp"'
 )
 SHOT_VIEWS = ["today", "next", "capture", "history", "history-narrow"]
-HASHED_PATTERN = re.compile(r"^(.+)\.([0-9a-f]{8})\.(css|js|woff2|webp|png)$")
+HASHED_PATTERN = re.compile(r"^(.+)\.([0-9a-f]{8})\.(css|js|woff2|avif|webp|png)$")
 
 
 class PageInspector(html.parser.HTMLParser):
@@ -146,7 +146,7 @@ def rehash_assets() -> None:
     all_files = sorted(p for p in assets_dir.rglob("*") if p.is_file())
     # Pass 1: fonts & images; Pass 2: css & js
     passes = [
-        [p for p in all_files if p.suffix in {".woff2", ".webp", ".png"}],
+        [p for p in all_files if p.suffix in {".woff2", ".avif", ".webp", ".png"}],
         [p for p in all_files if p.suffix in {".css", ".js"}],
     ]
     replacements: dict[str, str] = {}
@@ -192,6 +192,12 @@ def verify() -> int:
     ofl = ROOT / "assets" / "fonts" / "OFL-1.1.txt"
     if not ofl.is_file() or ofl.stat().st_size < 1000:
         errors.append("Missing or incomplete font license file assets/fonts/OFL-1.1.txt")
+    else:
+        notice = ofl.read_text(encoding="utf-8").split("SIL OPEN FONT LICENSE", 1)[0].lower()
+        for font in (ROOT / "assets" / "fonts").glob("*.woff2"):
+            family = font.name.split("-", 1)[0]
+            if family not in notice:
+                errors.append(f"assets/fonts/OFL-1.1.txt has no copyright notice for {family}")
 
     for asset in sorted((ROOT / "assets").rglob("*")):
         if not asset.is_file() or asset.name == "OFL-1.1.txt":
