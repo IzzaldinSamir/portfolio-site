@@ -5,7 +5,7 @@
   var root = document.documentElement;
   var masthead = document.getElementById("masthead");
 
-  /* 1. Underline the section being read in the header */
+  /* 1. Mark the section being read in the header */
   var navLinks = Array.prototype.slice.call(document.querySelectorAll("[data-section-nav] a"));
   if (navLinks.length && "IntersectionObserver" in window) {
     var watcher = new IntersectionObserver(function (entries) {
@@ -38,7 +38,7 @@
   function applyTheme(nextTheme, persist) {
     root.setAttribute("data-theme", nextTheme);
     if (metaTheme) {
-      metaTheme.setAttribute("content", nextTheme === "light" ? "#ffffff" : "#100d0f");
+      metaTheme.setAttribute("content", nextTheme === "light" ? "#f4f2f3" : "#0f0d0e");
     }
     if (persist) {
       try {
