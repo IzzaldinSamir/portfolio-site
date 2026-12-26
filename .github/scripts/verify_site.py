@@ -1,0 +1,311 @@
+#!/usr/bin/env python3
+"""Zero-dependency verification and content-hash maintenance tool for portfolio-site.
+
+Usage:
+  python3 .github/scripts/verify_site.py            # Verify hashes, CSP compliance, EN/RO parity & links
+  python3 .github/scripts/verify_site.py --rehash   # Recompute SHA-256 filename hashes after editing assets
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import html.parser
+import json
+import re
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+HTML_PAGES = [
+    ROOT / "index.html",
+    ROOT / "404.html",
+    ROOT / "ro" / "index.html",
+    ROOT / "ro" / "404.html",
+]
+TEXT_REFS = HTML_PAGES + [ROOT / "site.webmanifest", ROOT / "assets"]
+HASHED_PATTERN = re.compile(r"^(.+)\.([0-9a-f]{8})\.(css|js|woff2|webp|png)$")
+
+
+class PageInspector(html.parser.HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.ids: list[str] = []
+        self.h1_count = 0
+        self.inline_styles = 0
+        self.style_tags = 0
+        self.inline_exec_scripts = 0
+        self.in_script = False
+        self.script_type: str | None = None
+        self.script_src: str | None = None
+        self.script_buf: list[str] = []
+        self.jsonld_blocks: list[str] = []
+        self.local_refs: list[str] = []
+        self.hash_anchors: list[str] = []
+        self.oss_rows: list[tuple[str, str]] = []
+        self._in_oss_row = False
+        self._cur_oss_tags = ""
+        self._cur_oss_href = ""
+        self.canonical: str | None = None
+        self.hreflangs: dict[str, str] = {}
+        self.html_lang: str | None = None
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        ad = {k: (v or "") for k, v in attrs}
+        if tag == "html":
+            self.html_lang = ad.get("lang")
+        if "id" in ad and ad["id"]:
+            self.ids.append(ad["id"])
+        if "style" in ad:
+            self.inline_styles += 1
+        if tag == "h1":
+            self.h1_count += 1
+        if tag == "style":
+            self.style_tags += 1
+        if tag == "script":
+            self.in_script = True
+            self.script_type = ad.get("type", "").strip()
+            self.script_src = ad.get("src", "").strip()
+            self.script_buf = []
+        if tag == "link":
+            rel = ad.get("rel", "")
+            href = ad.get("href", "")
+            if rel == "canonical":
+                self.canonical = href
+            elif rel == "alternate" and ad.get("hreflang"):
+                self.hreflangs[ad["hreflang"]] = href
+        if tag == "li" and "data-oss-row" in ad:
+            self._in_oss_row = True
+            self._cur_oss_tags = ad.get("data-tags", "")
+            self._cur_oss_href = ""
+        if self._in_oss_row and tag == "a" and not self._cur_oss_href:
+            self._cur_oss_href = ad.get("href", "")
+
+        for attr in ("href", "src"):
+            val = ad.get(attr, "")
+            if not val:
+                continue
+            if val.startswith("#"):
+                if len(val) > 1:
+                    self.hash_anchors.append(val[1:])
+            elif val.startswith(("http://", "https://", "mailto:", "data:")):
+                continue
+            else:
+                self.local_refs.append(val)
+
+    def handle_data(self, data: str) -> None:
+        if self.in_script:
+            self.script_buf.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "script" and self.in_script:
+            body = "".join(self.script_buf).strip()
+            if self.script_type == "application/ld+json":
+                self.jsonld_blocks.append(body)
+            elif not self.script_src and body:
+                self.inline_exec_scripts += 1
+            self.in_script = False
+        if tag == "li" and self._in_oss_row:
+            self.oss_rows.append((self._cur_oss_href, self._cur_oss_tags))
+            self._in_oss_row = False
+
+
+def sha8(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:8]
+
+
+def rehash_assets() -> None:
+    """Recompute hashes in two passes (leaf assets first, then CSS/JS referencing them)."""
+    assets_dir = ROOT / "assets"
+    all_files = sorted(p for p in assets_dir.rglob("*") if p.is_file())
+    # Pass 1: fonts & images; Pass 2: css & js
+    passes = [
+        [p for p in all_files if p.suffix in {".woff2", ".webp", ".png"}],
+        [p for p in all_files if p.suffix in {".css", ".js"}],
+    ]
+    replacements: dict[str, str] = {}
+    for group in passes:
+        for f in group:
+            if replacements and f.suffix in {".css", ".js"}:
+                txt = f.read_text(encoding="utf-8")
+                for old_name, new_name in replacements.items():
+                    txt = txt.replace(old_name, new_name)
+                f.write_text(txt, encoding="utf-8")
+            m = HASHED_PATTERN.match(f.name)
+            if not m:
+                continue
+            prefix, old_h, ext = m.groups()
+            actual_h = sha8(f)
+            if actual_h != old_h:
+                new_name = f"{prefix}.{actual_h}.{ext}"
+                new_path = f.with_name(new_name)
+                f.rename(new_path)
+                replacements[f.name] = new_name
+                print(f"Rehashed: {f.name} -> {new_name}")
+
+    if replacements:
+        targets = HTML_PAGES + [ROOT / "site.webmanifest"]
+        for css_or_js in (ROOT / "assets" / "css").glob("*.css"):
+            targets.append(css_or_js)
+        for t in targets:
+            if not t.exists():
+                continue
+            txt = t.read_text(encoding="utf-8")
+            updated = txt
+            for old_name, new_name in replacements.items():
+                updated = updated.replace(old_name, new_name)
+            if updated != txt:
+                t.write_text(updated, encoding="utf-8")
+                print(f"Updated asset references in {t.relative_to(ROOT)}")
+
+
+def verify() -> int:
+    errors: list[str] = []
+
+    # 1. Font license & content-addressed asset hashes
+    ofl = ROOT / "assets" / "fonts" / "OFL-1.1.txt"
+    if not ofl.is_file() or ofl.stat().st_size < 1000:
+        errors.append("Missing or incomplete font license file assets/fonts/OFL-1.1.txt")
+
+    for asset in sorted((ROOT / "assets").rglob("*")):
+        if not asset.is_file() or asset.name == "OFL-1.1.txt":
+            continue
+        m = HASHED_PATTERN.match(asset.name)
+        if not m:
+            errors.append(f"Asset lacks content-addressed 8-char hash filename: {asset.relative_to(ROOT)}")
+            continue
+        _, expected_h, _ = m.groups()
+        actual_h = sha8(asset)
+        if actual_h != expected_h:
+            errors.append(f"Hash mismatch on {asset.relative_to(ROOT)}: filename={expected_h}, actual={actual_h}")
+
+    # 2. _headers security & cache policy check
+    headers_txt = (ROOT / "_headers").read_text(encoding="utf-8")
+    if "'unsafe-inline'" in headers_txt or "'unsafe-eval'" in headers_txt:
+        errors.append("_headers CSP must not contain 'unsafe-inline' or 'unsafe-eval'")
+    for required in (
+        "Strict-Transport-Security:",
+        "Content-Security-Policy:",
+        "script-src 'self'",
+        "style-src 'self'",
+        "font-src 'self'",
+        "connect-src 'none'",
+        "X-Content-Type-Options: nosniff",
+        "X-Frame-Options: DENY",
+        "Cache-Control: public, max-age=31536000, immutable",
+    ):
+        if required not in headers_txt:
+            errors.append(f"_headers missing required directive: {required}")
+
+    # 3. Inspect every HTML page
+    inspected: dict[Path, PageInspector] = {}
+    for page in HTML_PAGES:
+        if not page.is_file():
+            errors.append(f"Missing expected HTML page: {page.relative_to(ROOT)}")
+            continue
+        rel = page.relative_to(ROOT)
+        pi = PageInspector()
+        pi.feed(page.read_text(encoding="utf-8"))
+        inspected[page] = pi
+
+        if pi.h1_count != 1:
+            errors.append(f"{rel}: expected exactly 1 <h1>, found {pi.h1_count}")
+        if pi.inline_styles > 0:
+            errors.append(f"{rel}: found {pi.inline_styles} inline style='' attribute(s) violating style-src 'self'")
+        if pi.style_tags > 0:
+            errors.append(f"{rel}: found {pi.style_tags} inline <style> tag(s) violating style-src 'self'")
+        if pi.inline_exec_scripts > 0:
+            errors.append(f"{rel}: found {pi.inline_exec_scripts} inline <script> block(s) violating script-src 'self'")
+
+        if len(pi.ids) != len(set(pi.ids)):
+            dupes = sorted({x for x in pi.ids if pi.ids.count(x) > 1})
+            errors.append(f"{rel}: duplicate element IDs: {dupes}")
+
+        id_set = set(pi.ids)
+        for anchor in pi.hash_anchors:
+            if anchor not in id_set:
+                errors.append(f"{rel}: broken internal anchor #{anchor}")
+
+        for ref in pi.local_refs:
+            clean = ref.split("#", 1)[0].split("?", 1)[0]
+            if not clean:
+                continue
+            target = (ROOT / clean.lstrip("/")) if clean.startswith("/") else (page.parent / clean)
+            if target.is_dir():
+                target = target / "index.html"
+            if not target.is_file():
+                errors.append(f"{rel}: broken local reference '{ref}' -> {target}")
+
+        for block in pi.jsonld_blocks:
+            try:
+                json.loads(block)
+            except json.JSONDecodeError as exc:
+                errors.append(f"{rel}: invalid JSON-LD: {exc}")
+
+    # 4. EN / RO localization & hreflang parity
+    en_home = inspected.get(ROOT / "index.html")
+    ro_home = inspected.get(ROOT / "ro" / "index.html")
+    if en_home and ro_home:
+        if en_home.html_lang != "en":
+            errors.append(f"index.html lang must be 'en', got {en_home.html_lang!r}")
+        if ro_home.html_lang != "ro":
+            errors.append(f"ro/index.html lang must be 'ro', got {ro_home.html_lang!r}")
+        if en_home.canonical != "https://ezzulddin.com/":
+            errors.append(f"index.html canonical mismatch: {en_home.canonical}")
+        if ro_home.canonical != "https://ezzulddin.com/ro/":
+            errors.append(f"ro/index.html canonical mismatch: {ro_home.canonical}")
+        expected_hreflangs = {
+            "en": "https://ezzulddin.com/",
+            "ro": "https://ezzulddin.com/ro/",
+            "x-default": "https://ezzulddin.com/",
+        }
+        if en_home.hreflangs != expected_hreflangs:
+            errors.append(f"index.html hreflang mismatch: {en_home.hreflangs}")
+        if ro_home.hreflangs != expected_hreflangs:
+            errors.append(f"ro/index.html hreflang mismatch: {ro_home.hreflangs}")
+        if en_home.oss_rows != ro_home.oss_rows:
+            errors.append("EN and RO upstream open-source PR rows or filter tags are out of sync")
+
+    # 5. CSS font URL integrity
+    for css_file in (ROOT / "assets" / "css").glob("*.css"):
+        css_txt = css_file.read_text(encoding="utf-8")
+        for url_match in re.findall(r"url\([\"']?([^\"')]+)[\"']?\)", css_txt):
+            if url_match.startswith("data:"):
+                continue
+            resolved = (css_file.parent / url_match).resolve()
+            if not resolved.is_file():
+                errors.append(f"{css_file.relative_to(ROOT)}: broken CSS url({url_match})")
+
+    # 6. Sitemap XML validity & EN/RO coverage
+    try:
+        tree = ET.parse(ROOT / "sitemap.xml")
+        locs = [el.text for el in tree.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+        if locs != ["https://ezzulddin.com/", "https://ezzulddin.com/ro/"]:
+            errors.append(f"sitemap.xml unexpected <loc> list: {locs}")
+    except Exception as exc:
+        errors.append(f"sitemap.xml parse failure: {exc}")
+
+    if errors:
+        for err in errors:
+            print(f"[FAIL] {err}", file=sys.stderr)
+        return 1
+
+    print(
+        f"[OK] Verified {len(HTML_PAGES)} pages, {len(en_home.oss_rows) if en_home else 0} EN/RO PR entries, "
+        "content-addressed SHA-256 asset hashes, font license, JSON-LD, sitemap, and strict zero-unsafe-inline CSP."
+    )
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--rehash", action="store_true", help="Update content-addressed asset filenames after edits")
+    args = ap.parse_args()
+    if args.rehash:
+        rehash_assets()
+    return verify()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

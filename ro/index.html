@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Izz al-Din Samir — Ingineria sistemelor, operațiuni de rețea și securitate</title>
+  <meta name="description" content="Izz al-Din Samir — Absolvent de Ingineria Comunicațiilor (Locul 1/33 la licență), masterand SMICES la POLITEHNICA București, contribuitor open-source upstream și creatorul PrioNudge.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#090B0E">
+
+  <link rel="canonical" href="https://ezzulddin.com/ro/">
+  <link rel="alternate" hreflang="en" href="https://ezzulddin.com/">
+  <link rel="alternate" hreflang="ro" href="https://ezzulddin.com/ro/">
+  <link rel="alternate" hreflang="x-default" href="https://ezzulddin.com/">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/icon-192.56f978fa.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="preload" href="/assets/fonts/geist-sans.67bf41ef.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/geist-mono.a3046bc7.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/monograph.e8d0386f.css">
+  <script src="/assets/js/theme-init.29c66f78.js"></script>
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Izz al-Din Samir">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://ezzulddin.com/ro/">
+  <meta property="og:title" content="Izz al-Din Samir — Ingineria sistemelor, operațiuni de rețea și securitate">
+  <meta property="og:description" content="Absolvent de Ingineria Comunicațiilor (Locul 1/33 la licență), masterand SMICES la POLITEHNICA București, contribuitor open-source upstream și creatorul PrioNudge.">
+  <meta property="og:image" content="https://ezzulddin.com/assets/img/social-preview.174c7162.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Izz al-Din Samir — Portofoliu de ingineria sistemelor, operațiuni de rețea și securitate cibernetică.">
+
+  <!-- X / Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Izz al-Din Samir — Ingineria sistemelor, operațiuni de rețea și securitate">
+  <meta name="twitter:description" content="Absolvent de Ingineria Comunicațiilor (Locul 1/33 la licență), masterand SMICES la POLITEHNICA București, contribuitor open-source upstream și creatorul PrioNudge.">
+  <meta name="twitter:image" content="https://ezzulddin.com/assets/img/social-preview.174c7162.png">
+  <meta name="twitter:image:alt" content="Izz al-Din Samir — Portofoliu de ingineria sistemelor, operațiuni de rețea și securitate cibernetică.">
+
+  <!-- Structured Profile Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://ezzulddin.com/#person",
+        "name": "Izz al-Din Samir",
+        "alternateName": [
+          "Izzaldin Samir",
+          "Ezzulddin Al-Sammarraie"
+        ],
+        "url": "https://ezzulddin.com/ro/",
+        "jobTitle": "Inginer sisteme, operațiuni de rețea și securitate",
+        "description": "Absolvent de Ingineria Comunicațiilor (Locul 1/33 la licență), masterand SMICES (program în limba engleză) la POLITEHNICA București, dezvoltator software independent și creatorul PrioNudge.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "București",
+          "addressCountry": "RO"
+        },
+        "alumniOf": [
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Universitatea Națională de Știință și Tehnologie POLITEHNICA București"
+          }
+        ],
+        "sameAs": [
+          "https://github.com/IzzaldinSamir",
+          "https://linkedin.com/in/izzaldinsamir",
+          "https://prionudge.com/ro/"
+        ],
+        "knowsAbout": [
+          "Network Operations (NOC)",
+          "Administrare sisteme Linux",
+          "Operațiuni VPN WireGuard",
+          "Observabilitate rețea (Prometheus, Grafana, Alertmanager)",
+          "Securitate cibernetică și răspuns la incidente",
+          "Dezvoltare desktop Rust și Tauri",
+          "Programare de sistem în Go",
+          "Java 21 și integrare OSS telecom",
+          "SQLite și PostgreSQL"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://prionudge.com/#app",
+        "name": "PrioNudge",
+        "inLanguage": "ro",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "Windows 10, Windows 11, Web Browser",
+        "url": "https://prionudge.com/ro/",
+        "author": {
+          "@id": "https://ezzulddin.com/#person"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" id="skip-to-main" href="#main-content">Mergi la conținutul principal</a>
+
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="icon-monogram" viewBox="0 0 64 64">
+        <rect width="64" height="64" rx="14" fill="#090B0E"/>
+        <rect x="2.5" y="2.5" width="59" height="59" rx="11.5" fill="#10151C" stroke="#263140" stroke-width="2"/>
+        <rect x="17" y="18" width="6" height="28" rx="2" fill="#EEF1F5"/>
+        <path d="M31 21a3 3 0 0 1 3-3h11a3 3 0 1 1 0 6H36v5h8a6 6 0 0 1 0 12H33a3 3 0 1 1 0-6h10v-1h-8a4 4 0 0 1-4-4V21Z" fill="#30D3A4"/>
+        <circle cx="20" cy="13" r="2.2" fill="#30D3A4"/>
+      </symbol>
+      <symbol id="icon-mail" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2.5" y="4.25" width="15" height="11.5" rx="2.2"/>
+        <path d="m3.5 5.5 6.5 4.75L16.5 5.5"/>
+      </symbol>
+      <symbol id="icon-copy" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="7" y="7" width="9.5" height="9.5" rx="1.8"/>
+        <path d="M4.5 13H4a1.5 1.5 0 0 1-1.5-1.5V4A1.5 1.5 0 0 1 4 2.5h7.5A1.5 1.5 0 0 1 13 4v.5"/>
+      </symbol>
+      <symbol id="icon-github" viewBox="0 0 20 20" fill="currentColor">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M10 1.8a8.2 8.2 0 0 0-2.59 15.98c.41.08.56-.18.56-.4 0-.2-.01-.85-.01-1.54-2.06.38-2.59-.5-2.75-.96-.09-.24-.49-.96-.84-1.15-.29-.16-.7-.54-.01-.55.65-.01 1.11.6 1.27.85.74 1.24 1.92.89 2.39.68.07-.53.29-.89.52-1.1-1.82-.21-3.73-.91-3.73-4.05 0-.89.32-1.63.84-2.2-.08-.21-.37-1.05.08-2.18 0 0 .69-.22 2.26.84a7.77 7.77 0 0 1 4.12 0c1.57-1.06 2.26-.84 2.26-.84.45 1.13.16 1.97.08 2.18.52.57.84 1.31.84 2.2 0 3.15-1.92 3.84-3.75 4.05.3.25.56.74.56 1.5 0 1.08-.01 1.95-.01 2.22 0 .22.15.48.56.4A8.2 8.2 0 0 0 10 1.8Z"/>
+      </symbol>
+      <symbol id="icon-linkedin" viewBox="0 0 20 20" fill="currentColor">
+        <path d="M4.75 3.2a1.55 1.55 0 1 0 0 3.1 1.55 1.55 0 0 0 0-3.1ZM3.4 7.6h2.7v9H3.4v-9Zm4.4 0h2.58v1.23h.04c.36-.68 1.24-1.4 2.55-1.4 2.73 0 3.23 1.8 3.23 4.13v5.04h-2.7v-4.47c0-1.07-.02-2.44-1.49-2.44-1.49 0-1.72 1.16-1.72 2.36v4.55H7.8v-9Z"/>
+      </symbol>
+      <symbol id="icon-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5.5 3.5h7v7"/>
+        <path d="M12.2 3.8 3.8 12.2"/>
+      </symbol>
+      <symbol id="icon-down" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 3.25v9.5"/>
+        <path d="m4.25 9 3.75 3.75L11.75 9"/>
+      </symbol>
+      <symbol id="icon-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m4 6 4 4 4-4"/>
+      </symbol>
+      <symbol id="icon-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="10" cy="10" r="3.6"/>
+        <path d="M10 2.3v1.9M10 15.8v1.9M2.3 10h1.9M15.8 10h1.9M4.55 4.55l1.35 1.35M14.1 14.1l1.35 1.35M15.45 4.55 14.1 5.9M5.9 14.1l-1.35 1.35"/>
+      </symbol>
+      <symbol id="icon-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16.2 12.4A6.7 6.7 0 0 1 7.6 3.8a6.75 6.75 0 1 0 8.6 8.6Z"/>
+      </symbol>
+      <symbol id="icon-menu" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+        <path d="M3.25 6h13.5M3.25 10h13.5M3.25 14h13.5"/>
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+        <path d="m5 5 10 10M15 5 5 15"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ======================= MASTHEAD ======================= -->
+  <header class="masthead" id="masthead">
+    <div class="container masthead__inner">
+      <a class="brand" id="nav-brand" href="#top" aria-label="Izz al-Din Samir — Înapoi la început">
+        <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#icon-monogram"/></svg>
+        <span class="brand__name">Izz al-Din Samir</span>
+      </a>
+
+      <nav class="masthead__nav" aria-label="Secțiuni principale">
+        <a class="masthead__link" id="nav-prionudge" href="#prionudge">PrioNudge</a>
+        <a class="masthead__link" id="nav-systems" href="#systems">Sisteme și laboratoare</a>
+        <a class="masthead__link" id="nav-oss" href="#open-source">Open Source</a>
+        <a class="masthead__link" id="nav-education" href="#education">Studii</a>
+        <a class="masthead__link" id="nav-contact" href="#contact">Contact</a>
+      </nav>
+
+      <div class="masthead__controls">
+        <nav class="lang-switch" aria-label="Selectare limbă">
+          <a class="lang-switch__item" id="lang-en" href="/" lang="en" hreflang="en" aria-label="EN — English">EN</a>
+          <a class="lang-switch__item" id="lang-ro" href="/ro/" lang="ro" hreflang="ro" aria-current="page" aria-label="RO — Română">RO</a>
+        </nav>
+
+        <button
+          type="button"
+          class="theme-btn"
+          id="theme-toggle"
+          data-js-only
+          data-theme-toggle
+          data-label-light="Comută la tema deschisă"
+          data-label-dark="Comută la tema întunecată"
+          aria-label="Comută tema"
+          aria-pressed="false">
+          <svg class="theme-btn__sun" aria-hidden="true" focusable="false"><use href="#icon-sun"/></svg>
+          <svg class="theme-btn__moon" aria-hidden="true" focusable="false"><use href="#icon-moon"/></svg>
+        </button>
+
+        <a class="btn btn--surface btn--sm masthead__cta" id="masthead-contact-cta" href="mailto:izzaldinsamir@gmail.com">
+          <svg class="btn__icon" aria-hidden="true" focusable="false"><use href="#icon-mail"/></svg>
+          <span>Email</span>
+        </a>
+
+        <details class="mobile-nav" id="mobile-nav">
+          <summary class="mobile-nav__btn" id="mobile-nav-toggle" aria-label="Deschide meniul de secțiuni">
+            <svg class="mobile-nav__icon-open" aria-hidden="true" focusable="false"><use href="#icon-menu"/></svg>
+            <svg class="mobile-nav__icon-close" aria-hidden="true" focusable="false"><use href="#icon-close"/></svg>
+          </summary>
+          <nav class="mobile-nav__panel" aria-label="Secțiuni mobile">
+            <a class="mobile-nav__link" href="#prionudge">PrioNudge</a>
+            <a class="mobile-nav__link" href="#systems">Sisteme și laboratoare</a>
+            <a class="mobile-nav__link" href="#open-source">Open Source</a>
+            <a class="mobile-nav__link" href="#education">Studii</a>
+            <a class="mobile-nav__link" href="#contact">Contact</a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+
+    <!-- ======================= 00 / HERO ======================= -->
+    <section class="hero" id="top" aria-labelledby="hero-heading">
+      <div class="container hero__grid">
+        <div class="hero__intro">
+          <p class="hero__rubric">București, România &middot; Sisteme, rețele și securitate</p>
+
+          <h1 class="hero__title" id="hero-heading">
+            <span class="hero__name">Izz al-Din Samir</span>
+            <span class="hero__discipline">Ingineria sistemelor, operațiuni de rețea și securitate.</span>
+          </h1>
+
+          <p class="hero__lead">
+            Absolvent de Ingineria Comunicațiilor (<strong>Locul 1/33 la licență</strong>), masterand la programul <strong>SMICES</strong> (cu predare în limba engleză) din cadrul POLITEHNICA București și dezvoltator software independent. Proiectez infrastructuri Linux și WireGuard testate operațional, contribui cu remedieri upstream în proiecte open-source de producție și dezvolt <strong>PrioNudge</strong>.
+          </p>
+
+          <div class="hero__actions">
+            <div class="email-group">
+              <a class="btn btn--primary" id="hero-email-btn" href="mailto:izzaldinsamir@gmail.com">
+                <svg class="btn__icon" aria-hidden="true" focusable="false"><use href="#icon-mail"/></svg>
+                <span>Trimite email</span>
+              </a>
+              <button
+                type="button"
+                class="btn btn--surface btn--copy"
+                id="hero-copy-email"
+                data-js-only
+                data-copy-email="izzaldinsamir@gmail.com"
+                data-label-default="Copiază"
+                data-label-copied="Copiat">
+                <svg class="btn__icon" aria-hidden="true" focusable="false"><use href="#icon-copy"/></svg>
+                <span data-copy-label>Copiază</span><span class="sr-only"> izzaldinsamir@gmail.com</span>
+              </button>
+            </div>
+
+            <a class="btn btn--surface" id="hero-linkedin-btn" href="https://linkedin.com/in/izzaldinsamir" target="_blank" rel="noopener noreferrer">
+              <svg class="btn__icon" aria-hidden="true" focusable="false"><use href="#icon-linkedin"/></svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <a class="btn btn--surface" id="hero-github-btn" href="https://github.com/IzzaldinSamir" target="_blank" rel="noopener noreferrer">
+              <svg class="btn__icon" aria-hidden="true" focusable="false"><use href="#icon-github"/></svg>
+              <span>GitHub</span>
+            </a>
+            <!-- Future CV slot ready: <a class="btn btn--surface" id="hero-cv-btn" href="/assets/docs/cv.pdf">CV (PDF)</a> -->
+          </div>
+
+          <a class="hero__jump" id="hero-work-jump" href="#prionudge">
+            <span>Explorează proiectele și contribuțiile tehnice verificate</span>
+            <svg aria-hidden="true" focusable="false" width="15" height="15"><use href="#icon-down"/></svg>
+          </a>
+        </div>
+
+        <aside class="spec-ledger" aria-label="Dosar tehnic verificat">
+          <div class="spec-ledger__head">
+            <span>Sinteză tehnică</span>
+            <span class="spec-ledger__loc">RO / Remote</span>
+          </div>
+          <div class="spec-ledger__list">
+            <div class="spec-ledger__row">
+              <span class="spec-ledger__term">Parcurs academic</span>
+              <p class="spec-ledger__val">
+                <span class="rank-pill">Licență: Locul 1 / 33</span> Ingineria Comunicațiilor &middot; Masterat <strong>SMICES</strong> (securitate cibernetică, în limba engleză) la POLITEHNICA București.
+              </p>
+            </div>
+            <div class="spec-ledger__row">
+              <span class="spec-ledger__term">Produs principal</span>
+              <p class="spec-ledger__val">
+                Creatorul <a href="#prionudge"><strong>PrioNudge</strong></a> &mdash; aplicație local-first pentru Windows (Tauri, Rust, SQLite) și aplicație web instalabilă offline.
+              </p>
+            </div>
+            <div class="spec-ledger__row">
+              <span class="spec-ledger__term">Open Source Upstream</span>
+              <p class="spec-ledger__val">
+                Remedieri și teste de regresie integrate în <strong>Canonical LXD</strong>, <strong>Dolt</strong> (<code>go-mysql-server</code>), <strong>Linux Foundation</strong>, <strong>Kestra</strong> și <strong>LibreDesk</strong>.
+              </p>
+            </div>
+            <div class="spec-ledger__row">
+              <span class="spec-ledger__term">Domenii vizate</span>
+              <div class="spec-ledger__val">
+                NOC, infrastructură Linux și rețele, ingineria sistemelor și securitate
+                <div class="dossier-tags" aria-label="Tehnologii principale">
+                  <span class="dossier-tag">WireGuard</span>
+                  <span class="dossier-tag">Go</span>
+                  <span class="dossier-tag">Rust</span>
+                  <span class="dossier-tag">Java 21</span>
+                  <span class="dossier-tag">C11</span>
+                  <span class="dossier-tag">Prometheus</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================= 01 / FLAGSHIP CASE STUDY: PRIONUDGE ======================= -->
+    <section class="section section--band" id="prionudge" aria-labelledby="prionudge-heading">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="rubric">01 / Produs propriu și arhitectură</p>
+            <h2 class="section-title" id="prionudge-heading">
+              PrioNudge <span class="section-title__muted">&mdash; Arhitectură local-first pentru planificare și execuție.</span>
+            </h2>
+            <div class="case-links">
+              <a class="link-arrow" id="pn-link-site" href="https://prionudge.com/ro/" target="_blank" rel="noopener noreferrer">
+                <span>Site produs (prionudge.com/ro)</span>
+                <svg aria-hidden="true" focusable="false"><use href="#icon-ext"/></svg>
+              </a>
+              <a class="link-arrow" id="pn-link-webapp" href="https://app.prionudge.com/" target="_blank" rel="noopener noreferrer">
+                <span>Aplicația web (Beta)</span>
+                <svg aria-hidden="true" focusable="false"><use href="#icon-ext"/></svg>
+              </a>
+              <a class="link-arrow" id="pn-link-releases" href="https://github.com/IzzaldinSamir/prionudge-releases/releases" target="_blank" rel="noopener noreferrer">
+                <span>Versiuni publice și jurnal</span>
+                <svg aria-hidden="true" focusable="false"><use href="#icon-ext"/></svg>
+              </a>
+            </div>
+          </div>
+          <p class="section-lead">
+            Proiectat, implementat, împachetat și lansat independent cap-coadă. PrioNudge combină o aplicație nativă Windows construită cu <strong>Tauri v2, Rust și SQLite încorporat</strong> cu o <strong>aplicație web offline (Beta, IndexedDB)</strong> în jurul fluxului determinist <em>Decide &rarr; Capture &rarr; Do &rarr; Track</em>.
+          </p>
+        </div>
+
+        <!-- Interactive Real Application UI Stage -->
+        <div class="stage">
+          <div class="stage__bar">
+            <div class="stage__meta">
+              <span class="stage__dot" aria-hidden="true"></span>
+              <span>Interfață de producție &middot; Windows (Tauri/Rust) și Web Offline</span>
+            </div>
+            <div class="stage__tabs" role="tablist" aria-label="Secțiuni ale aplicației PrioNudge" data-stage-tabs data-js-only>
+              <button type="button" class="stage__tab is-active" role="tab" id="tab-pn-today" aria-selected="true" aria-controls="panel-pn-today" tabindex="0">Spațiul Astăzi</button>
+              <button type="button" class="stage__tab" role="tab" id="tab-pn-capture" aria-selected="false" aria-controls="panel-pn-capture" tabindex="-1">Captură rapidă</button>
+              <button type="button" class="stage__tab" role="tab" id="tab-pn-tracker" aria-selected="false" aria-controls="panel-pn-tracker" tabindex="-1">Monitorizare și acuratețe</button>
+            </div>
+          </div>
+
+          <div class="stage__viewport">
+            <div class="stage__panel is-active" id="panel-pn-today" role="tabpanel" aria-labelledby="tab-pn-today">
+              <figure class="stage__figure">
+                <div class="stage__img-wrap">
+                  <img
+                    src="/assets/img/prionudge-today.1d5bed8a.webp"
+                    width="1600"
+                    height="1000"
+                    alt="Spațiul de lucru Astăzi din PrioNudge cu secțiunile Acum, Urmează, Inbox și Mai târziu, indicatorul de capacitate zilnică și panoul de detalii."
+                    fetchpriority="high"
+                    decoding="async">
+                </div>
+                <figcaption class="stage__caption">
+                  <strong>Spațiul de execuție Astăzi:</strong> Separă clar listele <em>Now</em>, <em>Next</em>, <em>Inbox</em> și <em>Later</em> alături de indicatorul de încărcare zilnică, navigare din tastatură (<kbd>J</kbd>/<kbd>K</kbd>, <kbd>Ctrl</kbd>+<kbd>K</kbd>) și inspectorul instant.
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="stage__panel" id="panel-pn-capture" role="tabpanel" aria-labelledby="tab-pn-capture" hidden>
+              <figure class="stage__figure">
+                <div class="stage__img-wrap">
+                  <img
+                    src="/assets/img/prionudge-capture.48781997.webp"
+                    width="1440"
+                    height="990"
+                    alt="Fereastra globală Quick Capture din PrioNudge interpretând automat date, durate estimate, priorități și secțiuni."
+                    loading="lazy"
+                    decoding="async">
+                </div>
+                <figcaption class="stage__caption">
+                  <strong>Captură rapidă globală:</strong> Apelată din orice aplicație Windows prin <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd>, interpretând determinist datele, duratele, prioritățile și recurența în timpul tastării.
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="stage__panel" id="panel-pn-tracker" role="tabpanel" aria-labelledby="tab-pn-tracker" hidden>
+              <figure class="stage__figure">
+                <div class="stage__img-wrap">
+                  <img
+                    src="/assets/img/prionudge-tracker.ff63777a.webp"
+                    width="1600"
+                    height="1000"
+                    alt="Modulul Activity Tracker din PrioNudge comparând estimările inițiale protejate cu sesiunile reale cronometrate."
+                    loading="lazy"
+                    decoding="async">
+                </div>
+                <figcaption class="stage__caption">
+                  <strong>Monitorizarea activității și acuratețea estimărilor:</strong> Blochează estimarea inițială la începerea lucrului și compară efortul planificat cu timpul real înregistrat pe proiecte și obiective zilnice.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <!-- Verified Dual-Runtime Architecture Schematic -->
+        <div class="schematic" role="region" aria-label="Arhitectura de sistem PrioNudge">
+          <div class="schematic__header">
+            <span class="schematic__title">Arhitectură de sistem &middot; Două medii de rulare local-first</span>
+            <span class="schematic__tag">Fără conturi cloud obligatorii &middot; Fără telemetrie</span>
+          </div>
+          <div class="arch-flow arch-flow--4">
+            <div class="arch-node arch-node--pn">
+              <span class="arch-node__step">01 / Integrare OS și UI</span>
+              <span class="arch-node__name">Scurtături Windows și Web</span>
+              <span class="arch-node__detail">Scurtătură globală în OS, fereastră preîncărcată în system tray, paletă de comenzi și interfață bilingvă EN/RO.</span>
+            </div>
+            <div class="arch-node">
+              <span class="arch-node__step">02 / Motor de domeniu</span>
+              <span class="arch-node__name">Parser și planificator adaptiv</span>
+              <span class="arch-node__detail">Parser determinist, optimizator pentru ferestre libere, echilibrare zilnică (Balance Today) și recurențe.</span>
+            </div>
+            <div class="arch-node">
+              <span class="arch-node__step">03 / Persistență locală</span>
+              <span class="arch-node__name">SQLite (WAL) și IndexedDB</span>
+              <span class="arch-node__detail">Bază de date SQLite ACID cu backupuri locale pe Windows; IndexedDB în browser cu export/import JSON pe Web.</span>
+            </div>
+            <div class="arch-node">
+              <span class="arch-node__step">04 / Integritate distribuție</span>
+              <span class="arch-node__name">Actualizări semnate criptografic</span>
+              <span class="arch-node__detail">Pachete NSIS (<code>.exe</code>) și WiX (<code>.msi</code>); actualizări verificate prin semnături Tauri Minisign.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pillars">
+          <article class="pillar">
+            <p class="pillar__kicker">Arhitectură</p>
+            <h3 class="pillar__title">Control local asupra datelor</h3>
+            <p class="pillar__body">
+              Sarcinile, notițele și istoricul sesiunilor rămân stocate local pe dispozitiv. Pe desktop, accesul la rețea este limitat implicit la verificarea actualizărilor semnate și activarea licenței, plus sincronizarea opțională cu Google Calendar.
+            </p>
+          </article>
+          <article class="pillar">
+            <p class="pillar__kicker">Execuție</p>
+            <h3 class="pillar__title">Paritate funcțională desktop și web</h3>
+            <p class="pillar__body">
+              Aceeași logică de planificare susține atât aplicația nativă Windows, cât și aplicația web instalabilă offline (Beta), oferind planificare bazată pe capacitate, analiza riscului de termen și subsarcini.
+            </p>
+          </article>
+          <article class="pillar">
+            <p class="pillar__kicker">Responsabilitate tehnică</p>
+            <h3 class="pillar__title">Livrare completă și verificare CI</h3>
+            <p class="pillar__body">
+              Acoperă dezvoltarea în Rust și TypeScript, automatizarea pachetelor de lansare, scripturi CI pentru verificarea parității EN/RO și a linkurilor, publicarea versiunilor și operarea comercială prin Merchant of Record.
+            </p>
+          </article>
+        </div>
+
+        <details class="disclosure" id="prionudge-tradeoffs">
+          <summary class="disclosure__summary">
+            <span>Compromisuri inginerești, limite de securitate și constrângeri de platformă</span>
+            <svg class="disclosure__chevron" aria-hidden="true" focusable="false"><use href="#icon-chevron"/></svg>
+          </summary>
+          <div class="disclosure__body">
+            <p>
+              <strong>Semnarea actualizărilor vs. semnarea Authenticode a instalatorului:</strong> Fiecare actualizare din aplicația desktop este semnată și verificată criptografic cu Tauri Minisign înainte de instalare. Instalatoarele Windows inițiale (<code>.exe</code> / <code>.msi</code>) nu sunt încă semnate cu un certificat Windows Authenticode, aspect explicat transparent pentru avertismentele SmartScreen la prima instalare.
+            </p>
+            <p>
+              <strong>Durabilitatea stocării în browser vs. SQLite nativ:</strong> Aplicația Windows folosește SQLite pe disc cu copii de siguranță locale automate, în timp ce curățarea stocării din browser (în special pe iOS/iPadOS) poate șterge datele IndexedDB neaccesate; ediția Web Beta include export/import JSON explicit fără a exagera garanțiile de persistență ale browserului.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ======================= 02 / INFRASTRUCTURE, NOC & SYSTEMS LABS ======================= -->
+    <section class="section" id="systems" aria-labelledby="systems-heading">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="rubric">02 / Infrastructură, NOC și ingineria sistemelor</p>
+            <h2 class="section-title" id="systems-heading">
+              Laboratoare operaționale și sisteme low-level <span class="section-title__muted">construite pentru diagnoză.</span>
+            </h2>
+          </div>
+          <p class="section-lead">
+            Proiecte reproductibile de rețelistică Linux, procesare telecom OSS, observabilitate în containere și aplicații de sistem în C11, validate prin sonde sintetice, exerciții controlate de avarie, teste CI și proceduri L1/L2.
+          </p>
+        </div>
+
+        <div class="lab-list">
+          <!-- Lab 1: VPN NOC Operations Lab -->
+          <article class="lab" id="lab-vpn">
+            <div class="lab__top">
+              <div class="lab__title-group">
+                <span class="lab__eyebrow">Transport criptat și observabilitate</span>
+                <h3 class="lab__title">VPN NOC Operations Lab</h3>
+              </div>
+              <a class="link-arrow" id="link-vpn-repo" href="https://github.com/IzzaldinSamir/vpn-noc-operations-lab" target="_blank" rel="noopener noreferrer">
+                <span>Cod sursă și procedură (Runbook)</span>
+                <svg aria-hidden="true" focusable="false"><use href="#icon-ext"/></svg>
+              </a>
+            </div>
+
+            <p class="lab__summary">
+              Laborator operațional WireGuard site-to-site care combină telemetria de interfață colectată printr-un exporter Prometheus scris în Go cu sonde sintetice multi-protocol, corelarea alertelor, jurnalizare forensică JSONL și simulări repetabile de incidente.
+            </p>
+
+            <div class="schematic" role="region" aria-label="Topologia VPN NOC Operations Lab">
+              <div class="schematic__header">
+                <span class="schematic__title">Topologie cu spațiu de rețea Linux partajat (Shared Netns)</span>
+                <span class="schematic__tag">Sondele traversează direct interfața wg0</span>
+              </div>
+              <div class="arch-flow arch-flow--4">
+                <div class="arch-node arch-node--accent">
+                  <span class="arch-node__step">Site A &middot; Shared Netns</span>
+                  <span class="arch-node__name">wg0 (10.77.0.1) + Sonde</span>
+                  <span class="arch-node__detail">Exporterul Go <code>vpn-exporter</code> (citire dump WireGuard) și Blackbox Exporter partajează namespace-ul de rețea al Site A.</span>
+                </div>
+                <div class="arch-node">
+                  <span class="arch-node__step">Tunel criptat &rarr; Site B</span>
+                  <span class="arch-node__name">UDP :51820 &rarr; 10.77.0.2</span>
+                  <span class="arch-node__detail">Verificări sintetice continue ICMP, TCP (<code>:8080</code>), HTTP și DNS (<code>UDP :53</code>) prin tunelul activ.</span>
+                </div>
+                <div class="arch-node">
+                  <span class="arch-node__step">Metrici și reguli</span>
+                  <span class="arch-node__name">Prometheus și Grafana</span>
+                  <span class="arch-node__detail">Evaluează 9 reguli de alertare pentru interfață, vârsta handshake-ului, accesibilitate, latență, HTTP și DNS.</span>
+                </div>
+                <div class="arch-node">
+                  <span class="arch-node__step">Triaj și evidență</span>
+                  <span class="arch-node__name">Alertmanager &rarr; Jurnal JSONL</span>
+                  <span class="arch-node__detail">Trimite alertele către serviciul Go <code>incident-webhook</code> (<code>alerts.jsonl</code>), însoțit de un runbook operațional L1/L2.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="tag-row" aria-label="Tehnologii VPN Lab">
+              <span class="tag">WireGuard</span>
+              <span class="tag">Linux Netns &amp; tc netem</span>
+              <span class="tag">Go 1.24</span>
+              <span class="tag">Prometheus &amp; Blackbox</span>
+              <span class="tag">Alertmanager &amp; Grafana</span>
+              <span class="tag">4 exerciții de avarie</span>
+              <span class="tag">CI -race &amp; promtool</span>
+            </div>
+          </article>
+
+          <!-- Lab 2: OSS Order Fulfilment Lab -->
+          <article class="lab" id="lab-oss">
+            <div class="lab__top">
+              <div class="lab__title-group">
+                <span class="lab__eyebrow">Provizionare telecom și securizare XML/SOAP</span>
+                <h3 class="lab__title">OSS Order Fulfilment Engine</h3>
+              </div>
+              <a class="link-arrow" id="link-oss-repo" href="https://github.com/IzzaldinSamir/oss-order-fulfilment-lab" target="_blank" rel="noopener noreferrer">
+                <span>Cod sursă și arhitectură</span>
+                <svg aria-hidden="true" focusable="false"><use href="#icon-ext"/></svg>
+              </a>
+            </div>
+
+            <p class="lab__summary">
+              Motor de procesare a comenzilor telecom scris în Java 21 fără framework-uri externe, modelând fluxuri OSS cu intrare HTTP/XML securizată, automat finit de stări validat în domeniu, persistență JDBC parametrizată și rezervări SOAP 1.1.
+            </p>
+
+            <div class="fsm-box" role="region" aria-label="Automatul de stări al comenzii">
+              <div class="fsm-rail">
+                <span class="fsm-state">Intrare XML (fără XXE/DTD &middot; 64 KiB)</span>
+                <span class="fsm-arrow" aria-hidden="true">&rarr;</span>
+                <span class="fsm-state">RECEIVED</span>
+                <span class="fsm-arrow" aria-hidden="true">&rarr;</span>
+                <span class="fsm-state">VALIDATED</span>
+                <span class="fsm-arrow" aria-hidden="true">&rarr;</span>
+                <span class="fsm-state">INVENTORY_RESERVED (SOAP 1.1)</span>
+                <span class="fsm-arrow" aria-hidden="true">&rarr;</span>
+                <span class="fsm-state fsm-state--ok">COMPLETED</span>
+              </div>
+              <div class="fsm-branch">
+                <span class="fsm-arrow" aria-hidden="true">&rdsh;</span>
+                <span>Ramură controlată de excepție din stările active:</span>
+                <span class="fsm-state fsm-state--fail">FAILED (Motiv controlat &middot; HTTP 502)</span>
+              </div>
+            </div>
+
+            <details class="disclosure" id="oss-design-notes">
+              <summary class="disclosure__summary">
+                <span>Idempotență, protecție împotriva XXE și evitarea reîncercărilor SOAP nesigure</span>
+                <svg class="disclosure__chevron" aria-hidden="true" focusable="false"><use href="#icon-chevron"/></svg>
+              </summary>
+              <div class="disclosure__body">
+                <p>
+                  <strong>Idempotență și prevenirea rezervărilor duble:</strong> Cererile repetate cu același <code>orderId</code> returnează starea deja salvată fără a apela din nou serviciul SOAP de inventar. Reîncercările automate SOAP sunt omise intenționat în absența unei chei de idempotență în aval, prevenind rezervarea dublă a capacității.
+                </p>
+                <p>
+                  <strong>Parser XML defensiv și testare pe două baze de date:</strong> Dezactivează declarațiile <code>DOCTYPE</code>, entitățile externe și rezoluția DTD/schemă externă (verificat prin test de regresie XXE), rulând aceleași interogări SQL parametrizate pe PostgreSQL în Docker Compose și pe H2 în testele CI cu JUnit 5 și WireMock.
+                </p>
+              </div>
+            </details>
+
+            <div class="tag-row" aria-label="Tehnologii OSS Lab">
+              <span class="tag">Java 21 Standard HTTP</span>
+              <span class="tag">JDBC / PostgreSQL &amp; H2</span>
+              <span class="tag">XML / SOAP 1.1</span>
+              <span class="tag">Protecție XXE</span>
+              <span class="tag">JUnit 5 &amp; WireMock</span>
+              <span class="tag">JaCoCo CI &amp; Runbook</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Compact 2-Column Pair: IoT NOC Monitoring Lab + C-SRS -->
+        <div class="compact-labs">
+          <article class="compact-lab" id="lab-iot">
+            <div class="compact-lab__body">
+              <span class="lab__eyebrow">Telemetrie containerizată și analiză de pachete</span>
+              <h3 class="lab__title">IoT NOC Monitoring Lab</h3>
+              <p class="compact-lab__desc">
+                Stivă de observabilitate multi-container pentru brokerul MQTT Eclipse Mosquitto (TCP <code>1883</code> și WebSocket <code>9001</code>) cu simulator de telemetrie QoS 1, Mosquitto Exporter, cAdvisor, 5 reguli de alertare Prometheus, panou Grafana provizionat automat, scripturi POSIX/Bash de verificare (<code>iot-healthcheck.sh</code>), simulări de întrerupere și proceduri L2 cu <code>tcpdump</code>/Wireshark.
+              </p>
+              <div class="tag-row">
+                <span class="tag">Docker Compose</span>
+                <span class="tag">Mosquitto MQTT</span>
+                <span class="tag">Prometheus &amp; cAdvisor</span>
+                <span class="tag">Scripturi Bash</span>
+                <span class="tag">Wireshark L2 Runbook</span>
+              </div>
+            </div>
+            <a class="link-arrow" id="link-iot-repo" href="https://github.com/IzzaldinSamir/iot-noc-monitoring-lab" target="_blank" rel="noopener noreferrer">
+              <span>Vezi depozitul IoT NOC Lab</span>
+              <svg aria-hidden="true" focusable="false"><use href="#icon-ext"/></svg>
+            </a>
+          </article>
+
+          <article class="compact-lab" id="lab-csrs">
+            <div class="compact-lab__body">
+              <span class="lab__eyebrow">Aplicație de sistem în C11 fără dependențe</span>
+              <h3 class="lab__title">C-SRS &mdash; Planificator FSRS-5 în terminal</h3>
+              <p class="compact-lab__desc">
+                Aplicație CLI în C11 fără biblioteci externe care implementează algoritmul FSRS-5 cu 19 parametri, un optimizator numeric pe istoricul revizuirilor (gradienți cu diferențe centrale, Adam, validare 80/20), un parser JSON strict care respinge cheile duplicate, persistență atomică atentă la întreruperi (<code>fsync</code> pe POSIX / <code>FlushFileBuffers</code> pe Windows) și 164 de carduri de programare de sistem C/x86-64.
+              </p>
+              <div class="tag-row">
+                <span class="tag">C11 (-Wall -Wextra -Wpedantic)</span>
+                <span class="tag">POSIX &amp; Win32 I/O</span>
+                <span class="tag">FSRS-5 &amp; Adam Optimizer</span>
+                <span class="tag">Parser strict &amp; teste</span>
+              </div>
+            </div>
+            <a class="link-arrow" id="link-csrs-repo" href="https://github.com/IzzaldinSamir/c-srs" target="_blank" rel="noopener noreferrer">
+              <span>Vezi codul sursă C-SRS</span>
+              <svg aria-hidden="true" focusable="false"><use href="#icon-ext"/></svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 03 / UPSTREAM OPEN SOURCE ======================= -->
+    <section class="section section--band" id="open-source" aria-labelledby="oss-heading">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="rubric">03 / Contribuții Open-Source Upstream</p>
+            <h2 class="section-title" id="oss-heading">
+              Remedieri de producție și teste de regresie <span class="section-title__muted">integrate în proiecte consacrate.</span>
+            </h2>
+          </div>
+          <p class="section-lead">
+            Analiză de cauză-rădăcină, întărirea securității și teste de integrare în infrastructuri de containere și mașini virtuale Linux, motoare SQL, operatori Kubernetes și unelte desktop.
+          </p>
+        </div>
+
+        <div class="oss-spotlights">
+          <article class="oss-spot">
+            <div>
+              <div class="oss-spot__head">
+                <h3 class="oss-spot__project">Canonical / LXD</h3>
+                <span class="oss-spot__stack">Go &middot; Containere Linux și agent VM</span>
+              </div>
+              <p class="oss-spot__desc">
+                Corectarea semanticii de eșec, timeout și anulare pentru așteptarea operațiunilor între daemonul și agentul LXD, plus teste de regresie pentru vizibilitatea volumului rădăcină în proiecte restricționate cu volume partajate.
+              </p>
+            </div>
+            <div class="oss-spot__links">
+              <a class="pr-badge pr-badge--merged" href="https://github.com/canonical/lxd/pull/18852" target="_blank" rel="noopener noreferrer">#18852 Integrat</a>
+              <a class="pr-badge pr-badge--merged" href="https://github.com/canonical/lxd/pull/19078" target="_blank" rel="noopener noreferrer">#19078 Integrat</a>
+              <a class="pr-badge pr-badge--open" href="https://github.com/canonical/lxd/pull/19083" target="_blank" rel="noopener noreferrer">#19083 În revizuire</a>
+            </div>
+          </article>
+
+          <article class="oss-spot">
+            <div>
+              <div class="oss-spot__head">
+                <h3 class="oss-spot__project">Dolt / go-mysql-server</h3>
+                <span class="oss-spot__stack">Go &middot; Motor SQL relațional</span>
+              </div>
+              <p class="oss-spot__desc">
+                Înlocuirea verificărilor de nume la rulare pentru colațiuni binare cu metadate explicite în tabelul de colațiuni și acoperire prin teste de regresie; integrat cu păstrarea autorului inițial al commitului.
+              </p>
+            </div>
+            <div class="oss-spot__links">
+              <a class="pr-badge pr-badge--merged" href="https://github.com/dolthub/go-mysql-server/pull/3850" target="_blank" rel="noopener noreferrer">#3850 &rarr; #3961 Integrat</a>
+            </div>
+          </article>
+
+          <article class="oss-spot">
+            <div>
+              <div class="oss-spot__head">
+                <h3 class="oss-spot__project">Linux Foundation / FabricOps</h3>
+                <span class="oss-spot__stack">Go &middot; CLI operator Kubernetes</span>
+              </div>
+              <p class="oss-spot__desc">
+                Implementarea serializării YAML pentru raportarea stării native Kubernetes în utilitarul CLI <code>fabricopsctl</code>, inclusă în versiunile lansate oficial.
+              </p>
+            </div>
+            <div class="oss-spot__links">
+              <a class="pr-badge pr-badge--merged" href="https://github.com/LF-Decentralized-Trust-labs/FabricOps/pull/35" target="_blank" rel="noopener noreferrer">#35 Integrat</a>
+            </div>
+          </article>
+
+          <article class="oss-spot">
+            <div>
+              <div class="oss-spot__head">
+                <h3 class="oss-spot__project">Kestra și unelte de securitate</h3>
+                <span class="oss-spot__stack">Go &amp; Python &middot; CLI și securizare</span>
+              </div>
+              <p class="oss-spot__desc">
+                Teste de regresie pentru menținerea ștergerii ca opțiune explicită la actualizări în masă în <code>kestractl</code>, securizarea extragerii arhivelor la distanță în <code>viber</code> și prevenirea expunerii credențialelor HTTP în <code>canvas-api-mcp</code>.
+              </p>
+            </div>
+            <div class="oss-spot__links">
+              <a class="pr-badge pr-badge--merged" href="https://github.com/kestra-io/kestractl/pull/165" target="_blank" rel="noopener noreferrer">kestractl #165</a>
+              <a class="pr-badge pr-badge--merged" href="https://github.com/abits/viber/pull/12" target="_blank" rel="noopener noreferrer">viber #12</a>
+              <a class="pr-badge pr-badge--merged" href="https://github.com/JohannsenLum/canvas-api-mcp/pull/25" target="_blank" rel="noopener noreferrer">mcp #25</a>
+            </div>
+          </article>
+        </div>
+
+        <details class="disclosure" id="full-oss-ledger">
+          <summary class="disclosure__summary">
+            <span>Vezi registrul complet al pull request-urilor upstream verificate</span>
+            <svg class="disclosure__chevron" aria-hidden="true" focusable="false"><use href="#icon-chevron"/></svg>
+          </summary>
+          <div class="disclosure__body">
+            <div class="filter-bar" data-oss-filters data-js-only>
+              <div class="filter-pills" role="group" aria-label="Filtrează contribuțiile open-source">
+                <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Toate</button>
+                <button type="button" class="filter-btn" data-filter="merged" aria-pressed="false">Integrate</button>
+                <button type="button" class="filter-btn" data-filter="open" aria-pressed="false">Deschise / În revizuire</button>
+                <button type="button" class="filter-btn" data-filter="go" aria-pressed="false">Go și infrastructură</button>
+                <button type="button" class="filter-btn" data-filter="security" aria-pressed="false">Securitate și siguranță</button>
+                <button type="button" class="filter-btn" data-filter="ui" aria-pressed="false">Desktop și Web</button>
+              </div>
+              <span class="filter-count" id="oss-filter-count" aria-live="polite" data-count-template="{n} contribuții afișate">16 contribuții afișate</span>
+            </div>
+
+            <ul class="oss-ledger">
+              <li class="oss-row" data-oss-row data-tags="merged go">
+                <span class="oss-row__repo"><a href="https://github.com/canonical/lxd/pull/18852" target="_blank" rel="noopener noreferrer">canonical/lxd #18852</a></span>
+                <span class="oss-row__summary">Corectarea semanticii de eșec, timeout și anulare pentru operațiuni între daemonul și agentul LXD, cu teste de regresie.</span>
+                <span class="oss-row__meta"><span class="oss-row__lang">Go</span><span class="pr-badge pr-badge--merged">Integrat</span></span>
+              </li>
+              <li class="oss-row" data-oss-row data-tags="merged go security">
+                <span class="oss-row__repo"><a href="https://github.com/canonical/lxd/pull/19078" target="_blank" rel="noopener noreferrer">canonical/lxd #19078</a></span>
+                <span class="oss-row__summary">Teste de regresie pentru vizibilitatea volumului rădăcină al instanțelor pentru operatori restricționați când sunt partajate volume personalizate.</span>
+                <span class="oss-row__meta"><span class="oss-row__lang">Go</span><span class="pr-badge pr-badge--merged">Integrat</span></span>
+              </li>
+              <li class="oss-row" data-oss-row data-tags="open go security">
+                <span class="oss-row__repo"><a href="https://github.com/canonical/lxd/pull/19083" target="_blank" rel="noopener noreferrer">canonical/lxd #19083</a></span>
+                <span class="oss-row__summary">Actualizarea agentului VM pentru păstrarea permisiunilor existente ale fișierelor șablon și menținerea valorilor sigure pentru fișiere noi.</span>
+                <span class="oss-row__meta"><span class="oss-row__lang">Go</span><span class="pr-badge pr-badge--open">În revizuire</span></span>
+              </li>
+              <li class="oss-row" data-oss-row data-tags="merged go">
+                <span class="oss-row__repo"><a href="https://github.com/dolthub/go-mysql-server/pull/3850" target="_blank" rel="noopener noreferrer">go-mysql-server #3850</a></span>
+                <span class="oss-row__summary">Înlocuirea verificărilor de nume pentru colațiuni binare cu metadate explicite și teste de regresie (integrat prin <a href="https://github.com/dolthub/go-mysql-server/pull/3961" target="_blank" rel="noopener noreferrer">#3961</a>).</span>
+                <span class="oss-row__meta"><span class="oss-row__lang">Go</span><span class="pr-badge pr-badge--merged">Integrat</span></span>
+              </li>
+              <li class="oss-row" data-oss-row data-tags="merged go">
+                <span class="oss-row__repo"><a href="https://github.com/LF-Decentralized-Trust-labs/FabricOps/pull/35" target="_blank" rel="noopener noreferrer">FabricOps #35</a></span>
+                <span class="oss-row__summary">Implementarea serializării YAML pentru raportarea stării native Kubernetes în Go.</span>
+                <span class="oss-row__meta"><span class="oss-row__lang">Go</span><span class="pr-badge pr-badge--merged">Integrat</span></span>
+              </li>
+              <li class="oss-row" data-oss-row data-tags="merged go security">
+                <span class="oss-row__repo"><a href="https://github.com/kestra-io/kestractl/pull/165" target="_blank" rel="noopener noreferrer">kestra-io/kestractl #165</a></span>
+                <span class="oss-row__summary">Teste de regresie care blochează ștergerea la actualizarea în masă pe comportamentul implicit sigur (opt-in).</span>
+                <span class="oss-row__meta"><span class="oss-row__lang">Go</span><span class="pr-badge pr-badge--merged">Integrat</span></span>
+              </li>
+              <li class="oss-row" data-oss-row data-tags="merged go security">
+                <span class="oss-row__repo"><a href="https://github.com/jbrahy/nexguard/pull/67" target="_blank" rel="noopener noreferrer">nexguard #67</a></span>
+                <span class="oss-row__summary">Adăugarea ieșirii JSON scriptabile pentru listarea carantinei, inclusiv serializare stabilă pentru liste goale și teste de regresie.</span>
+                <span class="oss-row__meta"><span class="oss-row__lang">Go</span><span class="pr-badge pr-badge--merged">Integrat</span></span>
+              </li>
+              <li class="oss-row" data-oss-row data-tags="merged go security">
+                <span class="oss-row__repo"><a href="https://github.com/abits/viber/pull/12" target="_blank" rel="noopener noreferrer">viber #12</a></span>
+                <span class="oss-row__summary">Securizarea încărcării arhivelor de șabloane la distanță împotriva căilor nesigure și a extracțiilor supradimensionate.</span>
+                <span class="oss-row__meta"><span class="oss-row__lang">Go</span><span class="pr-badge pr-badge--merged">Integrat</span></span>
+              </li>
+              <li class="oss-row" data-oss-row data-tags="merged go">
+                <span class="oss-row__repo"><a href="https://github.com/kprompt/kprompt/pull/113" target="_blank" rel="noopener noreferrer">kprompt #113</a></span>
+                <span class="oss-row__summary">Validare strictă la nivel de planificator pentru operațiunile de scalare a resurselor Kubernetes înainte de execuție.</span>
+                <span class="oss-row__meta"><span class="oss-row__lang">Go</span><span class="pr-badge pr-badge--merged">Integrat</span></span>
+              </li>
+              <li class="oss-row" data-oss-row data-tags="merged security">
+                <span class="oss-row__repo"><a href="https://github.com/JohannsenLum/canvas-api-mcp/pull/25" target="_blank" rel="noopener noreferrer">canvas-api-mcp #25</a></span>
+                <span class="oss-row__summary">Tratare securizată a erorilor HTTP și teste de regresie în Python pentru prevenirea expunerii tokenurilor API.</span>
+                <span class="oss-row__meta"><span class="oss-row__lang">Python</span><span class="pr-badge pr-badge--merged">Integrat</span></span>
+              </li>
+              <li class="oss-row" data-oss-row data-tags="merged ui">
+                <span class="oss-row__repo"><a href="https://github.com/abhinavxd/libredesk/pull/452" target="_blank" rel="noopener noreferrer">libredesk #452</a></span>
+                <span class="oss-row__summary">Izolarea conținutului HTML al emailurilor pe un fundal deschis în modul întunecat, păstrând culorile inline ale expeditorului.</span>
+                <span class="oss-row__meta"><span class="oss-row__lang">Vue / CSS</span><span class="pr-badge pr-badge--merged">Integrat</span></span>
+              </li>
+              <li class="oss-row" data-oss-row data-tags="merged ui">
+                <span class="oss-row__repo"><a href="https://github.com/SimoHypers/limusic/pull/58" target="_blank" rel="noopener noreferrer">limusic #58</a></span>
+                <span class="oss-row__summary">Implementarea controalelor multiplatformă de scalare (zoom) webview în Tauri pentru ecrane HiDPI.</span>
+                <span class="oss-row__meta"><span class="oss-row__lang">Tauri / Rust</span><span class="pr-badge pr-badge--merged">Integrat</span></span>
+              </li>
+              <li class="oss-row" data-oss-row data-tags="merged go ui">
+                <span class="oss-row__repo"><a href="https://github.com/MawCeron/lazyftp/pull/57" target="_blank" rel="noopener noreferrer">lazyftp #57</a></span>
+                <span class="oss-row__summary">Corectarea calculului limitelor vizibile și a ordinii de randare în panoul de procese al interfeței TUI.</span>
+                <span class="oss-row__meta"><span class="oss-row__lang">Go</span><span class="pr-badge pr-badge--merged">Integrat</span></span>
+              </li>
+              <li class="oss-row" data-oss-row data-tags="merged go">
+                <span class="oss-row__repo"><a href="https://github.com/CuteTenshii/crunchyroll-downloader/pull/31" target="_blank" rel="noopener noreferrer">crunchyroll-downloader #31</a></span>
+                <span class="oss-row__summary">Rescrierea alocării de memorie în Go pentru scrierea în flux pe disc a fișierelor de peste 7 GB, eliminând erorile OOM.</span>
+                <span class="oss-row__meta"><span class="oss-row__lang">Go</span><span class="pr-badge pr-badge--merged">Integrat</span></span>
+              </li>
+              <li class="oss-row" data-oss-row data-tags="open ui">
+                <span class="oss-row__repo"><a href="https://github.com/ankitects/anki/pull/5751" target="_blank" rel="noopener noreferrer">ankitects/anki #5751</a></span>
+                <span class="oss-row__summary">Propunere de remediere a preciziei în TypeScript pentru păstrarea coordonatelor măștilor image-occlusion nemodificate la salvare (8 teste).</span>
+                <span class="oss-row__meta"><span class="oss-row__lang">TypeScript</span><span class="pr-badge pr-badge--open">PR deschis</span></span>
+              </li>
+              <li class="oss-row" data-oss-row data-tags="open go security">
+                <span class="oss-row__repo"><a href="https://github.com/CuteTenshii/crunchyroll-downloader/pull/79" target="_blank" rel="noopener noreferrer">crunchyroll-downloader #79</a></span>
+                <span class="oss-row__summary">Propunere de decriptare MP4 fragment cu fragment în Go pentru limitarea memoriei la dimensiunea unui fragment, cu teste CENC/CBCS.</span>
+                <span class="oss-row__meta"><span class="oss-row__lang">Go</span><span class="pr-badge pr-badge--open">PR deschis</span></span>
+              </li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ======================= 04 / EDUCATION & OPERATIONAL CAPABILITIES ======================= -->
+    <section class="section" id="education" aria-labelledby="education-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="rubric">04 / Formare academică și pregătire operațională</p>
+          <h2 class="section-title" id="education-heading">
+            Bază academică în telecomunicații și securitate cibernetică <span class="section-title__muted">susținută de practică de sistem.</span>
+          </h2>
+        </div>
+
+        <div class="edu-grid">
+          <div class="degree-stack">
+            <article class="degree">
+              <div class="degree__meta">
+                <span>Studii universitare de masterat &middot; În curs</span>
+                <span>Predare în limba engleză &middot; București</span>
+              </div>
+              <h3 class="degree__title">
+                SMICES &mdash; Managementul Securității Echipamentelor și Sistemelor Informaționale și de Comunicație
+              </h3>
+              <p class="degree__inst">
+                Universitatea Națională de Știință și Tehnologie POLITEHNICA București &middot; Facultatea de Electronică, Telecomunicații și Tehnologia Informației (ETTI)
+              </p>
+              <p class="degree__desc">
+                Program de masterat cu predare în limba engleză (<em>Security Management of Informational and Communication Equipment and Systems</em>) în domeniul Inginerie Electronică, Telecomunicații și Tehnologii Informaționale, axat pe protocoale criptografice, securitatea rețelelor și comunicațiilor wireless/IoT, evaluarea vulnerabilităților, infrastructuri virtualizate și operațiuni SOC.
+              </p>
+            </article>
+
+            <article class="degree degree--ranked">
+              <div class="degree__meta">
+                <span>Studii universitare de licență &middot; Absolvent</span>
+                <span class="rank-pill">Clasament promoție: 1 / 33</span>
+              </div>
+              <h3 class="degree__title">
+                Licență în Ingineria Comunicațiilor / Telecomunicații
+              </h3>
+              <p class="degree__inst">
+                Absolvent pe primul loc în promoție (Locul 1 din 33)
+              </p>
+              <p class="degree__desc">
+                Formare inginerească fundamentală în rețele de comunicații, protocoale de transport, rutare și comutare, transmisia semnalelor și fiabilitatea sistemelor distribuite.
+              </p>
+            </article>
+          </div>
+
+          <div class="cap-list" aria-label="Domenii tehnice">
+            <div class="cap-item">
+              <h3 class="cap-item__title">Operațiuni de rețea (NOC) și infrastructură Linux</h3>
+              <p class="cap-item__body">
+                Administrare Linux (Ubuntu/Debian), tuneluri VPN WireGuard, spații de rețea partajate (netns), simulare de avarii cu <code>tc</code> netem, diagnoză ICMP/TCP/HTTP/DNS, analiză de pachete cu <code>tcpdump</code> și Wireshark, Docker Compose și automatizări POSIX/Bash.
+              </p>
+            </div>
+            <div class="cap-item">
+              <h3 class="cap-item__title">Observabilitate și triajul incidentelor</h3>
+              <p class="cap-item__body">
+                Exportere personalizate Prometheus și reguli de alertare PromQL, sonde sintetice Blackbox, rutare Alertmanager și webhook-uri de evidență, panouri NOC Grafana provizionate ca cod și proceduri operaționale L1/L2.
+              </p>
+            </div>
+            <div class="cap-item">
+              <h3 class="cap-item__title">Ingineria sistemelor și dezvoltare software</h3>
+              <p class="cap-item__body">
+                Rust (Tauri v2, <code>rusqlite</code>), Go (exportere, servicii daemon, utilitare CLI), Java 21 (HTTP standard, JDBC, XML/SOAP, automate de stări), C11 (I/O POSIX/Win32), TypeScript, SQLite, PostgreSQL și GitHub Actions CI.
+              </p>
+            </div>
+            <div class="cap-item">
+              <h3 class="cap-item__title">Securitate și integritatea aplicațiilor</h3>
+              <p class="cap-item__body">
+                Verificarea criptografică a actualizărilor (Minisign), protecție împotriva XXE și a extragerii nesigure de arhive, prevenirea expunerii credențialelor, politici stricte Content-Security-Policy și antete HTTP, precum și teste automate de regresie.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 05 / CONTACT ======================= -->
+    <section class="section section--band" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-panel">
+          <div>
+            <p class="rubric">05 / Contact direct</p>
+            <h2 class="contact-panel__title" id="contact-heading">Deschis pentru roluri tehnice și colaborări inginerești.</h2>
+            <p class="contact-panel__lead">
+              Disponibil în București sau remote pentru oportunități în Network Operations (NOC), infrastructură Linux și IT, ingineria sistemelor și securitate cibernetică. Comunicarea directă prin email sau LinkedIn primește cel mai rapid răspuns.
+            </p>
+          </div>
+          <div class="contact-panel__actions">
+            <a class="btn btn--primary" id="contact-email-btn" href="mailto:izzaldinsamir@gmail.com">
+              <svg class="btn__icon" aria-hidden="true" focusable="false"><use href="#icon-mail"/></svg>
+              <span>izzaldinsamir@gmail.com</span>
+            </a>
+            <button
+              type="button"
+              class="btn btn--surface btn--copy"
+              id="contact-copy-email"
+              data-js-only
+              data-copy-email="izzaldinsamir@gmail.com"
+              data-label-default="Copiază emailul"
+              data-label-copied="Copiat">
+              <svg class="btn__icon" aria-hidden="true" focusable="false"><use href="#icon-copy"/></svg>
+              <span data-copy-label>Copiază emailul</span><span class="sr-only"> izzaldinsamir@gmail.com</span>
+            </button>
+            <a class="btn btn--surface" id="contact-linkedin-btn" href="https://linkedin.com/in/izzaldinsamir" target="_blank" rel="noopener noreferrer">
+              <svg class="btn__icon" aria-hidden="true" focusable="false"><use href="#icon-linkedin"/></svg>
+              <span>LinkedIn</span>
+            </a>
+            <a class="btn btn--surface" id="contact-github-btn" href="https://github.com/IzzaldinSamir" target="_blank" rel="noopener noreferrer">
+              <svg class="btn__icon" aria-hidden="true" focusable="false"><use href="#icon-github"/></svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="sr-only" id="copy-live-region" aria-live="polite"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>&copy; 2026 Izz al-Din Samir &middot; București, România</p>
+      <nav class="footer__links" aria-label="Resurse subsol">
+        <a href="https://prionudge.com/ro/" target="_blank" rel="noopener noreferrer">PrioNudge</a>
+        <a href="https://github.com/IzzaldinSamir" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/izzaldinsamir" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/.well-known/security.txt">Securitate</a>
+        <a href="/" lang="en" hreflang="en">English</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/assets/js/monograph.173f3ac8.js" defer></script>
+</body>
+</html>

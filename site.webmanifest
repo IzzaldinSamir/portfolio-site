@@ -1,17 +1,23 @@
 {
-  "name": "Ezzulddin Al-Sammarraie | Portfolio",
-  "short_name": "Ezzulddin.sys",
-  "description": "Terminal portfolio for a telecommunications, NOC, and systems engineer.",
+  "name": "Izz al-Din Samir | Engineering Portfolio",
+  "short_name": "Izz al-Din",
+  "description": "Systems, Network Operations & Security Engineering portfolio of Izz al-Din Samir.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#090B0E",
+  "theme_color": "#090B0E",
   "icons": [
     {
       "src": "/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/img/icon-192.56f978fa.png",
+      "sizes": "192x192",
+      "type": "image/png",
       "purpose": "any"
     }
   ]
