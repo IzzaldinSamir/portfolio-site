@@ -171,12 +171,12 @@
             <a class="quiet" id="hero-linkedin" href="https://linkedin.com/in/izzaldinsamir" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a class="quiet" id="hero-github" href="https://github.com/IzzaldinSamir" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
-          <p class="say__open">Deschis la oferte din București sau remote.</p>
+          <p class="say__open">Deschis la oferte în București sau remote.</p>
         </div>
         <ul class="facts">
           <li><a href="#education">Primul din 33</a> <span>Licență în Ingineria Comunicațiilor, 2024. Acum fac un master în managementul securității.</span></li>
           <li><a href="#open-source" data-merged-count>13 contribuții acceptate</a> <span>Canonical LXD, Dolt, LibreDesk și alte proiecte.</span></li>
-          <li><a href="#prionudge">PrioNudge</a> <span>Un planner făcut de mine pentru Windows și web.</span></li>
+          <li><a href="#prionudge">PrioNudge</a> <span>Un planner creat de mine pentru Windows și web.</span></li>
         </ul>
       </div>
     </section>
@@ -186,7 +186,7 @@
         <div class="head">
           <h2 class="stem" id="prionudge-heading">PrioNudge</h2>
           <div>
-            <p>Un planner care îți propune un singur lucru de făcut și îți spune de ce. <span class="keep">L-am</span> proiectat și construit singur, pentru Windows și web. Datele rămân pe dispozitivul tău.</p>
+            <p>Un planner care îți propune următorul lucru de făcut și îți spune de ce. <span class="keep">L-am</span> proiectat și construit singur, pentru Windows și web. Sarcinile sunt stocate pe dispozitivul tău și nu ai nevoie de cont.</p>
             <p class="acts">
               <a class="btn" id="pn-link-webapp" href="https://app.prionudge.com/" target="_blank" rel="noopener noreferrer">Deschide aplicația web (beta)</a>
               <a class="quiet" id="pn-link-site" href="https://prionudge.com/" target="_blank" rel="noopener noreferrer">prionudge.com</a>
@@ -221,7 +221,7 @@
               <img class="shot shot--dark" src="/assets/img/prionudge-history-narrow-dark-ro.108cc50a.webp" width="764" height="920" alt="Același istoric, decupat la repartizarea pe activități." loading="lazy" decoding="async">
               <img class="shot shot--light" src="/assets/img/prionudge-history-narrow-light-ro.54fa6b36.webp" width="764" height="920" alt="Același istoric, decupat la repartizarea pe activități." loading="lazy" decoding="async">
             </div>
-            <p class="scene__cap">Pe ce <span class="keep">s-au</span> dus orele înregistrate, pe activități sau pe proiecte. Poți corecta sesiunile și poți exporta totul în CSV.</p>
+            <p class="scene__cap">Vezi cum <span class="keep">s-a</span> împărțit timpul înregistrat, pe activități sau pe proiecte. Poți corecta sesiunile și poți exporta totul în CSV.</p>
           </div>
           <div class="shelf">
             <div class="seg" role="tablist" aria-label="Ecrane PrioNudge" data-stage-tabs data-js-only>
@@ -232,14 +232,15 @@
             <p>Date demonstrative</p>
           </div>
         </div>
-        <p class="proof">Aplicația pentru Windows este scrisă în Rust și păstrează totul <span class="keep">într-o</span> bază de date SQLite locală. Verifică semnătura fiecărei actualizări înainte să o instaleze.</p>
+        <p class="proof">Interfața este construită cu React și TypeScript. Pe Windows, un backend în Rust păstrează sarcinile și timpul înregistrat <span class="keep">într-o</span> bază de date SQLite locală și verifică semnătura fiecărei actualizări din aplicație înainte de instalare.</p>
         <details class="more" id="pn-built">
           <summary>Cum e construit</summary>
           <dl class="spec">
-            <div><dt>Windows</dt><dd>Tauri v2, Rust și SQLite, cu copii de rezervă automate.</dd></div>
-            <div><dt>Web</dt><dd>IndexedDB. Se poate instala și merge offline. Browserul poate șterge datele salvate, mai ales pe iOS, așa că există export JSON.</dd></div>
+            <div><dt>Windows</dt><dd>Tauri v2, cu backend în Rust, SQLite și copii de rezervă automate.</dd></div>
+            <div><dt>Web</dt><dd>Aceeași interfață, cu datele în IndexedDB. Se poate instala și merge offline. Browserul poate șterge datele salvate, mai ales pe iOS, așa că le poți exporta în JSON.</dd></div>
             <div><dt>Actualizări</dt><dd>Semnate cu Minisign și verificate înainte de instalare. Programul de instalare nu are încă certificat Authenticode, așa că Windows poate afișa un avertisment SmartScreen. <a id="pn-link-releases" href="https://github.com/IzzaldinSamir/prionudge-releases/releases" target="_blank" rel="noopener noreferrer">Toate versiunile</a></dd></div>
-            <div><dt>Rețea</dt><dd>Verificarea actualizărilor și a licenței. Google Calendar doar dacă îl activezi.</dd></div>
+            <div><dt>Sincronizare</dt><dd>Aplicațiile pentru Windows și web nu se sincronizează între ele. Pe Windows poți conecta Google Calendar, ca să exporți sarcinile programate și să imporți evenimentele tale.</dd></div>
+            <div><dt>Rețea</dt><dd>Pe Windows, verificarea actualizărilor și a licenței, plus Google Calendar dacă îl conectezi.</dd></div>
             <div><dt>Limbi</dt><dd>Engleză și română.</dd></div>
           </dl>
         </details>
@@ -257,7 +258,7 @@
           <div class="lab__head">
             <h3>VPN NOC Operations Lab</h3>
             <div>
-              <p>Două locații legate <span class="keep">printr-un</span> tunel WireGuard, cu sonde, alerte, un panou Grafana și un exporter de metrici scris de mine în Go. Patru scripturi îl strică în locuri diferite, ca să exersez găsirea defecțiunii.</p>
+              <p>Două locații legate <span class="keep">printr-un</span> tunel WireGuard, cu sonde, alerte, un panou Grafana și un exporter de metrici scris de mine în Go. Patru scripturi provoacă defecțiuni în locuri diferite, ca să exersez depistarea lor.</p>
               <p class="stack">WireGuard, Go, Prometheus, Alertmanager, Grafana</p>
               <p><a id="link-vpn-repo" href="https://github.com/IzzaldinSamir/vpn-noc-operations-lab" target="_blank" rel="noopener noreferrer">Cod și runbook</a></p>
             </div>
@@ -266,9 +267,9 @@
             <figure class="topo">
               <svg class="topo__wide" viewBox="0 0 1360 624" role="img" aria-labelledby="topo-w-t topo-w-d">
               <title id="topo-w-t">Topologia laboratorului VPN</title>
-              <desc id="topo-w-d">Site A rulează un Blackbox exporter și un exporter propriu în Go, în același spațiu de rețea cu interfața wg0, 10.77.0.1. Sondele ICMP, TCP, HTTP și DNS trec printr-un tunel WireGuard pe portul UDP 51820 spre Site B, 10.77.0.2, unde rulează un serviciu HTTP și dnsmasq. Prometheus citește ambele exportere la 10 secunde, evaluează 9 reguli de alertă și trimite alertele la Alertmanager, care le transmite unui webhook în Go ce scrie alerts.jsonl. Grafana citește din Prometheus. Patru marcaje numerotate arată unde sunt provocate defecțiunile: 1 interfața wg0 din Site A, 2 Site B, 3 serviciul HTTP, 4 dnsmasq.</desc>
+              <desc id="topo-w-d">Site A rulează un Blackbox exporter și un exporter propriu în Go, în același network namespace cu interfața wg0, 10.77.0.1. Sondele ICMP, TCP, HTTP și DNS trec printr-un tunel WireGuard pe portul UDP 51820 spre Site B, 10.77.0.2, unde rulează un serviciu HTTP și dnsmasq. Prometheus citește ambele exportere la 10 secunde, evaluează 9 reguli de alertă și trimite alertele la Alertmanager, care le transmite unui webhook în Go ce scrie alerts.jsonl. Grafana citește din Prometheus. Patru marcaje numerotate arată unde sunt provocate defecțiunile: 1 interfața wg0 din Site A, 2 Site B, 3 serviciul HTTP, 4 dnsmasq.</desc>
               <rect class="t-site" rx="12" x="0" y="0" width="440" height="330"/><rect class="t-site" rx="12" x="920" y="0" width="440" height="330"/>
-              <text class="t-title" x="24" y="38">Site A</text><text class="t-note" x="92" y="38">un singur spațiu de rețea</text>
+              <text class="t-title" x="24" y="38">Site A</text><text class="t-note" x="92" y="38">un singur namespace</text>
               <text class="t-title" x="944" y="38">Site B</text><text class="t-note" x="1012" y="38">serviciu la distanță</text>
               <rect class="t-pipe" x="430" y="100" width="500" height="162"/><rect class="t-end" rx="10" x="320" y="64" width="120" height="234"/><rect class="t-end" rx="10" x="920" y="64" width="120" height="234"/>
               <text class="t-name" x="680" y="80" text-anchor="middle">Tunel WireGuard</text><text class="t-note" x="680" y="292" text-anchor="middle">UDP 51820</text>
@@ -305,9 +306,9 @@
             </svg>
               <svg class="topo__tall" viewBox="0 0 380 925" role="img" aria-labelledby="topo-s-t topo-s-d">
               <title id="topo-s-t">Topologia laboratorului VPN</title>
-              <desc id="topo-s-d">Site A rulează un Blackbox exporter și un exporter propriu în Go, în același spațiu de rețea cu interfața wg0, 10.77.0.1. Sondele ICMP, TCP, HTTP și DNS trec printr-un tunel WireGuard pe portul UDP 51820 spre Site B, 10.77.0.2, unde rulează un serviciu HTTP și dnsmasq. Prometheus citește ambele exportere la 10 secunde, evaluează 9 reguli de alertă și trimite alertele la Alertmanager, care le transmite unui webhook în Go ce scrie alerts.jsonl. Grafana citește din Prometheus. Patru marcaje numerotate arată unde sunt provocate defecțiunile: 1 interfața wg0 din Site A, 2 Site B, 3 serviciul HTTP, 4 dnsmasq.</desc>
+              <desc id="topo-s-d">Site A rulează un Blackbox exporter și un exporter propriu în Go, în același network namespace cu interfața wg0, 10.77.0.1. Sondele ICMP, TCP, HTTP și DNS trec printr-un tunel WireGuard pe portul UDP 51820 spre Site B, 10.77.0.2, unde rulează un serviciu HTTP și dnsmasq. Prometheus citește ambele exportere la 10 secunde, evaluează 9 reguli de alertă și trimite alertele la Alertmanager, care le transmite unui webhook în Go ce scrie alerts.jsonl. Grafana citește din Prometheus. Patru marcaje numerotate arată unde sunt provocate defecțiunile: 1 interfața wg0 din Site A, 2 Site B, 3 serviciul HTTP, 4 dnsmasq.</desc>
               <rect class="t-site" rx="12" x="24" y="0" width="356" height="233"/><rect class="t-site" rx="12" x="24" y="378" width="356" height="233"/>
-              <text class="t-title" x="36" y="32">Site A</text><text class="t-note" x="100" y="32">un singur spațiu de rețea</text>
+              <text class="t-title" x="36" y="32">Site A</text><text class="t-note" x="100" y="32">un singur namespace</text>
               <rect class="t-node" rx="8" x="36" y="50" width="158" height="62"/><text class="t-name" x="48" y="77">Blackbox</text><text class="t-note" x="48" y="98">:9115</text>
               <rect class="t-node" rx="8" x="209" y="50" width="158" height="62"/><text class="t-name" x="221" y="77">vpn-exporter</text><text class="t-note" x="221" y="98">:9586 (Go)</text>
               <rect class="t-pipe" x="56" y="200" width="291" height="210"/><rect class="t-end" rx="10" x="36" y="156" width="331" height="54"/><rect class="t-end" rx="10" x="36" y="400" width="331" height="54"/>
@@ -352,24 +353,24 @@
                   <p class="alert"><code>VPNHTTPHealthCheckFailed</code> <span>după 30 s</span></p>
                 </li>
                 <li>
-                  <div><h4>Eroare DNS</h4><p>Numele nu se mai rezolvă. Restul funcționează.</p></div>
+                  <div><h4>Eroare DNS</h4><p>Rezolvarea numelor eșuează. Restul funcționează.</p></div>
                   <div class="path" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span class="slip slip--1">4</span></div>
                   <p class="alert"><code>VPNDNSResolutionFailed</code> <span>după 30 s</span></p>
                 </li>
               </ol>
             </div>
             <details class="more" id="vpn-latency">
-              <summary>Defecțiunea de latență, pas cu pas</summary>
+              <summary>Exercițiul de latență, pas cu pas</summary>
               <div class="run">
                 <div class="run__bar" aria-hidden="true"><span></span><span class="slip">+300 ms</span><span></span></div>
                 <ol>
                   <li><h4>Defecțiune</h4><p><code>tc netem</code> adaugă 300 ms de întârziere pe <code>wg0</code>.</p></li>
-                  <li><h4>Alertă</h4><p><code>VPNProbeLatencyHigh</code> pornește după 2 minute peste pragul de 200 ms.</p></li>
-                  <li><h4>Runbook</h4><p>Triez, caut cauza și decid dacă escaladez.</p></li>
-                  <li><h4>Revenire</h4><p>Alerta se închide, iar incidentul rămâne consemnat.</p></li>
+                  <li><h4>Alertă</h4><p><code>VPNProbeLatencyHigh</code> se declanșează după 2 minute peste pragul de 200 ms.</p></li>
+                  <li><h4>Runbook</h4><p>Evaluez incidentul, caut cauza și decid dacă îl escaladez.</p></li>
+                  <li><h4>Revenire</h4><p>Alerta se închide, iar incidentul rămâne în jurnal.</p></li>
                 </ol>
               </div>
-              <p>Sondele rulează în spațiul de rețea al locației Site A, deci văd aceeași interfață și aceleași rute pe care ar trebui să le depanez.</p>
+              <p>Sondele rulează în același network namespace ca Site A, așa că văd interfața și rutele pe care <span class="keep">le-aș</span> depana.</p>
             </details>
           </div>
         </article>
@@ -378,7 +379,7 @@
           <div class="lab__head">
             <h3>OSS Order Fulfilment Lab</h3>
             <div>
-              <p>Un sistem de comenzi telecom în Java 21, fără framework. Comanda vine ca XML, rezervă capacitate <span class="keep">printr-un</span> serviciu de inventar SOAP și trece prin stări fixe. Dacă aceeași comandă vine de două ori, primește rezultatul deja salvat, fără o nouă rezervare.</p>
+              <p>Un sistem de comenzi telecom în Java 21, fără framework. Comanda sosește în format XML, rezervă capacitate <span class="keep">printr-un</span> serviciu de inventar SOAP și trece prin stări bine definite. Dacă aceeași comandă este trimisă de două ori, sistemul returnează rezultatul salvat, fără să rezerve din nou capacitate.</p>
               <p class="stack">Java&nbsp;21, JDBC, PostgreSQL, SOAP&nbsp;1.1, JUnit&nbsp;5, WireMock</p>
               <p><a id="link-oss-repo" href="https://github.com/IzzaldinSamir/oss-order-fulfilment-lab" target="_blank" rel="noopener noreferrer">Cod și arhitectură</a></p>
             </div>
@@ -392,19 +393,19 @@
         </ol>
           <details class="more" id="oss-failures">
             <summary>Ce se întâmplă când ceva nu merge</summary>
-            <p>Apelurile SOAP eșuate nu sunt reluate automat: serviciul de inventar nu are o cheie de idempotență, iar o reluare ar putea rezerva de două ori. Parserul XML respinge DTD-urile și entitățile externe și are un test de regresie pentru XXE.</p>
+            <p>Apelurile SOAP eșuate nu sunt reluate automat: serviciul de inventar nu are o cheie de idempotență, iar o reluare ar putea dubla rezervarea. Parserul XML respinge DTD-urile și entitățile externe și are un test de regresie pentru XXE.</p>
           </details>
         </article>
 
         <div class="duo">
           <article id="lab-iot">
             <h3>IoT NOC Monitoring Lab</h3>
-            <p>Un broker MQTT cu trafic simulat, urmărit prin Prometheus și Grafana. Are cinci reguli de alertă, exerciții de avarie și un runbook pentru analiza pachetelor cu tcpdump și Wireshark.</p>
+            <p>Un broker MQTT cu trafic simulat, urmărit prin Prometheus și Grafana. Are cinci reguli de alertă, simulări de avarie și un runbook pentru analiza pachetelor cu tcpdump și Wireshark.</p>
             <p><a id="link-iot-repo" href="https://github.com/IzzaldinSamir/iot-noc-monitoring-lab" target="_blank" rel="noopener noreferrer">Cod și runbook</a></p>
           </article>
           <article id="lab-csrs">
             <h3>C-SRS</h3>
-            <p>O aplicație de flashcarduri pentru terminal, scrisă în C, fără dependențe. Programează repetițiile cu FSRS-5, se ajustează după istoricul tău și salvează astfel încât o întrerupere să nu lase un pachet pe jumătate.</p>
+            <p>O aplicație de flashcarduri pentru terminal, scrisă în C, fără dependențe. Programează repetițiile cu FSRS-5, se ajustează după istoricul tău și salvează pachetele astfel încât o oprire bruscă să nu le lase scrise pe jumătate.</p>
             <p><a id="link-csrs-repo" href="https://github.com/IzzaldinSamir/c-srs" target="_blank" rel="noopener noreferrer">Cod</a></p>
           </article>
         </div>
@@ -415,14 +416,14 @@
       <div class="wrap">
         <div class="head">
           <h2 class="round" id="oss-heading">Open source</h2>
-          <div><p data-merged-count>13 contribuții acceptate până acum, majoritatea în Go. Cele mai multe repară buguri sau probleme de securitate ori adaugă teste.</p></div>
+          <div><p data-merged-count>13 contribuții acceptate până acum, majoritatea în Go. Cele mai multe rezolvă buguri sau probleme de securitate ori adaugă teste.</p></div>
         </div>
         <ul class="work">
-          <li><h3>Canonical LXD</h3><p>Operațiunile eșuate, expirate sau anulate raportează acum corect rezultatul. În plus, un test pentru permisiunile din proiecte.</p><p class="work__refs"><a href="https://github.com/canonical/lxd/pull/18852" target="_blank" rel="noopener noreferrer">#18852</a> <a href="https://github.com/canonical/lxd/pull/19078" target="_blank" rel="noopener noreferrer">#19078</a></p></li>
+          <li><h3>Canonical LXD</h3><p>Operațiunile care eșuează, expiră sau sunt anulate raportează acum corect acest lucru. Am adăugat și un test pentru permisiunile din proiecte.</p><p class="work__refs"><a href="https://github.com/canonical/lxd/pull/18852" target="_blank" rel="noopener noreferrer">#18852</a> <a href="https://github.com/canonical/lxd/pull/19078" target="_blank" rel="noopener noreferrer">#19078</a></p></li>
           <li><h3>Dolt</h3><p>Motorul SQL nu mai ghicește după nume dacă o colație este binară.</p><p class="work__refs"><a href="https://github.com/dolthub/go-mysql-server/pull/3850" target="_blank" rel="noopener noreferrer">#3850</a></p></li>
           <li><h3>LibreDesk</h3><p>Emailurile clienților cu propriile culori rămân lizibile în modul întunecat.</p><p class="work__refs"><a href="https://github.com/abhinavxd/libredesk/pull/452" target="_blank" rel="noopener noreferrer">#452</a></p></li>
           <li><h3>viber</h3><p>Arhivele nesigure sunt respinse înainte de extragere.</p><p class="work__refs"><a href="https://github.com/abits/viber/pull/12" target="_blank" rel="noopener noreferrer">#12</a></p></li>
-          <li><h3>canvas-api-mcp</h3><p>Erorile de descărcare nu mai expun URL-uri pre-semnate.</p><p class="work__refs"><a href="https://github.com/JohannsenLum/canvas-api-mcp/pull/25" target="_blank" rel="noopener noreferrer">#25</a></p></li>
+          <li><h3>canvas-api-mcp</h3><p>Erorile de descărcare nu mai expun URL-uri presemnate.</p><p class="work__refs"><a href="https://github.com/JohannsenLum/canvas-api-mcp/pull/25" target="_blank" rel="noopener noreferrer">#25</a></p></li>
         </ul>
 
         <!-- Rows below are the source of truth for the merged count; verify_site.py fails if they disagree. -->
@@ -472,7 +473,7 @@
           </li>
           <li data-oss-row data-tags="merged go security">
             <span class="ledger__ref"><a href="https://github.com/jbrahy/nexguard/pull/67" target="_blank" rel="noopener noreferrer">nexguard #67</a></span>
-            <span class="ledger__what">Ieșire JSON pentru lista de carantină, cu un tablou gol stabil.</span>
+            <span class="ledger__what">Ieșire JSON pentru lista de carantină, cu un array gol când nu există intrări.</span>
             <span class="ledger__state">Integrat</span>
           </li>
           <li data-oss-row data-tags="merged go security">
@@ -487,7 +488,7 @@
           </li>
           <li data-oss-row data-tags="merged security">
             <span class="ledger__ref"><a href="https://github.com/JohannsenLum/canvas-api-mcp/pull/25" target="_blank" rel="noopener noreferrer">canvas-api-mcp #25</a></span>
-            <span class="ledger__what">Erorile de descărcare nu mai expun URL-uri pre-semnate, iar un test verifică faptul că tokenul API nu este transmis mai departe.</span>
+            <span class="ledger__what">Erorile de descărcare nu mai expun URL-uri presemnate, iar un test verifică faptul că tokenul API nu este transmis mai departe.</span>
             <span class="ledger__state">Integrat</span>
           </li>
           <li data-oss-row data-tags="merged ui">
@@ -516,7 +517,7 @@
             <span class="ledger__state is-open">În analiză</span>
           </li>
         </ul>
-        <p class="note">Verificat pe GitHub la <time datetime="2026-12-26">26 decembrie 2026</time>. Dolt #3850 este socotit integrat pentru că #3961 îi include commitul.</p>
+        <p class="note">Verificat pe GitHub la <time datetime="2026-12-26">26 decembrie 2026</time>. Dolt #3850 este considerat integrat pentru că #3961 îi include commitul.</p>
       </details>
       </div>
     </section>
@@ -525,18 +526,18 @@
       <div class="wrap leg">
         <h2 class="stem" id="about-heading">Despre mine</h2>
         <p class="leg__lead"><span class="keep">M-am</span> născut la Bagdad în 2001, iar limba mea maternă este araba. La nouă ani am început să explorez calculatoarele pe laptopul mamei. Nu era pentru școală, eram doar curios. Cam tot atunci am început să învăț singur engleza.</p>
-        <p>De-a lungul anilor am explorat Windows și Linux, am instalat sisteme de operare, am încercat tot felul de aplicații și am descoperit domeniile, găzduirea web și unelte precum Vagrant. Mai târziu am studiat ingineria comunicațiilor. Proiectul de licență a fost despre <span class="keep">Li-Fi</span>, adică transmiterea datelor prin lumină.</p>
+        <p>De-a lungul anilor am explorat Windows și Linux, am instalat sisteme de operare, am încercat tot felul de aplicații și am descoperit domeniile web, găzduirea și unelte precum Vagrant. Mai târziu am studiat ingineria comunicațiilor. Proiectul de licență a fost despre <span class="keep">Li-Fi</span>, adică transmiterea datelor prin lumină.</p>
       </div>
       <figure class="cross" data-cross>
         <div class="cross__ends"><div><span>Bagdad</span><span>București</span></div></div>
         <div class="cross__line" aria-hidden="true"><i></i><span class="cross__glass"><b></b></span><i></i></div>
         <div class="cross__marks" aria-hidden="true"><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-        <div class="wrap cross__foot"><span>0&nbsp;ms</span><figcaption>Circa 2.000&nbsp;km în linie dreaptă, pe care lumina <span class="keep">i-ar</span> parcurge <span class="keep">printr-o</span> fibră în zece milisecunde. Un cablu real ar avea un traseu mai lung. <span class="cross__slow">Aici e încetinită de 200&nbsp;de ori.</span></figcaption><span>10&nbsp;ms</span></div>
+        <div class="wrap cross__foot"><span>0&nbsp;ms</span><figcaption>Circa 2.000&nbsp;km în linie dreaptă, pe care lumina <span class="keep">i-ar</span> parcurge <span class="keep">printr-o</span> fibră în zece milisecunde. Un cablu real ar fi mai lung. <span class="cross__slow">Aici lumina e încetinită de 200&nbsp;de ori.</span></figcaption><span>10&nbsp;ms</span></div>
       </figure>
       <div class="wrap leg leg--far">
         <h3>În noiembrie 2024 am&nbsp;venit în România.</h3>
-        <p>Fac un master în managementul securității la POLITEHNICA București. Se predă în engleză, limba pe care am început să o învăț la nouă ani. Acum învăț româna.</p>
-        <p>În afara cursurilor lucrez la PrioNudge, la laboratoare și la proiecte open source.</p>
+        <p>Fac un master în managementul securității la POLITEHNICA București. Cursurile sunt în engleză, limba pe care am început să o învăț la nouă ani. Acum învăț română.</p>
+        <p>Pe lângă master, lucrez la PrioNudge, la laboratoare și la proiecte open source.</p>
       </div>
 
       <div class="wrap study">
@@ -550,17 +551,17 @@
           <dl>
             <div><dt>Arabă</dt><dd>Limbă maternă</dd></div>
             <div><dt>Engleză</dt><dd>Fluent (IELTS Academic 7,5)</dd></div>
-            <div><dt>Română</dt><dd>Începător, învăț activ</dd></div>
+            <div><dt>Română</dt><dd>Începător, învăț în prezent</dd></div>
           </dl>
         </div>
         <div>
           <h3>Competențe</h3>
           <dl>
             <div><dt>Rețele</dt><dd>WireGuard, TCP/IP, DNS, tc netem, tcpdump, Wireshark</dd></div>
-            <div><dt>Linux</dt><dd>Ubuntu și Debian, spații de rețea, Docker Compose, Bash</dd></div>
+            <div><dt>Linux</dt><dd>Ubuntu și Debian, network namespaces, Docker Compose, Bash</dd></div>
             <div><dt>Monitorizare</dt><dd>Prometheus, Alertmanager, Grafana, Blackbox exporter</dd></div>
             <div><dt>Programare</dt><dd>Go, Rust, Java 21, C11, TypeScript, SQL</dd></div>
-            <div><dt>Securitate</dt><dd>Protecție XXE și la extragerea arhivelor, actualizări semnate, CSP strict</dd></div>
+            <div><dt>Securitate</dt><dd>Protecție împotriva XXE și a arhivelor nesigure, actualizări semnate, CSP strict</dd></div>
           </dl>
         </div>
       </div>

@@ -186,7 +186,7 @@
         <div class="head">
           <h2 class="stem" id="prionudge-heading">PrioNudge</h2>
           <div>
-            <p>A planner that suggests one thing to do next and tells you why. I designed and built it on my own, for Windows and the web. Your data stays on your device.</p>
+            <p>A planner that suggests one thing to do next and tells you why. I designed and built it on my own, for Windows and the web. Your tasks are stored on your device, and you don’t need an account.</p>
             <p class="acts">
               <a class="btn" id="pn-link-webapp" href="https://app.prionudge.com/" target="_blank" rel="noopener noreferrer">Open the web app (beta)</a>
               <a class="quiet" id="pn-link-site" href="https://prionudge.com/" target="_blank" rel="noopener noreferrer">prionudge.com</a>
@@ -232,14 +232,15 @@
             <p>Sample data</p>
           </div>
         </div>
-        <p class="proof">The Windows app is written in Rust and keeps everything in a local SQLite database. It checks the signature on every update before installing it.</p>
+        <p class="proof">The interface is built with React and TypeScript. On Windows, a Rust backend keeps tasks and tracked time in a local SQLite database, and checks the signature on each <span class="keep">in-app</span> update before installing it.</p>
         <details class="more" id="pn-built">
           <summary>How it’s built</summary>
           <dl class="spec">
-            <div><dt>Windows</dt><dd>Tauri v2, Rust and SQLite, with automatic backups.</dd></div>
-            <div><dt>Web</dt><dd>IndexedDB. Installable, and works offline. Browsers can delete stored data, especially on iOS, so there is a JSON export.</dd></div>
+            <div><dt>Windows</dt><dd>Tauri v2, with a Rust backend, SQLite and automatic backups.</dd></div>
+            <div><dt>Web</dt><dd>The same interface, with data in IndexedDB. Installable, and works offline. Browsers can delete stored data, especially on iOS, so there is a JSON export.</dd></div>
             <div><dt>Updates</dt><dd>Signed with Minisign and checked before they install. The installer has no Authenticode certificate yet, so Windows may show a SmartScreen warning. <a id="pn-link-releases" href="https://github.com/IzzaldinSamir/prionudge-releases/releases" target="_blank" rel="noopener noreferrer">All releases</a></dd></div>
-            <div><dt>Network</dt><dd>Update and licence checks. Google Calendar only if you turn it on.</dd></div>
+            <div><dt>Sync</dt><dd>The Windows and web apps don’t sync with each other. On Windows you can connect Google Calendar to export scheduled tasks and import your events.</dd></div>
+            <div><dt>Network</dt><dd>On Windows, update and licence checks, plus Google Calendar if you connect it.</dd></div>
             <div><dt>Languages</dt><dd>English and Romanian.</dd></div>
           </dl>
         </details>
