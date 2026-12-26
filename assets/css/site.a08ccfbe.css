@@ -634,6 +634,7 @@ html:not(.js) .scene[hidden] { display: grid !important; }
 }
 @media (max-width: 699px) {
   .leg h2, .leg h3 { font-size: min(var(--t-head), 9.8vw); }
+  .leg__end span { max-width: 12em; }
   .leg p, .leg p + p, .leg .leg__lead + p { grid-column: 1 / 13; }
   .leg p + p:not(.leg__end) { margin-top: .8em; }
   .cross__line > i { height: 36px; }
