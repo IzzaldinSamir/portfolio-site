@@ -131,6 +131,8 @@ p, dd { text-wrap: pretty; }
 .lang [aria-current], .seg::before, .filters [aria-pressed="true"] { border: var(--hair) solid var(--line); border-radius: var(--r-s); background: var(--thumb); box-shadow: var(--cast); }
 
 .quiet { padding: 8px 0; }
+.reach .quiet { display: inline-flex; align-items: center; gap: .4em; }
+.reach .quiet svg { width: 1em; height: 1em; fill: currentColor; }
 
 .btn, .mail button { background: var(--key); color: var(--key-ink); font-weight: 500; transition: background .2s; }
 .btn { display: inline-flex; align-items: center; height: var(--ctl); padding: 0 20px; border-radius: var(--r-m); text-decoration: none; }
@@ -212,6 +214,7 @@ h1 { grid-column: 1 / 13; margin-left: -.035em; font-size: var(--t-name); line-h
 .say { grid-column: 1 / 8; }
 .say__line { max-width: 18.6em; font-size: var(--t-say); line-height: 1.16; letter-spacing: -.014em; text-wrap: pretty; }
 .say__open { margin-top: 20px; color: var(--soft); }
+.say__open span { white-space: nowrap; }
 .say .reach { margin-top: clamp(24px, 2.4vw, 36px); }
 .facts { grid-column: 8 / 13; display: grid; gap: 22px; padding-top: 4px; }
 .facts a { font-weight: 600; font-size: var(--t-sub); line-height: 1.4; letter-spacing: -.01em; }
@@ -304,7 +307,7 @@ kbd { padding: 1px 6px 2px; border: var(--hair) solid var(--line-on); border-rad
 .t-link, .t-lane { fill: none; stroke: var(--ink); }
 .t-lane { stroke: var(--mark); stroke-width: 1.75px; }
 .t-link--read { stroke-dasharray: 4 4; }
-.t-fault { fill: var(--mark); }
+.topo .t-fault { fill: var(--mark); stroke: var(--bg); stroke-width: 1.5px; }
 .topo .t-fault-n { font-size: 16px; font-weight: 600; fill: var(--on-mark); text-anchor: middle; }
 
 .drills { padding: 34px 4.6% 30px; background: var(--bg); border-top: var(--hair) solid var(--line); }
