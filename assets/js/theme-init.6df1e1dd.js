@@ -1,7 +1,6 @@
 /* Zero-FOUC theme & progressive-enhancement initializer (external for strict script-src 'self' CSP) */
 (function () {
   var root = document.documentElement;
-  root.classList.add("js");
   var stored = null;
   try {
     stored = localStorage.getItem("is-theme");
