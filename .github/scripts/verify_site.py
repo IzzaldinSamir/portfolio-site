@@ -50,6 +50,7 @@ class PageInspector(html.parser.HTMLParser):
         self.script_src: str | None = None
         self.script_buf: list[str] = []
         self.jsonld_blocks: list[str] = []
+        self.descriptions: dict[str, str] = {}
         self.local_refs: list[str] = []
         self.merged_claims: list[str] = []
         self._claim_tag: str | None = None
@@ -66,6 +67,10 @@ class PageInspector(html.parser.HTMLParser):
         ad = {k: (v or "") for k, v in attrs}
         if tag == "html":
             self.html_lang = ad.get("lang")
+        if tag == "meta":
+            key = ad.get("name") or ad.get("property")
+            if key in ("description", "og:description"):
+                self.descriptions[key] = ad.get("content", "")
         if "id" in ad and ad["id"]:
             self.ids.append(ad["id"])
         if "data-merged-count" in ad:
@@ -270,7 +275,10 @@ def verify() -> int:
 
         for block in pi.jsonld_blocks:
             try:
-                json.loads(block)
+                data = json.loads(block)
+                for item in data.get("@graph", []):
+                    if item.get("@type") == "Person":
+                        pi.descriptions["Person"] = item.get("description", "")
             except json.JSONDecodeError as exc:
                 errors.append(f"{rel}: invalid JSON-LD: {exc}")
 
@@ -307,18 +315,35 @@ def verify() -> int:
             for claim in pi.merged_claims:
                 if re.findall(r"\d+", claim) != [str(merged)]:
                     errors.append(f"{name}: '{claim.strip()}' disagrees with {merged} merged ledger rows")
-            description = re.search(r'name="description" content="([^"]*)"', (ROOT / name).read_text(encoding="utf-8"))
-            if not description or not re.search(rf"\b{merged} contribu", description.group(1)):
-                errors.append(f"{name}: meta description does not state {merged} contributions")
+            text = (ROOT / name).read_text(encoding="utf-8")
+            description = pi.descriptions.get("description", "")
+            if len(pi.descriptions) != 3 or len(set(pi.descriptions.values())) != 1:
+                errors.append(f"{name}: meta, Open Graph and Person descriptions must agree")
+            if not re.search(rf"\b{merged} contribu", description):
+                errors.append(f"{name}: description does not state {merged} contributions")
+            ro = pi.html_lang == "ro"
+            cohort = r"(?:primul|locul 1) din 33 de absolvenți ai specializării mele" if ro else \
+                r"first among 33 graduates in my specialisation"
+            body = text.partition("<body")[2]
+            if not re.search(cohort, description, re.I) or len(re.findall(cohort, body, re.I)) != 2:
+                errors.append(f"{name}: scope the rank to the specialisation in metadata, hero and education")
+            labels = {"merged": "Integrat", "open": "Deschis"} if ro else {"merged": "Merged", "open": "Open"}
+            states = re.findall(r'<span class="ledger__state[^"]*">([^<]+)</span>', text)
+            if states != [labels.get(tags.partition(" ")[0]) for _, tags in pi.oss_rows]:
+                errors.append(f"{name}: displayed PR states disagree with the filter tags")
         llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
-        if f"{merged} merged" not in llms:
-            errors.append(f"llms.txt does not state '{merged} merged'")
-        for href, _ in en_home.oss_rows:
-            if href not in llms:
-                errors.append(f"llms.txt is missing ledger entry {href}")
+        opened = len(en_home.oss_rows) - merged
+        if llms.count("first among 33 graduates in his specialisation") != 2:
+            errors.append("llms.txt: scope both rank claims to the specialisation")
+        if not re.search(rf"\b{merged} merged contributions, {opened} open pull requests?", llms) or \
+                not re.search(rf"\b{merged} merged open-source contributions", llms):
+            errors.append("llms.txt: contribution totals disagree with the ledger")
+        for href, tags in en_home.oss_rows:
+            state = "(Open PR)" if "open" in tags.split() else "(Merged"
+            if not any(f"({href})" in line and state in line for line in llms.splitlines()):
+                errors.append(f"llms.txt: missing or incorrect state for {href}")
 
     # 4c. PrioNudge captures: every slot present, in the right language, and never under the wrong theme
-    fallbacks = 0
     for lang, page in (("en", ROOT / "index.html"), ("ro", ROOT / "ro" / "index.html")):
         shots = SHOT_PATTERN.findall(page.read_text(encoding="utf-8"))
         rel = page.relative_to(ROOT)
@@ -327,12 +352,8 @@ def verify() -> int:
         for slot, view, theme, shot_lang in shots:
             if shot_lang != lang:
                 errors.append(f"{rel}: {view} shows the {shot_lang} capture")
-            if theme == slot:
-                continue
-            if slot == "dark" or list((ROOT / "assets" / "img").glob(f"prionudge-{view}-light-{lang}.*.webp")):
+            if theme != slot:
                 errors.append(f"{rel}: the {slot} {view} slot shows the {theme} capture")
-            else:
-                fallbacks += 1
 
     # 5. CSS font URL integrity
     for css_file in (ROOT / "assets" / "css").glob("*.css"):
@@ -358,8 +379,6 @@ def verify() -> int:
             print(f"[FAIL] {err}", file=sys.stderr)
         return 1
 
-    if fallbacks:
-        print(f"[NOTE] {fallbacks} light PrioNudge captures still missing; dark ones stand in for them.")
     print(
         f"[OK] Verified {len(HTML_PAGES)} pages, {len(en_home.oss_rows) if en_home else 0} EN/RO PR entries, "
         "content-addressed SHA-256 asset hashes, font license, JSON-LD, sitemap, and strict zero-unsafe-inline CSP."

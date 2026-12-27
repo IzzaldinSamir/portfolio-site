@@ -73,19 +73,28 @@ python3 .github/scripts/verify_site.py --rehash
 python3 .github/scripts/verify_site.py
 ```
 
+For the browser checks, use installed Microsoft Edge and the fibre renderer's verified Playwright Core version. Run these commands from the repository root in an isolated checkout. No browser download or production connection is required.
+
+```sh
+npm install --no-save --ignore-scripts playwright-core@1.66.1
+node .github/scripts/browser.cjs
+```
+
+The Windows CI job runs the same tests through the shared protected launcher. The suite serves the local pages with their CSP, simulates clipboard denial and delays image responses. A guard mismatch must stop the run.
+
 ### 3. Keeping the merged count true
 
 The PR rows inside `#full-oss-ledger` are the only source for the merged count. When a contribution is merged:
 
 1. Change the row's `data-tags` from `open` to `merged` (or add a row) in `index.html` and `ro/index.html`, and update its visible status.
-2. Update the number wherever the check tells you to: hero, open-source introduction, meta description and `llms.txt`.
+2. Update the hero, open-source introduction, meta, Open Graph and Person descriptions, plus the totals and status in `llms.txt`.
 3. Run `python3 .github/scripts/verify_site.py --check-upstream`, then update the "checked against GitHub" date.
 
 The normal check fails when any displayed number disagrees with the ledger. The `Verify site` workflow also compares the ledger with GitHub every Monday and fails if a row is out of date. A PR counts as merged when GitHub marks it merged, or when a maintainer's merged PR carried its commit (listed in `CARRIED_BY`).
 
 ### 4. PrioNudge captures follow the theme and the language
 
-Every view has a dark and a light image in the page's own language, and CSS shows the one that matches the theme. The browser downloads only the visible one, so the theme button fetches the other before it switches. [`.github/PRIONUDGE-SCREENSHOTS.md`](.github/PRIONUDGE-SCREENSHOTS.md) lists the files and how to replace them; the check fails if a page shows the wrong theme or language.
+Every view has a dark and a light image in the page's own language. When the theme changes, visible frames keep their previous capture until the next one has decoded. [`.github/PRIONUDGE-SCREENSHOTS.md`](.github/PRIONUDGE-SCREENSHOTS.md) lists the files and how to replace them. The check fails if a page shows the wrong theme or language.
 
 ### 5. The fibre
 

@@ -35,6 +35,14 @@ jobs:
         run: |
           python .github/scripts/verify_site.py --rehash
           test -z "$(git status --porcelain)" || { git status --short; exit 1; }
+      - name: Protected Edge regression checks
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          npm install --prefix "$env:RUNNER_TEMP/portfolio" --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $env:NODE_PATH = "$env:RUNNER_TEMP/portfolio/node_modules"
+          node .github/scripts/browser.cjs
 
   upstream:
     name: Check ledger against GitHub

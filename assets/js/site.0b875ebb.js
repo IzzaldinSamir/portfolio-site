@@ -55,48 +55,41 @@
 
   applyTheme(getActiveTheme(), false);
 
-  function otherTheme() {
-    return getActiveTheme() === "light" ? "dark" : "light";
-  }
-
-  // The browser skips the hidden theme's pictures, so fetch the ones on screen
-  // before switching. A slow connection holds the switch for 0.6 s at most.
-  function loadPictures(theme) {
-    var loading = [];
-    document.querySelectorAll(".shot--" + theme).forEach(function (img) {
-      var frame = img.closest("figure, div").getBoundingClientRect();
-      if (!frame.height || frame.bottom < 0 || frame.top > window.innerHeight) return;
+  // Keep the decoded capture in each visible frame until its replacement is ready.
+  // Never block the rest of the page on an image download.
+  function preparePictures(theme) {
+    document.querySelectorAll(".scene .shot--" + theme).forEach(function (img) {
+      var frame = img.parentElement;
+      var box = frame.closest(".scene").getBoundingClientRect();
+      frame.removeAttribute("data-hold");
+      if (!frame.offsetHeight || box.bottom < 0 || box.top > window.innerHeight) return;
+      var previous = frame.querySelector(".shot--" + getActiveTheme());
       img.loading = "eager";
-      loading.push(img.decode().catch(function () {}));
+      if (!previous || previous === img || !previous.naturalWidth) return;
+      frame.setAttribute("data-hold", getActiveTheme());
+      img.decode().then(function () {
+        if (getActiveTheme() === theme) frame.removeAttribute("data-hold");
+      }).catch(function () { /* Keep the last working image. */ });
     });
-    return loading;
   }
 
-  var switching = false;
-  function switchTheme(next) {
-    var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    switching = false;
-    if (document.startViewTransition && !calm) {
-      document.startViewTransition(function () { applyTheme(next, true); });
-    } else {
-      applyTheme(next, true);
-    }
-  }
-
+  var requestedTheme = getActiveTheme();
   themeButtons.forEach(function (btn) {
-    ["pointerenter", "focus"].forEach(function (type) {
-      btn.addEventListener(type, function () { loadPictures(otherTheme()); });
-    });
     btn.addEventListener("click", function () {
-      if (switching) return;
-      var next = otherTheme();
-      var loading = loadPictures(next);
-      if (!loading.length) return switchTheme(next);
-      switching = true;
-      Promise.race([
-        Promise.all(loading),
-        new Promise(function (done) { setTimeout(done, 600); })
-      ]).then(function () { switchTheme(next); });
+      requestedTheme = requestedTheme === "light" ? "dark" : "light";
+      function update() {
+        if (requestedTheme === getActiveTheme()) return;
+        preparePictures(requestedTheme);
+        applyTheme(requestedTheme, true);
+      }
+      if (document.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        // A second click can skip the animation while the update still runs.
+        document.startViewTransition(update).ready.catch(function (error) {
+          if (error.name !== "AbortError") throw error;
+        });
+      } else {
+        update();
+      }
     });
   });
 
@@ -202,45 +195,43 @@
     });
   }
 
-  /* 6. Copy Email Microinteraction */
-  var copyButtons = document.querySelectorAll("[data-copy-email]");
-  copyButtons.forEach(function (btn) {
-    var timer = null;
-    btn.addEventListener("click", function () {
-      var email = btn.getAttribute("data-copy-email");
-      if (!email) return;
-      var labelSpan = btn.querySelector("[data-copy-label]");
-      var defaultText = btn.getAttribute("data-label-default") || "Copy";
-      var copiedText = btn.getAttribute("data-label-copied") || "Copied";
-      var live = document.getElementById("copy-live-region");
+  /* 6. Report the result of the latest copy attempt beside its address. */
+  document.querySelectorAll("[data-copy-email]").forEach(function (btn) {
+    var status = btn.closest(".reach").nextElementSibling;
+    var label = btn.querySelector("[data-copy-label]");
+    var attempt = 0;
+    var timer;
 
-      function showCopied() {
-        btn.classList.add("is-copied");
-        if (labelSpan) labelSpan.textContent = copiedText;
-        if (live) live.textContent = copiedText + ": " + email;
-        if (timer) clearTimeout(timer);
-        timer = setTimeout(function () {
-          btn.classList.remove("is-copied");
-          if (labelSpan) labelSpan.textContent = defaultText;
-        }, 2200);
-      }
+    function reset() {
+      btn.classList.remove("is-copied");
+      label.textContent = btn.dataset.labelDefault;
+      status.classList.add("sr-only");
+      status.textContent = "";
+    }
 
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email).then(showCopied).catch(function () {});
-      } else {
-        var ta = document.createElement("textarea");
-        ta.value = email;
-        ta.setAttribute("readonly", "");
-        ta.className = "sr-only";
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          if (document.execCommand("copy")) showCopied();
-        } catch (e) {}
-        document.body.removeChild(ta);
+    btn.addEventListener("click", async function () {
+      var current = ++attempt;
+      clearTimeout(timer);
+      reset();
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copyEmail);
+      } catch (error) {
+        if (current !== attempt) return;
+        status.classList.remove("sr-only");
+        status.textContent = btn.dataset.labelError;
+        window.getSelection().selectAllChildren(btn.parentElement.querySelector("a"));
+        return;
       }
+      if (current !== attempt) return;
+      btn.classList.add("is-copied");
+      label.textContent = btn.dataset.labelCopied;
+      status.textContent = label.textContent + ": " + btn.dataset.copyEmail;
+      timer = setTimeout(reset, 2200);
     });
   });
+
+  // Only expose controls once their handlers are attached.
+  root.classList.add("js");
 
   /* 7. Language Switch keeps the reader's place.
      Both editions share section ids, so the position is stored as a section
@@ -264,6 +255,7 @@
           id: current.id,
           at: (mastheadHeight - box.top) / box.height,
           tab: tab ? tab.id : null,
+          filter: filterBar.querySelector("[aria-pressed=true]").dataset.filter,
           open: Array.prototype.map.call(document.querySelectorAll("main details[open]"), function (d) { return d.id; })
         }));
       } catch (e) {}
@@ -284,7 +276,10 @@
       if (details && details.tagName === "DETAILS") details.open = true;
     });
     var tab = place.tab && document.getElementById(place.tab);
-    if (tab) tab.click();
+    if (tab && tab.matches('[role="tab"]')) tab.click();
+    filterBtns.forEach(function (btn) {
+      if (btn.dataset.filter === place.filter) btn.click();
+    });
     var box = target.getBoundingClientRect();
     window.scrollTo({
       top: box.top + window.scrollY + place.at * box.height - mastheadHeight,
