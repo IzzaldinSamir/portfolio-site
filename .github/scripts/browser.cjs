@@ -104,6 +104,14 @@ async function checkPage(browser, lang, theme) {
     check(await page.locator('html[data-theme=' + next + '] .ledger[open] [data-filter=security][aria-pressed=true]').count(),
       'language switch retains filter and theme');
 
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.locator('#theme-toggle').evaluate(btn => { btn.click(); btn.click(); });
+    await page.waitForTimeout(450);
+    check(!errors.length && await page.locator('html').getAttribute('data-theme') === next,
+      'rapid toggles restore theme without unhandled errors');
+
     await page.route('**/site.*.js', route => route.abort());
     await page.reload();
     check(!await page.locator('[data-js-only]:visible').count() &&

@@ -83,7 +83,10 @@
         applyTheme(requestedTheme, true);
       }
       if (document.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        document.startViewTransition(update);
+        // A second click can skip the animation while the update still runs.
+        document.startViewTransition(update).ready.catch(function (error) {
+          if (error.name !== "AbortError") throw error;
+        });
       } else {
         update();
       }
