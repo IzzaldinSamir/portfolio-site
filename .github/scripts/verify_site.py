@@ -2,7 +2,7 @@
 """Zero-dependency verification and content-hash maintenance tool for portfolio-site.
 
 Usage:
-  python3 .github/scripts/verify_site.py            # Verify hashes, CSP compliance, EN/RO parity & links
+  python3 .github/scripts/verify_site.py            # Verify hashes, CSP compliance, EN/RO/AR parity & links
   python3 .github/scripts/verify_site.py --rehash   # Recompute SHA-256 filename hashes after editing assets
   python3 .github/scripts/verify_site.py --check-upstream   # Also compare the PR ledger with GitHub (network)
 """
@@ -26,10 +26,26 @@ HTML_PAGES = [
     ROOT / "404.html",
     ROOT / "ro" / "index.html",
     ROOT / "ro" / "404.html",
+    ROOT / "ar" / "index.html",
+    ROOT / "ar" / "404.html",
 ]
+ORIGIN = "https://ezzulddin.com"
+# What each edition must say in its own words. PrioNudge has no Arabic interface, so /ar/ shows the English captures.
+EDITIONS = {
+    "en": {"home": "index.html", "path": "/", "shots": "en",
+           "states": {"merged": "Merged", "open": "Open"}, "merged": "contribu",
+           "cohort": r"first among 33 graduates in my specialisation"},
+    "ro": {"home": "ro/index.html", "path": "/ro/", "shots": "ro",
+           "states": {"merged": "Integrat", "open": "Deschis"}, "merged": "contribu",
+           "cohort": r"(?:primul|locul 1) din 33 de absolvenți ai specializării mele"},
+    "ar": {"home": "ar/index.html", "path": "/ar/", "shots": "en",
+           "states": {"merged": "مدمج", "open": "مفتوح"}, "merged": "مساهمة",
+           "cohort": r"الأول بين 33 خريجًا في تخصصي"},
+}
+HREFLANGS = {**{lang: ORIGIN + e["path"] for lang, e in EDITIONS.items()}, "x-default": ORIGIN + "/"}
 # Closed by the project, but its commit reached main through a maintainer's PR.
 CARRIED_BY = {"dolthub/go-mysql-server/pull/3850": "dolthub/go-mysql-server/pull/3961"}
-# Every PrioNudge view has a dark slot and a light slot, filled with captures in the page's own language.
+# Every PrioNudge view has a dark slot and a light slot, filled with captures in the language set above.
 SHOT_PATTERN = re.compile(
     r'class="shot shot--(dark|light)" src="/assets/img/prionudge-([a-z-]+)-(dark|light)-(en|ro)\.[0-9a-f]{8}\.webp"'
 )
@@ -62,11 +78,19 @@ class PageInspector(html.parser.HTMLParser):
         self.canonical: str | None = None
         self.hreflangs: dict[str, str] = {}
         self.html_lang: str | None = None
+        self.html_dir: str | None = None
+        self.switch: list[tuple[str, str, bool]] = []
+        self.footer_langs: list[tuple[str, str]] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         ad = {k: (v or "") for k, v in attrs}
         if tag == "html":
             self.html_lang = ad.get("lang")
+            self.html_dir = ad.get("dir")
+        if tag == "a" and ad.get("id", "").startswith("lang-"):
+            self.switch.append((ad.get("hreflang", ""), ad.get("href", ""), "aria-current" in ad))
+        if tag == "a" and "data-lang-link" in ad:
+            self.footer_langs.append((ad.get("hreflang", ""), ad.get("href", "")))
         if tag == "meta":
             key = ad.get("name") or ad.get("property")
             if key in ("description", "og:description"):
@@ -200,7 +224,7 @@ def verify() -> int:
     else:
         notice = ofl.read_text(encoding="utf-8").split("SIL OPEN FONT LICENSE", 1)[0].lower()
         for font in (ROOT / "assets" / "fonts").glob("*.woff2"):
-            family = font.name.split("-", 1)[0]
+            family = re.split(r"[-.]", font.name)[0]
             if family not in notice:
                 errors.append(f"assets/fonts/OFL-1.1.txt has no copyright notice for {family}")
 
@@ -282,34 +306,36 @@ def verify() -> int:
             except json.JSONDecodeError as exc:
                 errors.append(f"{rel}: invalid JSON-LD: {exc}")
 
-    # 4. EN / RO localization & hreflang parity
-    en_home = inspected.get(ROOT / "index.html")
-    ro_home = inspected.get(ROOT / "ro" / "index.html")
-    if en_home and ro_home:
-        if en_home.html_lang != "en":
-            errors.append(f"index.html lang must be 'en', got {en_home.html_lang!r}")
-        if ro_home.html_lang != "ro":
-            errors.append(f"ro/index.html lang must be 'ro', got {ro_home.html_lang!r}")
-        if en_home.canonical != "https://ezzulddin.com/":
-            errors.append(f"index.html canonical mismatch: {en_home.canonical}")
-        if ro_home.canonical != "https://ezzulddin.com/ro/":
-            errors.append(f"ro/index.html canonical mismatch: {ro_home.canonical}")
-        expected_hreflangs = {
-            "en": "https://ezzulddin.com/",
-            "ro": "https://ezzulddin.com/ro/",
-            "x-default": "https://ezzulddin.com/",
-        }
-        if en_home.hreflangs != expected_hreflangs:
-            errors.append(f"index.html hreflang mismatch: {en_home.hreflangs}")
-        if ro_home.hreflangs != expected_hreflangs:
-            errors.append(f"ro/index.html hreflang mismatch: {ro_home.hreflangs}")
-        if en_home.oss_rows != ro_home.oss_rows:
-            errors.append("EN and RO upstream open-source PR rows or filter tags are out of sync")
+    # 4. Localization: every edition has the same structure and points to all the others
+    homes = {lang: inspected.get(ROOT / e["home"]) for lang, e in EDITIONS.items()}
+    en_home = homes["en"]
+    for page, pi in inspected.items():
+        rel = page.relative_to(ROOT).as_posix()
+        lang = rel.partition("/")[0] if "/" in rel else "en"
+        if pi.html_lang != lang:
+            errors.append(f"{rel}: lang must be {lang!r}, got {pi.html_lang!r}")
+        if pi.html_dir != ("rtl" if lang == "ar" else None):
+            errors.append(f"{rel}: wrong text direction: dir={pi.html_dir!r}")
+        if pi.switch != [(code, e["path"], code == lang) for code, e in EDITIONS.items()]:
+            errors.append(f"{rel}: language selector must list every edition and mark this one: {pi.switch}")
+        if page.name == "index.html" and en_home:
+            if pi.footer_langs != [(code, e["path"]) for code, e in EDITIONS.items() if code != lang]:
+                errors.append(f"{rel}: footer must link the other editions: {pi.footer_langs}")
+            if pi.canonical != HREFLANGS[lang]:
+                errors.append(f"{rel}: canonical mismatch: {pi.canonical}")
+            if pi.hreflangs != HREFLANGS:
+                errors.append(f"{rel}: hreflang mismatch: {pi.hreflangs}")
+            if pi.oss_rows != en_home.oss_rows:
+                errors.append(f"{rel}: upstream open-source PR rows or filter tags differ from index.html")
+            if pi.ids != en_home.ids:
+                errors.append(f"{rel}: element ids differ from index.html, so a language switch would lose the reader's place: "
+                              f"{sorted(set(pi.ids) ^ set(en_home.ids))}")
 
     # 4b. The merged count is derived from the ledger, never typed independently
-    if en_home and ro_home:
+    if all(homes.values()):
         merged = sum("merged" in tags.split() for _, tags in en_home.oss_rows)
-        for name, pi in (("index.html", en_home), ("ro/index.html", ro_home)):
+        for lang, edition in EDITIONS.items():
+            name, pi = edition["home"], homes[lang]
             if len(pi.merged_claims) < 2:
                 errors.append(f"{name}: expected the merged count in the hero and the open-source heading")
             for claim in pi.merged_claims:
@@ -319,17 +345,14 @@ def verify() -> int:
             description = pi.descriptions.get("description", "")
             if len(pi.descriptions) != 3 or len(set(pi.descriptions.values())) != 1:
                 errors.append(f"{name}: meta, Open Graph and Person descriptions must agree")
-            if not re.search(rf"\b{merged} contribu", description):
+            if not re.search(rf"\b{merged} {edition['merged']}", description):
                 errors.append(f"{name}: description does not state {merged} contributions")
-            ro = pi.html_lang == "ro"
-            cohort = r"(?:primul|locul 1) din 33 de absolvenți ai specializării mele" if ro else \
-                r"first among 33 graduates in my specialisation"
+            cohort = edition["cohort"]
             body = text.partition("<body")[2]
             if not re.search(cohort, description, re.I) or len(re.findall(cohort, body, re.I)) != 2:
                 errors.append(f"{name}: scope the rank to the specialisation in metadata, hero and education")
-            labels = {"merged": "Integrat", "open": "Deschis"} if ro else {"merged": "Merged", "open": "Open"}
             states = re.findall(r'<span class="ledger__state[^"]*">([^<]+)</span>', text)
-            if states != [labels.get(tags.partition(" ")[0]) for _, tags in pi.oss_rows]:
+            if states != [edition["states"].get(tags.partition(" ")[0]) for _, tags in pi.oss_rows]:
                 errors.append(f"{name}: displayed PR states disagree with the filter tags")
         llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
         opened = len(en_home.oss_rows) - merged
@@ -344,7 +367,10 @@ def verify() -> int:
                 errors.append(f"llms.txt: missing or incorrect state for {href}")
 
     # 4c. PrioNudge captures: every slot present, in the right language, and never under the wrong theme
-    for lang, page in (("en", ROOT / "index.html"), ("ro", ROOT / "ro" / "index.html")):
+    for edition in EDITIONS.values():
+        lang, page = edition["shots"], ROOT / edition["home"]
+        if not page.is_file():
+            continue
         shots = SHOT_PATTERN.findall(page.read_text(encoding="utf-8"))
         rel = page.relative_to(ROOT)
         if [(slot, view) for slot, view, *_ in shots] != [(t, v) for v in SHOT_VIEWS for t in ("dark", "light")]:
@@ -365,11 +391,11 @@ def verify() -> int:
             if not resolved.is_file():
                 errors.append(f"{css_file.relative_to(ROOT)}: broken CSS url({url_match})")
 
-    # 6. Sitemap XML validity & EN/RO coverage
+    # 6. Sitemap XML validity & coverage
     try:
         tree = ET.parse(ROOT / "sitemap.xml")
         locs = [el.text for el in tree.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-        if locs != ["https://ezzulddin.com/", "https://ezzulddin.com/ro/"]:
+        if locs != [ORIGIN + e["path"] for e in EDITIONS.values()]:
             errors.append(f"sitemap.xml unexpected <loc> list: {locs}")
     except Exception as exc:
         errors.append(f"sitemap.xml parse failure: {exc}")
@@ -380,7 +406,7 @@ def verify() -> int:
         return 1
 
     print(
-        f"[OK] Verified {len(HTML_PAGES)} pages, {len(en_home.oss_rows) if en_home else 0} EN/RO PR entries, "
+        f"[OK] Verified {len(HTML_PAGES)} pages, {len(en_home.oss_rows) if en_home else 0} EN/RO/AR PR entries, "
         "content-addressed SHA-256 asset hashes, font license, JSON-LD, sitemap, and strict zero-unsafe-inline CSP."
     )
     return 0

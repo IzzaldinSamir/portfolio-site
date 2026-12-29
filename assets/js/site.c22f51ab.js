@@ -148,8 +148,10 @@
       });
       tab.addEventListener("keydown", function (ev) {
         var targetIdx = null;
-        if (ev.key === "ArrowRight" || ev.key === "ArrowDown") targetIdx = (idx + 1) % tabs.length;
-        else if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") targetIdx = (idx - 1 + tabs.length) % tabs.length;
+        var forward = document.dir === "rtl" ? "ArrowLeft" : "ArrowRight";
+        var back = document.dir === "rtl" ? "ArrowRight" : "ArrowLeft";
+        if (ev.key === forward || ev.key === "ArrowDown") targetIdx = (idx + 1) % tabs.length;
+        else if (ev.key === back || ev.key === "ArrowUp") targetIdx = (idx - 1 + tabs.length) % tabs.length;
         else if (ev.key === "Home") targetIdx = 0;
         else if (ev.key === "End") targetIdx = tabs.length - 1;
         if (targetIdx !== null) {
@@ -234,7 +236,7 @@
   root.classList.add("js");
 
   /* 7. Language Switch keeps the reader's place.
-     Both editions share section ids, so the position is stored as a section
+     All editions share section ids, so the position is stored as a section
      plus the fraction scrolled through it, and restored once on arrival. */
   var PLACE_KEY = "is-place";
   var sections = Array.prototype.slice.call(document.querySelectorAll("main > section[id]"));

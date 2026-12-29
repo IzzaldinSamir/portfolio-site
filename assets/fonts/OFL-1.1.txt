@@ -1,5 +1,7 @@
 Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader)
 Copyright 2023 The Schibsted-Grotesk Project Authors (https://github.com/schibsted/schibsted-grotesk)
+Copyright 2022 The Alexandria Project Authors (https://github.com/Gue3bara/Alexandria)
+Copyright 2018 Boutros International. (http://www.boutrosfonts.com) (Tajawal)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

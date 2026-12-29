@@ -2,6 +2,8 @@
 
 Real captures of the Windows app (v0.1.33) with sample data, one set per language. Each view has a dark and a light image, and CSS shows the one that matches the page theme. The set is complete.
 
+The app has no Arabic interface, so the Arabic page shows the English captures and says so above them. Do not translate or mirror a capture.
+
 | View on the page | File | Size |
 |---|---|---|
 | One next action, wide window | `today` and `today-1240` | 2480 × 1550 and 1240 × 776 |
@@ -22,4 +24,4 @@ File names are `prionudge-{view}-{dark|light}-{en|ro}.{hash}.webp`.
 - Set the theme in the app itself. Never invert or recolour a capture.
 - `next` is the Windows app in a narrow window, not the web app. Do not put it in a phone frame.
 
-Save new files with `00000000` as the hash, point both pages at them (`today` also has a `srcset`), then run `python .github/scripts/verify_site.py --rehash`. It fills in the hashes, and fails if a slot shows the wrong theme or language.
+Save new files with `00000000` as the hash, point the English and Romanian pages at them, and the Arabic page at the English files (`today` also has a `srcset`), then run `python .github/scripts/verify_site.py --rehash`. It fills in the hashes, and fails if a slot shows the wrong theme or language.

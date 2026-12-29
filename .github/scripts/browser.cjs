@@ -1,3 +1,4 @@
+// Checks every edition, or only the ones named: node browser.cjs ar
 // From the repository root, with the same playwright-core used by the fibre renderer.
 const { readFileSync } = require('node:fs');
 const { chromium } = require('playwright-core');
@@ -8,18 +9,21 @@ const csp = readFileSync('_headers', 'utf8').match(/Content-Security-Policy: (.*
 const types = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css',
   avif: 'image/avif', webp: 'image/webp', woff2: 'font/woff2', svg: 'image/svg+xml' };
 
+const langs = ['en', 'ro', 'ar'];
+
 async function serve(route) {
   const url = new URL(route.request().url());
   if (url.origin !== origin) return route.abort();
-  const file = url.pathname.slice(1).replace(/^(ro\/)?$/, '$1index.html');
-  if (!/^(?:ro\/)?index\.html$|^assets\/[\w./-]+$|^favicon\.svg$/.test(file)) return route.abort();
+  const file = url.pathname.slice(1).replace(/^((?:ro|ar)\/)?$/, '$1index.html');
+  if (!/^(?:(?:ro|ar)\/)?index\.html$|^assets\/[\w./-]+$|^favicon\.svg$/.test(file)) return route.abort();
   await route.fulfill({ path: file, contentType: types[file.split('.').pop()],
     headers: { 'Content-Security-Policy': csp } });
 }
 
 async function checkPage(browser, lang, theme) {
   const page = await browser.newPage({ colorScheme: theme, reducedMotion: 'reduce' });
-  const url = origin + (lang === 'ro' ? '/ro/' : '/');
+  const url = origin + (lang === 'en' ? '/' : '/' + lang + '/');
+  const [back, forward] = lang === 'ar' ? ['ArrowRight', 'ArrowLeft'] : ['ArrowLeft', 'ArrowRight'];
   const at = width => page.setViewportSize({ width, height: 900 });
   const check = (ok, message) => {
     if (!ok) throw Error(lang + ' ' + theme + ' · ' + message);
@@ -40,7 +44,7 @@ async function checkPage(browser, lang, theme) {
         const tabs = rect(document.querySelector('[role=tablist]'));
         const label = rect(document.querySelector('.shelf p'));
         return document.documentElement.scrollWidth <= innerWidth &&
-          (tabs.right <= label.left || tabs.bottom <= label.top) &&
+          (tabs.right <= label.left || label.right <= tabs.left || tabs.bottom <= label.top) &&
           [...document.querySelectorAll('[data-filter]')].every(b =>
             rect(b).bottom <= rect(b.parentElement).bottom && rect(b).height >= 36);
       }), 'control bounds at ' + width);
@@ -58,7 +62,7 @@ async function checkPage(browser, lang, theme) {
     const tabs = page.locator('[role=tablist]');
     const top = (await tabs.boundingBox()).y;
     await page.focus('[role=tab][aria-selected=true]');
-    for (const [key, id] of [['ArrowLeft', 'history'], ['Home', 'next'], ['ArrowRight', 'capture'], ['End', 'history']]) {
+    for (const [key, id] of [[back, 'history'], ['Home', 'next'], [forward, 'capture'], ['End', 'history']]) {
       await page.keyboard.press(key);
       check(await page.locator('#tab-pn-' + id + ':focus[aria-selected=true]').count() &&
         Math.abs((await tabs.boundingBox()).y - top) < 1, 'tab position and focus after ' + key);
@@ -98,11 +102,19 @@ async function checkPage(browser, lang, theme) {
     await page.waitForSelector('.slim .shot--' + next + ':visible');
     check(await page.locator('.slim img:visible').evaluate(img => img.naturalWidth > 0),
       'replacement image decoded');
+    await page.click('#tab-pn-capture');
     await page.click('[data-filter=security]');
-    await page.click(lang === 'en' ? '#lang-ro' : '#lang-en');
-    await page.waitForSelector('html[lang=' + (lang === 'en' ? 'ro' : 'en') + ']');
-    check(await page.locator('html[data-theme=' + next + '] .ledger[open] [data-filter=security][aria-pressed=true]').count(),
-      'language switch retains filter and theme');
+    for (const to of langs.filter(l => l !== lang)) {
+      await page.locator('#lang-' + to).click();
+      await page.waitForSelector('html[lang=' + to + ']' + (to === 'ar' ? '[dir=rtl]' : ':not([dir=rtl])'));
+      check(await page.locator('html[data-theme=' + next + '] .ledger[open] [data-filter=security][aria-pressed=true]').count() &&
+        await page.locator('#tab-pn-capture[aria-selected=true]').count(),
+        'switch to ' + to + ' retains tab, filter and theme');
+      check(await page.evaluate(() => {
+        const box = document.querySelector('#open-source').getBoundingClientRect();
+        return box.top < innerHeight && box.bottom > 0;
+      }), 'switch to ' + to + ' stays in the same section');
+    }
 
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
@@ -123,7 +135,7 @@ async function checkPage(browser, lang, theme) {
 (async () => {
   const browser = await launchChromium(chromium, __filename, { channel: 'msedge' });
   try {
-    for (const lang of ['en', 'ro']) {
+    for (const lang of langs.filter(l => !process.argv[2] || process.argv.includes(l))) {
       for (const theme of ['dark', 'light']) await checkPage(browser, lang, theme);
     }
   } finally { await browser.close(); }
