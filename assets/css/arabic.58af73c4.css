@@ -39,10 +39,11 @@ h3, h4, strong, code, .brand, .facts a, .mail a, .keys b, .cross__ends > div, .s
 :is(h1, h2, h3) bdi, #prionudge-heading { font-weight: 520; }
 bdi { white-space: nowrap; }
 .lang [lang="ar"] { font-family: inherit; }
-.states bdi { white-space: normal; }
+.states bdi, .study bdi { white-space: normal; }
 
 h1 { line-height: 1.3; }
 h2 { line-height: 1.35; }
+#oss-heading { line-height: 1.62; } /* two lines: keeps the dots under ي clear of the line below */
 h3, h4 { line-height: 1.55; }
 .lab__head h3, .study h3, .leg h3 { line-height: 1.45; }
 .say__line { line-height: 1.5; }

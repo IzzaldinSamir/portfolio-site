@@ -34,6 +34,13 @@ async function checkPage(browser, lang, theme) {
     await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', {
       value: { writeText: async () => { if (window.deny) throw Error('denied'); } }
     }));
+    // The closing fibre in the opposite theme stays pending until the retention check below.
+    const next = theme === 'dark' ? 'light' : 'dark';
+    let resume, fibreRequested = false;
+    const pending = new Promise(resolve => { resume = resolve; });
+    await page.route('**/fibre-spliced-*' + next + '*', async route => {
+      fibreRequested = true; await pending; await serve(route);
+    });
     await page.goto(url);
     await page.evaluate(async () => { await document.fonts.ready; });
     await page.click('.ledger summary');
@@ -84,15 +91,23 @@ async function checkPage(browser, lang, theme) {
     }
 
     // Hold the opposite theme's image until after the page changes colour.
-    const next = theme === 'dark' ? 'light' : 'dark';
-    let resume;
-    const pending = new Promise(resolve => { resume = resolve; });
     await page.route('**/prionudge-next-' + next + '-*', async route => { await pending; await serve(route); });
     await page.click('#tab-pn-next');
     await page.locator('.stage').evaluate(el => el.scrollIntoView());
     await page.waitForFunction(() => [...document.querySelectorAll('.slim img')].some(img =>
       img.offsetHeight && img.complete && img.naturalWidth));
     try {
+      await page.locator('#contact .fibre').evaluate(el => el.scrollIntoView());
+      await page.waitForFunction(() => [...document.querySelectorAll('#contact .fibre img')].some(img =>
+        img.offsetHeight && img.naturalWidth));
+      check(fibreRequested, 'closing fibre fetched for both themes before a switch');
+      await page.locator('#theme-toggle').evaluate(btn => btn.click());
+      await page.waitForSelector('html[data-theme=' + next + ']');
+      check(await page.locator('#contact .fibre img:visible').evaluateAll(imgs =>
+        imgs.length === 1 && imgs[0].naturalWidth > 0), 'closing fibre retained while its replacement loads');
+      await page.locator('#theme-toggle').evaluate(btn => btn.click());
+      await page.waitForSelector('html[data-theme=' + theme + ']');
+      await page.locator('.stage').evaluate(el => el.scrollIntoView());
       await page.locator('#theme-toggle').evaluate(btn => btn.click());
       await page.waitForSelector('html[data-theme=' + next + ']');
       check(await page.locator('.scene .slim img:visible').evaluate((img, old) =>

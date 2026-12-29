@@ -263,10 +263,10 @@ kbd { padding: 1px 6px 2px; border: var(--hair) solid var(--line-on); border-rad
 .shelf { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; padding: 14px; background: var(--bg); border-bottom: var(--hair) solid var(--line); }
 .shelf p { justify-self: end; padding-inline-end: 12px; color: var(--soft); font-size: var(--t-ui); }
 
-/* Keep the outgoing product image in place during a slow theme switch. */
-:root .scene [data-hold] .shot { display: none; }
-:root .scene [data-hold="dark"] .shot--dark,
-:root .scene [data-hold="light"] .shot--light { display: block; }
+/* Keep the outgoing image in place during a slow theme switch. */
+:root :is(.scene, .fibre) [data-hold] .shot { display: none; }
+:root :is(.scene, .fibre) [data-hold="dark"] .shot--dark,
+:root :is(.scene, .fibre) [data-hold="light"] .shot--light { display: block; }
 
 /* Two pictures for two themes. Lazy ones are downloaded only when they show; the hero loads both, so its first switch is instant. */
 .shot--light, :root[data-theme="light"] .shot--dark { display: none; }
@@ -630,6 +630,10 @@ html:not(.js) .scene[hidden] { display: grid !important; }
   .cross__note { order: 3; width: 100%; margin-top: 14px; }
 }
 
+/* Beside three languages the name no longer fits, so the mark stands alone but the link keeps its text. */
+@media (max-width: 400px) {
+  .bar--plain .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
 @media (max-width: 360px) {
   .tools { gap: 6px; }
   .lang a { min-width: 30px; }
