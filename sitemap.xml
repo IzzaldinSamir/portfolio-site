@@ -5,8 +5,9 @@
     <loc>https://ezzulddin.com/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ezzulddin.com/"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://ezzulddin.com/ro/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ezzulddin.com/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ezzulddin.com/"/>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -14,8 +15,19 @@
     <loc>https://ezzulddin.com/ro/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ezzulddin.com/"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://ezzulddin.com/ro/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ezzulddin.com/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ezzulddin.com/"/>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ezzulddin.com/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ezzulddin.com/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://ezzulddin.com/ro/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ezzulddin.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ezzulddin.com/"/>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>

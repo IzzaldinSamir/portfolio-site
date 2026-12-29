@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
-      - name: Hashes, CSP, EN/RO parity, links and merged count
+      - name: Hashes, CSP, EN/RO/AR parity, links and merged count
         run: python .github/scripts/verify_site.py
       - name: Rehash changes nothing
         shell: bash

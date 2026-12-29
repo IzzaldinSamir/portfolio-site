@@ -6,6 +6,7 @@ Portfolio of Izz al-Din Samir, the preferred name (also known as Ezzulddin Al-Sa
 ## Profiles & Contact
 - [Portfolio Website (English)](https://ezzulddin.com/): PrioNudge, infrastructure labs, and the full list of upstream pull requests.
 - [Portfolio Website (Română)](https://ezzulddin.com/ro/): Ediția în limba română a portofoliului tehnic.
+- [Portfolio Website (العربية)](https://ezzulddin.com/ar/): النسخة العربية من موقع عز الدين سمير.
 - [GitHub Profile](https://github.com/IzzaldinSamir): Public infrastructure labs, C11 systems software, and upstream open-source repositories.
 - [LinkedIn Profile](https://linkedin.com/in/izzaldinsamir): Professional background and direct networking.
 - Email: mailto:izzaldinsamir@gmail.com

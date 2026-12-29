@@ -55,12 +55,12 @@
 
   applyTheme(getActiveTheme(), false);
 
-  // Keep the decoded capture in each visible frame until its replacement is ready.
+  // Keep the decoded image in each visible frame until its replacement is ready.
   // Never block the rest of the page on an image download.
   function preparePictures(theme) {
-    document.querySelectorAll(".scene .shot--" + theme).forEach(function (img) {
-      var frame = img.parentElement;
-      var box = frame.closest(".scene").getBoundingClientRect();
+    document.querySelectorAll(".scene .shot--" + theme + ", .fibre .shot--" + theme).forEach(function (img) {
+      var frame = img.closest(".fibre__art") || img.parentElement;
+      var box = frame.closest(".scene, .fibre").getBoundingClientRect();
       frame.removeAttribute("data-hold");
       if (!frame.offsetHeight || box.bottom < 0 || box.top > window.innerHeight) return;
       var previous = frame.querySelector(".shot--" + getActiveTheme());
@@ -71,6 +71,18 @@
         if (getActiveTheme() === theme) frame.removeAttribute("data-hold");
       }).catch(function () { /* Keep the last working image. */ });
     });
+  }
+
+  // The closing fibre fills the width, so holding the old one would show. Fetch both themes as it approaches.
+  var lazyFibre = document.querySelector('.fibre img[loading="lazy"]');
+  if (lazyFibre && "IntersectionObserver" in window) {
+    var fibre = lazyFibre.closest(".fibre");
+    var nearby = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      nearby.disconnect();
+      fibre.querySelectorAll("img").forEach(function (img) { img.loading = "eager"; });
+    }, { rootMargin: "100% 0px" });
+    nearby.observe(fibre);
   }
 
   var requestedTheme = getActiveTheme();
@@ -148,8 +160,10 @@
       });
       tab.addEventListener("keydown", function (ev) {
         var targetIdx = null;
-        if (ev.key === "ArrowRight" || ev.key === "ArrowDown") targetIdx = (idx + 1) % tabs.length;
-        else if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") targetIdx = (idx - 1 + tabs.length) % tabs.length;
+        var forward = document.dir === "rtl" ? "ArrowLeft" : "ArrowRight";
+        var back = document.dir === "rtl" ? "ArrowRight" : "ArrowLeft";
+        if (ev.key === forward || ev.key === "ArrowDown") targetIdx = (idx + 1) % tabs.length;
+        else if (ev.key === back || ev.key === "ArrowUp") targetIdx = (idx - 1 + tabs.length) % tabs.length;
         else if (ev.key === "Home") targetIdx = 0;
         else if (ev.key === "End") targetIdx = tabs.length - 1;
         if (targetIdx !== null) {
@@ -234,7 +248,7 @@
   root.classList.add("js");
 
   /* 7. Language Switch keeps the reader's place.
-     Both editions share section ids, so the position is stored as a section
+     All editions share section ids, so the position is stored as a section
      plus the fraction scrolled through it, and restored once on arrival. */
   var PLACE_KEY = "is-place";
   var sections = Array.prototype.slice.call(document.querySelectorAll("main > section[id]"));
